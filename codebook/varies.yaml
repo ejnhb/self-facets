@@ -50,7 +50,7 @@ values:
     rule: Use when the same items are answered with and without reasoning, or with different reasoning settings. Code each setting in the reasoning facet.
   activation_intervention:
     definition: Direct changes to internal state (injection, steering, ablation, patching).
-    rule: Use when the intervention is the manipulated variable. Put the layer, strength and kind of vector in levels.
+    rule: Use when the intervention is the manipulated variable. Put its strength and the kind of vector in levels; the layer it is applied at is layer, when the source reports its effect.
   self_vs_other:
     definition: Whether the system reports on, or acts on, itself or another system; whether the reporter is the target or a third party; or whether the system acted on is a copy of itself or an unrelated one.
     rule: Use for self/other contrasts, including cross-prediction designs and choices about an identical deployment against an unrelated one. The levels are ordered other, then self, so effect_direction increases means the quantity is higher for self.
@@ -68,7 +68,7 @@ values:
     rule: Use for one-model, one-condition demonstrations.
   layer:
     definition: Which layer of the network a probe, injection, steering vector or readout is attached to.
-    rule: "Use when the source treats layer as a variable whose effect it reports: results differ by layer, or a claim depends on where in the network something sits. A per-layer figure that only shows a result holds throughout is a check of generality, not this. Put the layers used in levels as the authors give them (a range as 46-53), keyed by model when the models' layers differ, or levels: unspecified if they are not stated; set layer_scale on the entry: index for layer numbers, fraction for a share of the depth (a layer two thirds of the way through is 0.67; a percentage is divided by 100). The build converts between the two from the model registry's layer count."
+    rule: "Use when the source treats layer as a variable whose effect it reports: results differ by layer, or a claim depends on where in the network something sits. A per-layer figure that only shows a result holds throughout is a check of generality, not this. Levels are numbers only, as the authors give them (14, L14, a range as 46-53, 67%), keyed by model when the models' layers differ, or unspecified when the source gives no numbers; describe a sweep in words in the note. A claim whose only contrast is between layers takes effect_of [layer]; one that reports an intervention's effect and how it depends on layer takes both; set layer_scale on the entry: index for layer numbers, fraction for a share of the depth (a layer two thirds of the way through is 0.67; a percentage is divided by 100). The build converts between the two from the model registry's layer count."
   midtraining:
     definition: "Whether, or how, a model was mid-trained: a targeted pretraining-style phase between pretraining and post-training."
     rule: Use for with-and-without contrasts and for different mid-training recipes on one base. Position along ordinary pretraining is pretraining_progress; stages after it are post_training_stage.

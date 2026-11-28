@@ -424,6 +424,13 @@ def validate():
                             rep.err(stid, f"facet '{name}': excluded '{v}' is not in the codebook")
                         if v in values:
                             rep.err(stid, f"facet '{name}': '{v}' is both coded and excluded")
+                if name == "varies" and isinstance(levels.get("layer"), (list, dict, str)):
+                    import re as _re
+                    lv = levels["layer"]
+                    items = [x for v in lv.values() for x in as_list(v)] if isinstance(lv, dict) else as_list(lv)
+                    for x in items:
+                        if not _re.fullmatch(r"\s*(?:[Ll]?\d+(?:\.\d+)?(?:\s*[-–]\s*[Ll]?\d+(?:\.\d+)?)?\s*%?|unspecified)\s*", str(x)):
+                            rep.err(stid, f"varies: layer level '{x}' must be a number, range or percentage (14, L14, 46-53, 67%) or unspecified; describe a sweep in the note")
                 if "layer_scale" in entry:
                     if name != "varies" or "layer" not in values:
                         rep.err(stid, f"facet '{name}': layer_scale goes on varies with layer")

@@ -102,6 +102,8 @@ facets are coded.
   not say. For `layer`, also set `layer_scale`: `index` for layer numbers,
   `fraction` for a share of the depth, and key the levels by model when the
   models' layers differ (`levels: {layer: {model-a: ["46-53"], model-b: [...]}}`).
+  Layer levels are numbers only (or `unspecified`); describe a sweep in the
+  note.
   Code `layer` only when the source reports its effect, not when a per-layer
   figure only shows a result holds throughout. When a claim holds for only some of them, say
   which in `scope.conditions`.
@@ -135,6 +137,8 @@ facets are coded.
   names a value a study might now take, read the source and code what it
   supports; if it contradicts the suggestion, keep or choose the value the
   source supports and say why in the pass entry.
+- **A recheck that changes nothing still gets a pass entry,** saying what was
+  checked, what was read, and why the coding stands.
 - **Split a chain into links.** "Model has disposition", "it appears at stage
   n", "dataset z causes it" and "mechanism m mediates it" are separate claims,
   each with its own evidence kind.
@@ -158,8 +162,9 @@ facets are coded.
   - Instruments (probes, lenses, SAEs, steering vectors) go in `instruments/`
     only when named and released, or used by more than one record; a study
     lists them in `instruments`. A probe trained inside one study stays in its
-    `design` text. A model whose study varies `layer` needs `layers` in the
-    registry, so the build can compare depths.
+    `design` text. When a study varies `layer`, add `layers` to its models
+    where the count is published, so the build can compare depths; without
+    it the depth is left empty.
 - **Say whether code and data are available.** Every record lists one
   artefact of kind `code` and one of kind `data`, each with a `status`:
   `released` (with `url`, the commit or revision read in `ref`, and `read`:

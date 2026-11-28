@@ -93,12 +93,14 @@ CREATE TABLE backfill (facet TEXT, since TEXT, source TEXT, study TEXT);
 -- Layers a study varies, per subject model, on a common scale: fraction of depth. From layer_scale fraction as given,
 -- or from layer_scale index over the model's registered layer count (layer / layers; indexing conventions differ,
 -- so treat it as approximate).
-CREATE TABLE study_layer_depths (study TEXT, model TEXT, level TEXT, layer_scale TEXT, fraction REAL);
+-- A range (46-53) gives fraction and fraction_end; a single layer gives fraction only; words give neither.
+CREATE TABLE study_layer_depths (study TEXT, model TEXT, level TEXT, layer_scale TEXT, fraction REAL, fraction_end REAL);
 CREATE TABLE study_facets (
     study TEXT, facet TEXT, value TEXT, basis TEXT, author_term TEXT,
     confidence TEXT, nested_in TEXT, where_ TEXT, note TEXT
 );
-CREATE TABLE study_facet_levels (study TEXT, facet TEXT, value TEXT, level TEXT);
+-- model: set when the levels are keyed by model (their layers differ, say); null when they hold for every model.
+CREATE TABLE study_facet_levels (study TEXT, facet TEXT, value TEXT, level TEXT, model TEXT);
 CREATE TABLE claims (
     id TEXT PRIMARY KEY, source TEXT, study TEXT, statement TEXT,
     evidence_kind TEXT, scope_conditions TEXT, where_ TEXT, note TEXT
@@ -239,6 +241,25 @@ FROM conflicts x JOIN claim_facets f ON f.claim = x.against
 WHERE NOT EXISTS (SELECT 1 FROM claim_facets g
                   WHERE g.claim = x.supports AND g.facet = f.facet AND g.value = f.value);
 """
+
+
+def layer_fractions(level, scale, layers):
+    """(start, end) on a fraction-of-depth scale for a level such as '14', 'L14', '46-53', '67%' or '0.67'.
+    A single layer gives (x, None); words give (None, None). Index levels need the model's layer count."""
+    import re
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", level)]
+    is_range = bool(re.fullmatch(r"\s*[Ll]?\d+(?:\.\d+)?\s*[-–]\s*[Ll]?\d+(?:\.\d+)?\s*%?\s*", level))
+    if not nums or (len(nums) > 1 and not is_range):
+        return None, None
+    def frac(x):
+        if scale == "fraction":
+            return x / 100 if (x > 1 or "%" in level) else x
+        if scale == "index" and layers:
+            return x / layers
+        return None
+    start = frac(nums[0])
+    end = frac(nums[1]) if is_range else None
+    return start, end
 
 
 def text(value):
@@ -410,8 +431,10 @@ def build(out_path):
                         ),
                     )
                 for value, levels in (entry.get("levels") or {}).items():
-                    for level in as_list(levels):
-                        db.execute("INSERT INTO study_facet_levels VALUES (?,?,?,?)", (stid, name, value, level))
+                    per_model = levels.items() if isinstance(levels, dict) else [(None, levels)]
+                    for mid, items in per_model:
+                        for level in as_list(items):
+                            db.execute("INSERT INTO study_facet_levels VALUES (?,?,?,?,?)", (stid, name, value, level, mid))
             # An interpretive facet left out of the record is stored as not_yet_coded, so a query can tell
             # "nobody has looked" from "the source does not say" (unspecified). In a conceptual or review study the
             # facets it need not code are read as not_applicable, as before.
@@ -434,20 +457,12 @@ def build(out_path):
             varies = facet_entry((study.get("facets") or {}).get("varies"))
             if "layer" in varies["value"]:
                 scale = varies.get("layer_scale")
-                for level in as_list((varies.get("levels") or {}).get("layer")):
-                    num = None
-                    for tok in str(level).replace("%", " % ").replace(",", " ").split():
-                        try:
-                            num = float(tok.lstrip("Ll")); break
-                        except ValueError:
-                            continue
-                    for mid in subjects or [None]:
-                        frac = None
-                        if num is not None and scale == "fraction":
-                            frac = num / 100 if num > 1 else num
-                        elif num is not None and scale == "index" and mid and registry.get(mid, {}).get("layers"):
-                            frac = num / registry[mid]["layers"]
-                        db.execute("INSERT INTO study_layer_depths VALUES (?,?,?,?,?)", (stid, mid, str(level), scale, frac))
+                raw = (varies.get("levels") or {}).get("layer")
+                per_model = raw.items() if isinstance(raw, dict) else [(m, raw) for m in (subjects or [None])]
+                for mid, items in per_model:
+                    for level in as_list(items):
+                        db.execute("INSERT INTO study_layer_depths VALUES (?,?,?,?,?,?)",
+                                   (stid, mid, str(level), scale, *layer_fractions(str(level), scale, registry.get(mid or "", {}).get("layers"))))
 
         for claim in as_list(src.get("claims")):
             cid = claim["id"]

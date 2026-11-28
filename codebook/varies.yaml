@@ -68,7 +68,7 @@ values:
     rule: Use for one-model, one-condition demonstrations.
   layer:
     definition: Which layer of the network a probe, injection, steering vector or readout is attached to.
-    rule: "Use when results are reported per layer. Put the layers used in levels as the authors give them, or levels: unspecified if they are not stated, and set layer_scale on the entry: index for layer numbers, fraction for a share of the depth (a layer two thirds of the way through is 0.67; a percentage is divided by 100). The build converts between the two from the model registry's layer count."
+    rule: "Use when the source treats layer as a variable whose effect it reports: results differ by layer, or a claim depends on where in the network something sits. A per-layer figure that only shows a result holds throughout is a check of generality, not this. Put the layers used in levels as the authors give them (a range as 46-53), keyed by model when the models' layers differ, or levels: unspecified if they are not stated; set layer_scale on the entry: index for layer numbers, fraction for a share of the depth (a layer two thirds of the way through is 0.67; a percentage is divided by 100). The build converts between the two from the model registry's layer count."
   midtraining:
     definition: "Whether, or how, a model was mid-trained: a targeted pretraining-style phase between pretraining and post-training."
     rule: Use for with-and-without contrasts and for different mid-training recipes on one base. Position along ordinary pretraining is pretraining_progress; stages after it are post_training_stage.

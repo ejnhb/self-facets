@@ -29,12 +29,14 @@ values:
     definition: Human self-reports learned in pretraining, reproduced because people talk that way, not because of anything about the system.
     rule: Use when the source argues the report imitates how humans describe themselves. A general account of language models applied to itself is llm_theory.
 notes: >
-  A source can rule a route out as well as argue for one. Record that in the long form with excluded: a list of
-  values, with basis and where (a control showing the report does not come from the context is excluded: [context]).
+  A source can rule a route out as well as argue for one. Record that in the long form under excluded, a list of
+  values or of {value, basis, where} like the per-value form (a control showing the report does not come from the
+  context is excluded: [context]). A source that rules a route out without settling where the report does come
+  from codes value: unspecified with its excluded list. An exclusion the design implies but the authors do not
+  state takes basis: operational, as any other coding inferred from the design.
 
   Optional. Code only what the source argues or tests, not the coder's guess;
   leave it out when the source does not address where the report comes from.
   Two reports with the same wording can have different sources, and much
   apparent disagreement is between studies whose reports came by different
-  routes. A source that only rules a route out is not coded here; say so in
-  the claim's note.
+  routes.

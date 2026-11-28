@@ -26,23 +26,18 @@ not re-read in their sources.
 The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, except:
 
 - **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
-- **Not on the list, but may now take `varies: layer`** (results reported per layer): Lindsey s1 and the other
+- **Not on the list, but may now take `varies: layer`** (when the source reports the effect of layer, not only that
+  a result holds at every layer): Lindsey s1 and the other
   studies that sweep injection layer (now under `activation_intervention` levels); Rubin's sweep (injection layer
   and probe readout layer; c4 compares layers 6 and 0 under `effect_of: activation_intervention`); Kim s6 (cosine
   per layer, Figs. 4, S2); Goel s3 (CKA across all 80 layers); Fornasiere's layer ablation. Each needs the paper
   reopened, and `layers` on its models.
-- **`better` on the remaining claims with `effect_of`:** done for Binder, Song, Moreno Cencerrado, the linked
-  Fornasiere, Lindsey and Rubin claims that report accuracy, AUROC, net performance or error. Left: claims whose
-  measure is a report's score or a choice rate rather than a performance (most of Betley, Hao, Kim, Lu, Goel, and
-  Fornasiere's detection Yes rates, which are hits under perturbation and false alarms without), and the unlinked
-  effect claims of Lindsey and Fornasiere. Only `improves` or `worsens` questions read it, and only one question
-  uses `auto_stance`.
+- **`better` on the unlinked effect claims of Lindsey and Fornasiere** that report a performance measure. Report
+  scores and choice rates are out of its scope (`effect_direction.yaml` notes, since the fix-up after the pass), so
+  the rest of Betley, Hao, Kim, Lu, Goel and Fornasiere's Yes rates need nothing.
 
 Calls from the pass for the owner to confirm:
 
-- **Lu s1 `layer`:** left uncoded. Fig. 27 reports the axis against role PC1 per layer, but only to show the
-  similarity holds at every layer; the `varies` notes say a variable varied to show generality is not coded, while
-  the `layer` rule says "use when results are reported per layer". Which wins?
 - **Kim s7:** left `construct: not_applicable` though the list proposed `general_capability`: it checks that the
   ablation removes refusal (a manipulation check), not that the model is undamaged. Kim s6 took
   `general_capability` beside `mind_attribution`, for the ToM direction the authors use as a control.
@@ -70,17 +65,25 @@ Calls from the pass for the owner to confirm:
 
 Gaps in the repo found in the pass:
 
-- **Build, `study_layer_depths`:** it reads the first number in each `layers` level and applies it to every subject
-  model, so a sweep whose layers differ by model (Moreno Cencerrado s1, Lu s8) cannot be given in numbers without
-  wrong depths (Lu s8's selected range read 46 of 80 for Llama). Both are written in words for now and give no
-  depths. A per-model form for levels, or a range syntax, is needed.
-- **Codebook, `report_source.yaml`:** its notes say both to list a ruled-out route under `excluded` and that "a
-  source that only rules a route out is not coded here"; and they ask for `excluded` "with basis and where", which
-  the validator does not allow (a plain list; basis and where are the entry's).
+- **Moreno Cencerrado s1's layer levels** are still in words (every second or fourth layer, per model size). Levels
+  can now be keyed by model with ranges, so the best layer per model could be given in numbers from Table 8.
 - **`self_regarding_behaviour`** has no `broader: behaviour`, so frames on `evidence: behaviour` no longer reach
   Hao s1 (`q-valence-drives-choice-despite-denial` lost six spurious candidates). Decide whether it should.
 - **`d-introspection-causal`**, `not_expressible` (4): the single-response bound could now partly be said with the
   `response` unit.
+
+## For the questions session
+
+- **A questions tree for people:** a generated page with the tree, each question's text, and its counts of links,
+  candidates and conflicts.
+- **Rejected candidates:** a `rejected:` list in links files (claim, question, a compulsory note), set by the
+  question's poser, shown in the question's view in its own section, never counted as evidence. Goel c9 and c10 on
+  `q-self-representation-changes-in-post-training` would be the first.
+- **Frame against requires:** a view's definition swap applies to `requires` only, so swapping to a looser sense
+  when the frame already holds the stricter one changes nothing, without saying so. Guidance ("frame wide, require
+  narrow") and a view gap report (claims that meet the substituted definition and the frame's other conditions but
+  are not linked); perhaps a rethink of the two to make them more intuitive.
+- **The bare construct frames** (`question_warnings`), as under "Build".
 
 ## After 0.11 (decided to wait)
 

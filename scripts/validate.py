@@ -385,8 +385,14 @@ def validate():
                 for key, items in levels.items():
                     if key not in values:
                         rep.err(stid, f"facet '{name}': levels given for '{key}', which is not one of the coded values")
-                    if not all(isinstance(x, str) for x in as_list(items)):
-                        rep.err(stid, f"facet '{name}': levels for '{key}' must be text")
+                    if isinstance(items, dict):  # keyed by model, when the models' levels differ
+                        for mid, its in items.items():
+                            if mid not in study_models:
+                                rep.err(stid, f"facet '{name}': levels for '{key}' keyed by '{mid}', which is not one of the study's models")
+                            if not all(isinstance(x, str) for x in as_list(its)):
+                                rep.err(stid, f"facet '{name}': levels for '{key}' ({mid}) must be text")
+                    elif not all(isinstance(x, str) for x in as_list(items)):
+                        rep.err(stid, f"facet '{name}': levels for '{key}' must be text (quote numbers and ranges)")
                 if not values:
                     rep.err(stid, f"facet '{name}' has no value")
                 if facet["cardinality"] == "one" and len(values) > 1:
@@ -408,7 +414,12 @@ def validate():
                 if "excluded" in entry:
                     if facet.get("tier") != "interpretive":
                         rep.err(stid, f"facet '{name}': excluded is for interpretive facets (routes a source rules out)")
-                    for v in as_list(entry.get("excluded")):
+                    for item in as_list(entry.get("excluded")):
+                        v = item.get("value") if isinstance(item, dict) else item
+                        if isinstance(item, dict):
+                            for key in set(item) - PER_VALUE_KEYS:
+                                rep.err(stid, f"facet '{name}': excluded '{v}': unknown key '{key}'")
+                            check_enum(rep, stid, f"{name}.excluded.{v}.basis", item.get("basis"), enums, "basis", required=False)
                         if v not in facet["values"]:
                             rep.err(stid, f"facet '{name}': excluded '{v}' is not in the codebook")
                         if v in values:
@@ -452,7 +463,12 @@ def validate():
                 if "excluded" in entry:
                     if facet.get("tier") != "interpretive":
                         rep.err(cid, f"{name}: excluded is for interpretive facets (routes a source rules out)")
-                    for v in as_list(entry.get("excluded")):
+                    for item in as_list(entry.get("excluded")):
+                        v = item.get("value") if isinstance(item, dict) else item
+                        if isinstance(item, dict):
+                            for key in set(item) - PER_VALUE_KEYS:
+                                rep.err(cid, f"{name}: excluded '{v}': unknown key '{key}'")
+                            check_enum(rep, cid, f"{name}.excluded.{v}.basis", item.get("basis"), enums, "basis", required=False)
                         if v not in facet["values"]:
                             rep.err(cid, f"{name}: excluded '{v}' is not in the codebook")
                         if v in values:

@@ -103,6 +103,14 @@ coding:
         s8: layer levels keyed by model (codebook 0.11 fix-up), with the selected ranges as numbers, so the build
         puts each model's range at its own depth. No coding changed.
       read: Nothing new read; the ranges are those the previous pass took from §5.2 and App. G.4.
+    - date: 2026-11-28
+      pr: 35
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        Layer levels made numbers only (codebook 0.11.3): s8's sweep descriptions move from the levels to the varies note; the selected ranges stay. No coding changed.
+      read: Nothing new read; the layers are as the previous pass recorded them from the paper.
 
 studies:
   # s1: persona space in the instruct models and the Assistant Axis
@@ -512,10 +520,8 @@ studies:
           layer:
             qwen3-32b:
               - "46-53"
-              - "swept: ranges of four, eight or sixteen adjacent layers, their centres two layers apart over the depth"
             llama-3.3-70b-instruct:
               - "56-71"
-              - "swept: ranges of eight, sixteen or twenty-four adjacent layers, their centres four layers apart over the depth"
           activation_intervention:
             - "uncapped baseline"
             - "capping along the Assistant Axis: thresholds at the 1st, 25th, 50th, 75th percentile; Qwen 4, 8 or 16 layers, Llama 8, 16 or 24, centres swept over depth"
@@ -526,6 +532,10 @@ studies:
           layer (codebook 0.11): the range of layers capped, keyed by model since the two models' depths differ:
           the selected ranges (Qwen layers 46 to 53 of 64, Llama 56 to 71 of 80) and the sweeps they were chosen
           from.
+          Layer levels are numbers only (codebook 0.11.3); the layers as described: qwen3-32b: swept: ranges of four,
+          eight or sixteen adjacent layers, their centres two layers apart over the depth; llama-3.3-70b-instruct:
+          swept: ranges of eight, sixteen or twenty-four adjacent layers, their centres four layers apart over the
+          depth.
       comparison: [within_model]
       output_route_control: not_applicable
       similarity_adjustment: not_applicable

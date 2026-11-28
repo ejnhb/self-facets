@@ -1,5 +1,18 @@
 # Codebook changelog
 
+## 0.11.3 (2026-11-28; fixes after the second recoding pass)
+
+From the second recoding agent's notes (PR #34), agreed with the owner.
+
+- **Layer levels are numbers only** (14, L14, 46-53, 67%) or `unspecified`, checked by validation; a sweep is
+  described in the note. The build parsed free text before and read stray digits as depths ("Fig. 18" as 0.18).
+  Lindsey, Lu and Moreno Cencerrado's worded levels are rewritten that way.
+- **`activation_intervention`** no longer says to put the layer in its levels; that is `layer`.
+- **`effect_of` on layer claims:** `[layer]` when only the layer differs; both when the claim reports an
+  intervention's effect and how it depends on layer.
+- **`layers` on models** where the count is published; a missing count leaves the depth empty and breaks nothing.
+- **AGENTS.md:** a recheck that changes nothing still gets a pass entry.
+
 ## 0.11.2 (2026-11-28; fixes after the 0.11 recoding pass)
 
 From the recoding agent's notes on where the rules met real designs (PR #32), agreed with the owner.

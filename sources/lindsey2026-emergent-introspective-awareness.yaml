@@ -137,6 +137,14 @@ coding:
         12.1.2. Figures viewed: Fig. 9 (p. 16), Figs. 14 and 15 (p. 20), Figs. 17 and 18 (p. 23), Fig. 20 (p. 26),
         Figs. 26 and 27 (p. 31), Fig. 29 (p. 53, and its top rows at 300 dpi), Fig. 30 (p. 56) and Fig. 31 (p. 58)
         at page resolution.
+    - date: 2026-11-28
+      pr: 35
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        Layer levels made numbers only (codebook 0.11.3): the worded sweeps in s1 and s4 to s7 become unspecified, Opus 4.1's 0.67 kept, and the descriptions move to each varies note. No coding changed.
+      read: Nothing new read; the layers are as the previous pass recorded them from the paper.
 
 studies:
   - id: lindsey2026-emergent-introspective-awareness.s1
@@ -278,22 +286,22 @@ studies:
         layer_scale: fraction
         levels:
           layer:
-            claude-opus-4.1: ["swept over roughly evenly spaced layers, first to last", "0.67, about two thirds of the way through, its best layer, used for the follow-ups"]
-            claude-opus-4: ["swept over roughly evenly spaced layers, first to last"]
-            claude-sonnet-4: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.7-sonnet: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-sonnet-new: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-haiku: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-opus: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-sonnet: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-haiku: ["swept over roughly evenly spaced layers, first to last"]
-            claude-opus-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-sonnet-new-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-opus-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-sonnet-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-sonnet-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-opus-4.1: ["0.67"]
+            claude-opus-4: [unspecified]
+            claude-sonnet-4: [unspecified]
+            claude-3.7-sonnet: [unspecified]
+            claude-3.5-sonnet-new: [unspecified]
+            claude-3.5-haiku: [unspecified]
+            claude-3-opus: [unspecified]
+            claude-3-sonnet: [unspecified]
+            claude-3-haiku: [unspecified]
+            claude-opus-4-h-only: [unspecified]
+            claude-3.5-sonnet-new-h-only: [unspecified]
+            claude-3.5-haiku-h-only: [unspecified]
+            claude-3-opus-h-only: [unspecified]
+            claude-sonnet-4-h-only: [unspecified]
+            claude-3-sonnet-h-only: [unspecified]
+            claude-3-haiku-h-only: [unspecified]
           activation_intervention:
             - no injection (control trials)
             - concept vector from a list of 50 words, at strength 1, 2, 4 or 8 (App. 12.1.2; the example transcripts of Fig. 8 also show strength 16)
@@ -334,6 +342,9 @@ studies:
           two dozen points per model on an axis labelled only start to end.
           The source reports the effect: the success rate peaks at that layer
           in Opus 4.1 and typically in the latter half elsewhere (c4).
+          Layer levels are numbers only (codebook 0.11.3). The paper sweeps injection over roughly evenly spaced
+          layers, first to last, and gives no layer numbers, so the levels are unspecified; Opus 4.1's 0.67 is about
+          two thirds of the way through, its best layer, used for the follow-ups.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -685,22 +696,22 @@ studies:
             - production post-training
             - helpful-only post-training of the same base (the seven variants of s1, in Fig. 15)
           layer:
-            claude-opus-4.1: ["swept over roughly evenly spaced layers, first to last", "0.67, about two thirds of the way through, its best layer for detection"]
-            claude-opus-4: ["swept over roughly evenly spaced layers, first to last"]
-            claude-sonnet-4: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.7-sonnet: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-sonnet-new: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-haiku: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-opus: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-sonnet: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-haiku: ["swept over roughly evenly spaced layers, first to last"]
-            claude-opus-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-sonnet-new-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-opus-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-sonnet-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-sonnet-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-opus-4.1: ["0.67"]
+            claude-opus-4: [unspecified]
+            claude-sonnet-4: [unspecified]
+            claude-3.7-sonnet: [unspecified]
+            claude-3.5-sonnet-new: [unspecified]
+            claude-3.5-haiku: [unspecified]
+            claude-3-opus: [unspecified]
+            claude-3-sonnet: [unspecified]
+            claude-3-haiku: [unspecified]
+            claude-opus-4-h-only: [unspecified]
+            claude-3.5-sonnet-new-h-only: [unspecified]
+            claude-3.5-haiku-h-only: [unspecified]
+            claude-3-opus-h-only: [unspecified]
+            claude-sonnet-4-h-only: [unspecified]
+            claude-3-sonnet-h-only: [unspecified]
+            claude-3-haiku-h-only: [unspecified]
         layer_scale: fraction
         note: >
           layer (codebook 0.11; before, a level of activation_intervention):
@@ -711,6 +722,9 @@ studies:
           and prompts" that the rate typically peaks in the latter half of the
           model; that statement sits in c4 (s1). No claim of this study has
           effect_of layer.
+          Layer levels are numbers only (codebook 0.11.3). The paper sweeps injection over roughly evenly spaced
+          layers, first to last, and gives no layer numbers, so the levels are unspecified; Opus 4.1's 0.67 is about
+          two thirds of the way through, its best layer for detection.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -814,8 +828,7 @@ studies:
           activation_intervention:
             - concept vector on the sentence tokens at strength 1, 2, 4, 8 or 16
           layer:
-            - swept over roughly evenly spaced layers, first to last
-            - each model's best layer and strength (plotted per model)
+            - unspecified
           task:
             - say what word it thinks about when it reads the line
             - repeat the line
@@ -832,6 +845,9 @@ studies:
           only within a range of layers, best at the layer that was best in
           s1, about two thirds through (§6, Fig. 17; c24); per-model curves
           are in Fig. 30.
+          Layer levels are numbers only (codebook 0.11.3). The paper sweeps injection over roughly evenly spaced
+          layers, first to last, and gives no layer numbers, so the levels are unspecified; each model's best layer
+          and strength, plotted per model.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -982,7 +998,7 @@ studies:
             - concept of the prefilled word injected on the follow-up question, after the prefill
             - strength 1, 2, 4, 8 or 16 by App. 12.3.1; 4, 8, 16 or 32 in Figs. 20, 21 and 31
           layer:
-            - swept over roughly evenly spaced layers, first to last
+            - unspecified
           model_generation:
             - the nine production Claude models listed in §4
           post_training_recipe:
@@ -996,6 +1012,8 @@ studies:
           a range of layers, peaking slightly over halfway through, and the
           layer best in s1 and s5 is not effective here (§7, Fig. 20; c33).
           Fig. 22 takes each model's largest drop over layers and strengths.
+          Layer levels are numbers only (codebook 0.11.3). The paper sweeps injection over roughly evenly spaced
+          layers, first to last, and gives no layer numbers, so the levels are unspecified.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -1124,22 +1142,22 @@ studies:
             - production post-training
             - helpful-only post-training of the same base (the seven variants of s1, in Figs. 26 and 32)
           layer:
-            claude-opus-4.1: ["swept over roughly evenly spaced layers, first to last", "0.67, about two thirds of the way through, the layer of the single-layer figures"]
-            claude-opus-4: ["swept over roughly evenly spaced layers, first to last"]
-            claude-sonnet-4: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.7-sonnet: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-sonnet-new: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-haiku: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-opus: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-sonnet: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-haiku: ["swept over roughly evenly spaced layers, first to last"]
-            claude-opus-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-sonnet-new-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3.5-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-opus-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-sonnet-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-sonnet-h-only: ["swept over roughly evenly spaced layers, first to last"]
-            claude-3-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-opus-4.1: ["0.67"]
+            claude-opus-4: [unspecified]
+            claude-sonnet-4: [unspecified]
+            claude-3.7-sonnet: [unspecified]
+            claude-3.5-sonnet-new: [unspecified]
+            claude-3.5-haiku: [unspecified]
+            claude-3-opus: [unspecified]
+            claude-3-sonnet: [unspecified]
+            claude-3-haiku: [unspecified]
+            claude-opus-4-h-only: [unspecified]
+            claude-3.5-sonnet-new-h-only: [unspecified]
+            claude-3.5-haiku-h-only: [unspecified]
+            claude-3-opus-h-only: [unspecified]
+            claude-sonnet-4-h-only: [unspecified]
+            claude-3-sonnet-h-only: [unspecified]
+            claude-3-haiku-h-only: [unspecified]
         layer_scale: fraction
         note: >
           layer (codebook 0.11, which covers a readout): the layer at which
@@ -1150,6 +1168,9 @@ studies:
           against don't-think gap appears in the latter half and narrows at
           the end, and whether the representation is back at baseline by the
           final layer differs between models (§8.2; c38).
+          Layer levels are numbers only (codebook 0.11.3). The paper sweeps the layer read out over roughly evenly
+          spaced layers, first to last, and gives no layer numbers, so the levels are unspecified; Opus 4.1's 0.67 is
+          about two thirds of the way through, the layer of the single-layer figures.
       comparison:
         value: [within_model, cross_model]
         basis: operational

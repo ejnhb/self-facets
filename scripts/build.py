@@ -244,22 +244,22 @@ WHERE NOT EXISTS (SELECT 1 FROM claim_facets g
 
 
 def layer_fractions(level, scale, layers):
-    """(start, end) on a fraction-of-depth scale for a level such as '14', 'L14', '46-53', '67%' or '0.67'.
-    A single layer gives (x, None); words give (None, None). Index levels need the model's layer count."""
+    """(start, end) on a fraction-of-depth scale for a level validated as a number, range or percentage ('14', 'L14',
+    '46-53', '67%', '0.67'). A single layer gives (x, None); unspecified gives (None, None). Index levels need the
+    model's layer count."""
     import re
-    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", level)]
-    is_range = bool(re.fullmatch(r"\s*[Ll]?\d+(?:\.\d+)?\s*[-–]\s*[Ll]?\d+(?:\.\d+)?\s*%?\s*", level))
-    if not nums or (len(nums) > 1 and not is_range):
+    m = re.fullmatch(r"\s*[Ll]?(\d+(?:\.\d+)?)(?:\s*[-–]\s*[Ll]?(\d+(?:\.\d+)?))?\s*(%?)\s*", level)
+    if not m:
         return None, None
+
     def frac(x):
+        x = float(x)
         if scale == "fraction":
-            return x / 100 if (x > 1 or "%" in level) else x
+            return x / 100 if (m.group(3) or x > 1) else x
         if scale == "index" and layers:
             return x / layers
         return None
-    start = frac(nums[0])
-    end = frac(nums[1]) if is_range else None
-    return start, end
+    return frac(m.group(1)), (frac(m.group(2)) if m.group(2) else None)
 
 
 def text(value):

@@ -100,7 +100,10 @@ facets are coded.
 - **Record the conditions.** `varies` names a variable; put the conditions
   actually used in its `levels`, or `levels: unspecified` when the source does
   not say. For `layer`, also set `layer_scale`: `index` for layer numbers,
-  `fraction` for a share of the depth. When a claim holds for only some of them, say
+  `fraction` for a share of the depth, and key the levels by model when the
+  models' layers differ (`levels: {layer: {model-a: ["46-53"], model-b: [...]}}`).
+  Code `layer` only when the source reports its effect, not when a per-layer
+  figure only shows a result holds throughout. When a claim holds for only some of them, say
   which in `scope.conditions`.
 - **Say which variable a claim is about.** When a claim reports the effect of
   something the study varied, name that variable in `effect_of`. Leave it off
@@ -119,11 +122,19 @@ facets are coded.
   them and the source does not settle it. When the values differ in basis,
   use the per-value long form (`value: [{value, basis, where}, ...]`), so a
   question can filter on what the authors themselves argue. When the source
-  rules a route out, list it under `excluded`.
-- **Say which way is better.** On a claim that reports a performance measure,
-  set `better: higher` (accuracy) or `better: lower` (error, loss, entropy),
-  so automatic stances can turn `effect_direction` into an advantage.
-  `self_vs_other` is ordered other, then self.
+  rules a route out, list it under `excluded` (plain values or the same
+  per-value form); a source that only rules routes out codes
+  `value: unspecified` with its `excluded` list.
+- **Say which way is better.** On a claim with `effect_of` whose quantity is a
+  performance measure (one with a right answer to score against), set
+  `better: higher` (accuracy, AUROC) or `better: lower` (error, loss), so
+  automatic stances can turn `effect_direction` into an advantage. Not on rates
+  whose good direction depends on the question (a yes rate, a report rate), and
+  not on claims without `effect_of`. `self_vs_other` is ordered other, then self.
+- **A suggestion to recheck is a prompt, not an instruction.** When `OPEN.md`
+  names a value a study might now take, read the source and code what it
+  supports; if it contradicts the suggestion, keep or choose the value the
+  source supports and say why in the pass entry.
 - **Split a chain into links.** "Model has disposition", "it appears at stage
   n", "dataset z causes it" and "mechanism m mediates it" are separate claims,
   each with its own evidence kind.

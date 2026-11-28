@@ -1,5 +1,20 @@
 # Codebook changelog
 
+## 0.11.2 (2026-11-28; fixes after the 0.11 recoding pass)
+
+From the recoding agent's notes on where the rules met real designs (PR #32), agreed with the owner.
+
+- **`varies: layer`** is coded when the source reports the effect of layer, not when a per-layer figure only shows a
+  result holds throughout (that is a check of generality). Levels may be keyed by model when the models' layers
+  differ, and a range is written 46-53; the build gives each model's range on its own depth (`study_layer_depths`:
+  `fraction` and `fraction_end`; `study_facet_levels.model`). Lu s8 is rewritten that way.
+- **`report_source`:** the old note that a source which only rules a route out is not coded is removed; such a
+  source codes `value: unspecified` with its `excluded` list. Excluded routes take the per-value form
+  (`{value, basis, where}`), and an exclusion the design implies takes `basis: operational`.
+- **`better`:** only on claims with `effect_of` whose quantity is a performance measure; not on report or choice
+  rates.
+- **AGENTS.md:** a value suggested for recheck is a prompt, not an instruction; the source decides.
+
 ## 0.11.1 (2026-11-28; build and question fields, facets unchanged)
 
 - **Questions:** `auto_stance.supports` says which effect counts as support (`present`, `increases`, `decreases`,

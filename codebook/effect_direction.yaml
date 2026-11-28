@@ -18,6 +18,10 @@ values:
 notes: >
   Direction is about the quantity the claim reports. Where lower is better (error, loss, entropy), set better: lower
   on the claim so auto stances can turn direction into an advantage; better: higher for accuracy and the like.
+  Scope: claims with effect_of whose quantity is a performance measure, one with a right answer to score against
+  (accuracy, AUROC, calibration error, loss). Not rates whose good direction depends on the question asked (a yes
+  rate, a report rate, a share of harmful answers), and not claims without effect_of, which auto stances never read.
+  Every claim in that scope takes it; none outside does.
   self_vs_other is ordered other, then self.
 
   Optional, and only with effect_presence present. For an unordered contrast

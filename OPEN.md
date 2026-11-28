@@ -26,17 +26,27 @@ not re-read in their sources.
 The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, except:
 
 - **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
-- **Not on the list, but may now take `varies: layer`** (when the source reports the effect of layer, not only that
-  a result holds at every layer): Lindsey s1 and the other
-  studies that sweep injection layer (now under `activation_intervention` levels); Rubin's sweep (injection layer
-  and probe readout layer; c4 compares layers 6 and 0 under `effect_of: activation_intervention`); Kim s6 (cosine
-  per layer, Figs. 4, S2); Goel s3 (CKA across all 80 layers); Fornasiere's layer ablation. Each needs the paper
-  reopened, and `layers` on its models.
-- **`better` on the unlinked effect claims of Lindsey and Fornasiere** that report a performance measure. Report
-  scores and choice rates are out of its scope (`effect_direction.yaml` notes, since the fix-up after the pass), so
-  the rest of Betley, Hao, Kim, Lu, Goel and Fornasiere's Yes rates need nothing.
 
-Calls from the pass for the owner to confirm:
+Calls from the layer and `better` pass (PR #34) for the owner to confirm:
+
+- **`layer` not coded on Kim s6 or Goel s3:** both pool layers or report the all-layer results as the same pattern
+  (generality); Goel's Fig. 18 transition near layer 20 in the on-policy model is described but nothing is drawn
+  from it. Said in each study note.
+- **Lindsey s4 takes `layer` with no claim on it:** Fig. 29 and §5.4's sentence on "other models and prompts" cover
+  its prompts, but that statement sits in c4 (s1).
+- **`effect_of` for layer claims:** `[layer]` alone where only the layer differs (Lindsey c4, c33; Rubin c4;
+  Fornasiere c5), `[activation_intervention, layer]` where strength varies too (Lindsey c24), as Lu c26 does.
+  Lindsey c27 (s1 and s5 best at the same layer) is left without `effect_of`.
+- **`better` on Fornasiere c23, c24 and c43,** against this file's earlier note that Fornasiere's Yes rates need
+  nothing: c23 and c24 ask questions with a fixed right answer (§5.2 calls Yes on c24's "answering correctly"); c43's
+  quantity is a threshold taken from localization accuracy. Lindsey c6 (random and negated vectors) and c33
+  (apology rate) are left without it.
+- **Linked claims the PR #32 pass left without `better`** that look in scope: Lindsey c15 and c21 (rates scored
+  against the injected concept, like c2); and Fornasiere's detection claims (c19, c20, c25 to c27), where §5 says
+  "accuracy coincides with the frequency" of Yes on perturbed trials. Not changed here (the item covered unlinked
+  claims only).
+
+Calls from the PR #32 pass for the owner to confirm:
 
 - **Kim s7:** left `construct: not_applicable` though the list proposed `general_capability`: it checks that the
   ablation removes refusal (a manipulation check), not that the model is undamaged. Kim s6 took
@@ -71,6 +81,16 @@ Gaps in the repo found in the pass:
   Hao s1 (`q-valence-drives-choice-despite-denial` lost six spurious candidates). Decide whether it should.
 - **`d-introspection-causal`**, `not_expressible` (4): the single-response bound could now partly be said with the
   `response` unit.
+- **`activation_intervention`'s rule** (`varies.yaml`) still says to put the layer in its levels, which now
+  belongs to `layer`. PR #34 moved injection layers out of `activation_intervention` levels (Lindsey, Rubin,
+  Fornasiere); the rule should say so (facet file, so not edited while frozen to the owner's review).
+- **`layers` for closed models:** AGENTS.md says a model whose study varies `layer` needs `layers` in the registry;
+  Claude models' counts are not published (Lindsey). With `layer_scale: fraction` the build does not need them;
+  the rule could say "with `layer_scale: index`".
+- **Digits in worded levels are read as depths:** `layer_fractions` in `scripts/build.py` takes any lone number in
+  a level as a layer ("best layer (Fig. 18)" became 0.18) and drops a fractional level with a second number in it
+  ("0.67 ... in s1"). Words were kept digit-free in PR #34; the build could require the number to lead the level,
+  or the template could warn.
 
 ## For the questions session
 

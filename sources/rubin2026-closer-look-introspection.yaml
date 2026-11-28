@@ -96,6 +96,26 @@ coding:
         Nothing else rechecked; injection and readout layer, now possible as varies layer, are left for a later
         pass (OPEN.md).
       read: "v2 reopened (_paper/, fetched earlier with scripts/fetch_paper.py): §3.3, §3.4 and §5.3. No figure viewed."
+    - date: 2026-11-28
+      pr: 34
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        Layer, from the OPEN.md item left after pr 32. s1: varies gains layer (layer_scale index), the injection
+        layers of App. B.3 keyed by model, moved out of the activation_intervention levels; the readout layer is
+        not coded (no effect of it reported). c4 moves from effect_of activation_intervention to layer, with
+        effect_direction decreases (layer 0 against 6); better stays higher. s2 (injection at layer 0 throughout,
+        readout layer selected) and s3 (injection at 6, readout at 24, and 58 in the prespecified tests, which
+        both pass) are not changed: no layer effect is reported in either. Registry: layers on
+        olmo-3-32b-checkpoints, olmo-3-32b-stage1-step1000, olmo-3-1125-32b (64) and olmo-3-7b-checkpoints (32),
+        from the models' Hugging Face config.json (num_hidden_layers; allenai/Olmo-3-1125-32B and
+        allenai/Olmo-3-1025-7B, revision main), since the paper does not give layer counts; the stage-1
+        revisions are taken to share the architecture.
+      read: >
+        v2 reopened (scripts/fetch_paper.py 2611.15267v2): §1.2, §2 (intervention depth), §3.5.1, §3.5.2, §4.1,
+        §5.1, App. B.3, B.5, C.1, C.2 and D (layer passages, by search of the extracted text). No figure viewed:
+        no figure plots layer. The two config.json files on Hugging Face.
 
 studies:
   - id: rubin2026-closer-look-introspection.s1
@@ -244,9 +264,15 @@ studies:
           baseline the answer is compared with; answers are not scored
           against the probe's output.
       varies:
-        value: [pretraining_progress, activation_intervention, model_size]
+        value: [pretraining_progress, activation_intervention, model_size, layer]
         confidence: medium
+        layer_scale: index
         levels:
+          layer:
+            olmo-3-32b-checkpoints: ["0", "6", "16", "32", "48"]
+            olmo-3-32b-stage1-step1000: ["0", "6", "16", "32", "48"]
+            olmo-3-1125-32b: ["0", "6", "16", "32", "48"]
+            olmo-3-7b-checkpoints: ["0", "3", "8", "16", "24"]
           pretraining_progress:
             - "step 0 (revision stage1-step0 in both sizes)"
             - "about 8.4B training tokens (32B stage1-step1000; 7B stage1-step2000)"
@@ -257,7 +283,6 @@ studies:
             - "end of stage 1 (32B stage1-step656000; 7B stage1-step1413814)"
             - "released base (revision main), which adds mid-training and long-context training"
           activation_intervention:
-            - "injection layer: 0, 6, 16, 32 or 48 in 32B; 0, 3, 8, 16 or 24 in 7B"
             - "strength: 0.25, 0.5, 1, 2 or 4 times the median residual norm at the injection layer"
             - "vector: a concept direction (one of 19 concepts) or a random direction"
             - "settings with numbers in the text, all in the released 32B base: layer 0 at strength 4, and layer 6 at strength 4"
@@ -272,8 +297,14 @@ studies:
           model_size is coded because the source says the sweep tests
           dependence on size, but 7B answer results appear only in Fig. 3
           (read in c16), and no conclusion is drawn from the difference.
-          The probe's readout layer (every fourth layer and the last, after
-          the injection) is a measurement setting and is not coded.
+          layer (codebook 0.11; before, a level of activation_intervention):
+          the injection layer, keyed by model since the sizes' depths differ
+          (App. B.3); OLMo 3 32B has 64 layers and 7B 32 (registry). The
+          source reports its effect: the gap between decoding and reporting is
+          "highly sensitive to where the perturbation is introduced" (§1.2,
+          §5.1; c4). The probe's readout layer (every fourth layer and the
+          last, after the injection; App. B.5) is not among the levels: it is
+          chosen per measure or held at 24, and no effect of it is reported.
       comparison:
         value: [within_lineage, within_model]
         basis: stated
@@ -697,16 +728,19 @@ claims:
       not show a general inability to localize.
     evidence_kind: measured
     where: "§1.2; §5.1; App. C.2"
-    effect_of: [activation_intervention]
+    effect_of: [layer]
     effect_presence: present
+    effect_direction: decreases
     better: higher
     scope:
       models: [olmo-3-1125-32b]
       conditions: Strength 4, injection at layers 0 and 6. The text gives no answer accuracies for this model at the sweep's other layers and strengths.
     note: >
-      effect_direction is left out: injection layer is ordered, but only two
-      layers are compared and activation_intervention also covers strength
-      and vector type, so the statement says which side is higher.
+      effect_of layer since codebook 0.11 (was activation_intervention, which
+      then also held the injection layer; effect_direction was left out
+      because that variable mixed layer, strength and vector type). With
+      layer alone the levels are ordered: accuracy is lower at layer 6 than
+      at layer 0, so decreases, between these two layers only.
 
   - id: rubin2026-closer-look-introspection.c5
     study: rubin2026-closer-look-introspection.s1

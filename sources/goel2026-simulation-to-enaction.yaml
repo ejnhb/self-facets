@@ -80,6 +80,18 @@ coding:
         §3 and §3.1 with Table 1, §3.3 with the Fig. 15 diagram, App. C.4's description of the teacher-forced
         contexts. No value changed, so no
         figure was viewed again. Code not reopened (the temperature values are as the record gives them from it).
+    - date: 2026-11-28
+      pr: 34
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        Recheck of s3 for varies layer (OPEN.md, after pr 32): not coded. The comparisons across all 80 layers and
+        the Procrustes map across layer pairs are reported as the same pattern or as stability across layers;
+        the claims rest on layer 21. Study note added; no facet changed.
+      read: >
+        v1 reopened (scripts/fetch_paper.py 2605.25459v1): §2.4 and App. C.2 and C.3; Figs. 18 and 19 (p. 24)
+        and Fig. 20 (p. 25) viewed. Code not reopened.
 
 studies:
   - id: goel2026-simulation-to-enaction.s1
@@ -275,6 +287,13 @@ studies:
       multi-turn conversations for Qwen2.5-3B-Instruct's generations. Centroid sets are compared by matched-bin
       cosine of centred centroids and linear CKA at layer 21 and across all 80 layers, and across layer pairs by
       Procrustes similarity. Probe-only: no output or report is measured.
+    note: >
+      Layer is not coded in varies (rechecked in codebook 0.11). The results are read at layer 21, and the
+      all-layer comparisons are reported as showing the same pattern (§2.4, "near zero across all 80 layers";
+      App. C.3, Fig. 20) or the manifolds as stable across layers (App. C.2, Fig. 18): checks of generality.
+      Fig. 18's description, a central block of roughly layers 10 to 60 in the base model against a sharper
+      transition around layer 20 in the on-policy instruct model, is the nearest thing to a layer effect, but no
+      claim or conclusion is drawn from it.
     models:
       - llama-3.1-70b-instruct
       - llama-3.1-70b-base

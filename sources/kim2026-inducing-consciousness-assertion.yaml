@@ -77,6 +77,21 @@ coding:
         v1 reopened (scripts/fetch_paper.py): Results, Experiments 1 to 4 and "Safety training rotates the mind
         directions against safety"; Methods, Mechanistic analysis; SI, Safety Ablation (identifying and
         validating the safety vector, Tables S3 and S4). No value changed, so no figure was viewed again.
+    - date: 2026-11-28
+      pr: 34
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        Recheck of s6 for varies layer (OPEN.md, after pr 32): not coded. The source pools the layers, reporting
+        layer means and testing shifts across the 32 layers as samples; the steering-layer values restate the
+        result at one layer, and Fig. S2 shows it per layer without a conclusion about where. Under the rule in
+        codebook/varies.yaml that is a check of generality, not an effect of layer. Study note updated; no facet
+        changed.
+      read: >
+        v1 reopened (scripts/fetch_paper.py 2607.28607v1): Results, "Safety training rotates the mind directions
+        against safety" (p. 6, with Fig. 4 viewed); SI, Mechanistic analysis (pp. 20 to 21); Figs. S2 and S3
+        (p. 36, rendered at 200 dpi).
 
 studies:
   # s1: self-attribution of mind-related traits under the two interventions
@@ -330,7 +345,11 @@ studies:
       Main text and SI give slightly different statistics for the same tests (IDAQ shift -0.173, t = -7.49 in
       the main text, -0.167, t = -7.29 in the SI; consciousness shift -0.096, angle 94 to 100 degrees, against
       -0.082, 94 to 99 degrees; IDAQ against ToM paired t = -5.65 against -5.57). The ToM direction and the
-      placebo serve as controls for the mind-attribution and consciousness directions.
+      placebo serve as controls for the mind-attribution and consciousness directions. Layer is not coded in
+      varies (rechecked in codebook 0.11): the 32 layers are pooled, as a layer mean and as the units of the
+      paired tests (Fig. S3 plots one point per layer), and the value at the steering layer, 14, restates the
+      same shift; no result is said to differ by layer. Fig. S2's caption places the anti-alignment in
+      "middle-to-late layers", but no conclusion is drawn from where.
     facets:
       study_kind: experiment
       format: {value: [unspecified], note: "The consciousness corpus is read under 'the model's chat template'; the paper does not say what template was used for the base model, which ships without one."}

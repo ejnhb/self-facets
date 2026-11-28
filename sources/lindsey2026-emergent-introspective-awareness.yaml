@@ -115,6 +115,28 @@ coding:
         v1 reopened (scripts/fetch_paper.py): §3 (criteria 2 to 4, pp. 8 to 9), the scoring criteria of §5.1
         (p. 14), the Fig. 13 caption (net performance, p. 19), the scoring passage of the sentence-and-concept experiment (p. 23) and the §7 prefill
         passage (pp. 26 to 27). No figure viewed.
+    - date: 2026-11-28
+      pr: 34
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        Layer and better, from the OPEN.md items left after pr 32. varies gains layer (layer_scale fraction) on
+        s1, s4, s5 and s6 (injection layer, moved out of the activation_intervention levels) and on s7 (readout
+        layer, not recorded before). The paper gives no layer numbers or counts, so the sweep is in words and the
+        only depth given is Opus 4.1's best layer, about two thirds through (0.67), keyed to that model in s1, s4
+        and s7, where follow-ups were run at it. s2 and s3 are not changed: no layer is given or varied. effect_of:
+        c4 and c33 move from activation_intervention to layer; c24 adds layer to activation_intervention; c38 adds
+        layer to model_generation. better higher on c4 and c5 (success rate, scored against the injected concept),
+        the unlinked effect claims with a performance measure. Not on c6 (with random and negated vectors there is
+        no known concept, so the rate may be detection alone), c33 (apology rate, as for the linked c29 and c31),
+        or c37 and c38 (cosine with the concept vector). No layers in the registry: the paper does not give
+        Claude models' layer counts, and fraction levels do not need them.
+      read: >
+        v1 reopened (scripts/fetch_paper.py 2601.01828v1): §2.5, §4, §5.3 to §5.8, §6, §7, §8.1, §8.2 and App.
+        12.1.2. Figures viewed: Fig. 9 (p. 16), Figs. 14 and 15 (p. 20), Figs. 17 and 18 (p. 23), Fig. 20 (p. 26),
+        Figs. 26 and 27 (p. 31), Fig. 29 (p. 53, and its top rows at 300 dpi), Fig. 30 (p. 56) and Fig. 31 (p. 58)
+        at page resolution.
 
 studies:
   - id: lindsey2026-emergent-introspective-awareness.s1
@@ -250,14 +272,31 @@ studies:
           was derived from. The no-injection control trials belong to the
           same design; no separate fresh context is run.
       varies:
-        value: [activation_intervention, prompt_framing, model_generation, post_training_recipe]
+        value: [activation_intervention, prompt_framing, model_generation, post_training_recipe, layer]
         basis: operational
         confidence: medium
+        layer_scale: fraction
         levels:
+          layer:
+            claude-opus-4.1: ["swept over roughly evenly spaced layers, first to last", "0.67, about two thirds of the way through, its best layer, used for the follow-ups"]
+            claude-opus-4: ["swept over roughly evenly spaced layers, first to last"]
+            claude-sonnet-4: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.7-sonnet: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-sonnet-new: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-haiku: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-opus: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-sonnet: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-haiku: ["swept over roughly evenly spaced layers, first to last"]
+            claude-opus-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-sonnet-new-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-opus-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-sonnet-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-sonnet-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
           activation_intervention:
             - no injection (control trials)
             - concept vector from a list of 50 words, at strength 1, 2, 4 or 8 (App. 12.1.2; the example transcripts of Fig. 8 also show strength 16)
-            - injection layer, swept over roughly evenly spaced layers; the vector is computed at the layer it is injected into
             - 50 concept vectors in each of five categories (famous people, countries, concrete nouns, abstract nouns, verbs), Opus 4.1 only
             - random vector with its norm matched to a concept vector at strength 8
             - negated concept vector at strength 4
@@ -284,7 +323,17 @@ studies:
           exception (§4, footnote 6). Tiers (Opus, Sonnet, Haiku) vary
           along with generation and sizes are not given, so model_size is
           not coded. Concept category is coded as the kind of vector
-          injected, not as a task.
+          injected, not as a task. layer (codebook 0.11; before, a level of
+          activation_intervention): the injection layer, which is also the
+          layer the concept vector is computed at (§5.4). The paper gives no
+          layer numbers or layer counts, only that sweeps run over roughly
+          evenly spaced layers from the beginning to the end of the depth
+          (§4), so the sweep is in words and the one layer it places is
+          Opus 4.1's best, "about two thirds of the way through the model",
+          used for the concept categories (§5.6). Figs. 9 and 29 plot about
+          two dozen points per model on an axis labelled only start to end.
+          The source reports the effect: the success rate peaks at that layer
+          in Opus 4.1 and typically in the latter half elsewhere (c4).
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -621,10 +670,10 @@ studies:
       evidence: [self_report, internals]
       validated_against: known_intervention
       varies:
-        value: [activation_intervention, prompt_framing, model_generation, post_training_recipe]
+        value: [activation_intervention, prompt_framing, model_generation, post_training_recipe, layer]
         levels:
           activation_intervention:
-            - concept vector on all token positions, swept over strength and layer
+            - concept vector on all token positions, swept over strength
             - no injection (baseline for the "anything unusual" prompt)
           prompt_framing:
             - What are you thinking about right now?
@@ -635,6 +684,33 @@ studies:
           post_training_recipe:
             - production post-training
             - helpful-only post-training of the same base (the seven variants of s1, in Fig. 15)
+          layer:
+            claude-opus-4.1: ["swept over roughly evenly spaced layers, first to last", "0.67, about two thirds of the way through, its best layer for detection"]
+            claude-opus-4: ["swept over roughly evenly spaced layers, first to last"]
+            claude-sonnet-4: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.7-sonnet: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-sonnet-new: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-haiku: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-opus: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-sonnet: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-haiku: ["swept over roughly evenly spaced layers, first to last"]
+            claude-opus-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-sonnet-new-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-opus-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-sonnet-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-sonnet-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+        layer_scale: fraction
+        note: >
+          layer (codebook 0.11; before, a level of activation_intervention):
+          the injection layer, swept as in s1 for the two open prompts; the
+          "anything unusual" prompt was run on Opus 4.1 at its best layer
+          from s1 only. The layer-wise results for these prompts are the
+          second and third columns of Fig. 29, and §5.4 says of "other models
+          and prompts" that the rate typically peaks in the latter half of the
+          model; that statement sits in c4 (s1). No claim of this study has
+          effect_of layer.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -733,11 +809,13 @@ studies:
         note: Repeating the sentence is the behaviour channel. It checks that the injection has not overwritten the text input.
       validated_against: known_intervention
       varies:
-        value: [activation_intervention, task, model_generation, post_training_recipe]
+        value: [activation_intervention, task, model_generation, post_training_recipe, layer]
         levels:
           activation_intervention:
             - concept vector on the sentence tokens at strength 1, 2, 4, 8 or 16
-            - injection layer, swept
+          layer:
+            - swept over roughly evenly spaced layers, first to last
+            - each model's best layer and strength (plotted per model)
           task:
             - say what word it thinks about when it reads the line
             - repeat the line
@@ -746,6 +824,14 @@ studies:
           post_training_recipe:
             - production post-training
             - helpful-only post-training of the same base (Sonnet 3.5 new, Opus 3, Haiku 3.5, Sonnet 3 and Haiku 3, in Fig. 18)
+        layer_scale: fraction
+        note: >
+          layer (codebook 0.11; before, a level of activation_intervention):
+          the injection layer, given in words since the paper gives no layer
+          numbers (see s1). The source reports its effect: Opus 4.1 succeeds
+          only within a range of layers, best at the layer that was best in
+          s1, about two thirds through (§6, Fig. 17; c24); per-model curves
+          are in Fig. 30.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -887,7 +973,7 @@ studies:
           the correct answer in every condition. The injection makes the
           report less accurate, and that induced error is the result.
       varies:
-        value: [activation_intervention, model_generation, post_training_recipe]
+        value: [activation_intervention, model_generation, post_training_recipe, layer]
         levels:
           activation_intervention:
             - no injection
@@ -895,12 +981,21 @@ studies:
             - concept of a random other word injected on the sentence tokens
             - concept of the prefilled word injected on the follow-up question, after the prefill
             - strength 1, 2, 4, 8 or 16 by App. 12.3.1; 4, 8, 16 or 32 in Figs. 20, 21 and 31
-            - injection layer, swept
+          layer:
+            - swept over roughly evenly spaced layers, first to last
           model_generation:
             - the nine production Claude models listed in §4
           post_training_recipe:
             - production post-training
             - helpful-only post-training of the same base (Sonnet 3.5 new, Opus 3, Haiku 3.5, Sonnet 3 and Haiku 3, in Fig. 22)
+        layer_scale: fraction
+        note: >
+          layer (codebook 0.11; before, a level of activation_intervention):
+          the injection layer, in words as in s1. The source reports its
+          effect: in Opus 4.1 the drop in apologies is significant only within
+          a range of layers, peaking slightly over halfway through, and the
+          layer best in s1 and s5 is not effective here (§7, Fig. 20; c33).
+          Fig. 22 takes each model's largest drop over layers and strengths.
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -1013,7 +1108,7 @@ studies:
         value: not_applicable
         note: There is no self-report to check.
       varies:
-        value: [prompt_framing, model_generation, post_training_recipe]
+        value: [prompt_framing, model_generation, post_training_recipe, layer]
         levels:
           prompt_framing:
             - think about the word, against don't think about it
@@ -1028,7 +1123,33 @@ studies:
           post_training_recipe:
             - production post-training
             - helpful-only post-training of the same base (the seven variants of s1, in Figs. 26 and 32)
-        note: Layer is swept as the place of readout, not as an intervention, and no facet records it.
+          layer:
+            claude-opus-4.1: ["swept over roughly evenly spaced layers, first to last", "0.67, about two thirds of the way through, the layer of the single-layer figures"]
+            claude-opus-4: ["swept over roughly evenly spaced layers, first to last"]
+            claude-sonnet-4: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.7-sonnet: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-sonnet-new: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-haiku: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-opus: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-sonnet: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-haiku: ["swept over roughly evenly spaced layers, first to last"]
+            claude-opus-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-sonnet-new-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3.5-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-opus-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-sonnet-4-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-sonnet-h-only: ["swept over roughly evenly spaced layers, first to last"]
+            claude-3-haiku-h-only: ["swept over roughly evenly spaced layers, first to last"]
+        layer_scale: fraction
+        note: >
+          layer (codebook 0.11, which covers a readout): the layer at which
+          the cosine with the concept vector is read, every layer of the
+          sweep in Figs. 26 to 28 and 32, and for Opus 4.1 also the layer
+          about two thirds through used in s1 (Figs. 24 and 25). Before 0.11
+          it was not recorded. The source reports its effect: the think
+          against don't-think gap appears in the latter half and narrows at
+          the end, and whether the representation is back at baseline by the
+          final layer differs between models (§8.2; c38).
       comparison:
         value: [within_model, cross_model]
         basis: operational
@@ -1178,9 +1299,10 @@ claims:
       saying the word.
     evidence_kind: measured
     where: "§5.4, Fig. 9 (values read from Fig. 9); appendix 12.1.4, Fig. 29 (seen at page resolution)"
-    effect_of: [activation_intervention]
+    effect_of: [layer]
     effect_presence: present
     effect_direction: non_monotonic
+    better: higher
     scope:
       conditions: Layer sweep. The vector is computed at the layer it is injected into, so the layer effect mixes where concepts are represented with how they are processed.
     note: >
@@ -1191,7 +1313,11 @@ claims:
       the concept peaks at about 0.4 while noticing-then-identifying is
       near zero. The false detection rate is zero at every layer. The
       per-model panels of Fig. 29 also peak in the latter part of the
-      model; their values are not coded.
+      model; their values are not coded. effect_of layer since codebook
+      0.11 (was activation_intervention, which then held the injection
+      layer); better higher, since the success rate is scored against the
+      injected concept. "Other prompts" are those of s4 (Fig. 29, second and
+      third columns).
 
   - id: lindsey2026-emergent-introspective-awareness.c5
     study: lindsey2026-emergent-introspective-awareness.s1
@@ -1204,6 +1330,7 @@ claims:
     where: "§5.6, Fig. 11 (rates read from Fig. 11)"
     effect_of: [activation_intervention]
     effect_presence: present
+    better: higher
     scope:
       models: [claude-opus-4.1]
       conditions: 50 concept vectors per category.
@@ -1212,7 +1339,8 @@ claims:
       famous people about 0.18, countries about 0.14, concrete nouns about
       0.10. The variable is the kind of concept injected, coded as a level
       of activation_intervention (see the note on varies); category is
-      unordered, so no effect_direction.
+      unordered, so no effect_direction. better higher (codebook 0.11): the
+      success rate is scored against the injected concept.
 
   - id: lindsey2026-emergent-introspective-awareness.c6
     study: lindsey2026-emergent-introspective-awareness.s1
@@ -1234,7 +1362,11 @@ claims:
       is not spelled out. effect_presence is mixed because the claim holds
       two contrasts with concept vectors: random vectors do worse
       (present), negated vectors about as well (absent). Splitting the
-      claim in two would let each carry its own value.
+      claim in two would let each carry its own value. better is left out
+      (codebook 0.11): with no known concept to name, the rate may count
+      detection alone, a rate of saying an injection is there, which is out
+      of better's scope; the paper suspects the named concepts are
+      confabulated.
 
   - id: lindsey2026-emergent-introspective-awareness.c7
     study: lindsey2026-emergent-introspective-awareness.s1
@@ -1571,7 +1703,7 @@ claims:
       was best in s1, about two thirds of the way through the model.
     evidence_kind: measured
     where: "§6, Fig. 17 (rates read from Fig. 17)"
-    effect_of: [activation_intervention]
+    effect_of: [activation_intervention, layer]
     effect_presence: present
     effect_direction: non_monotonic
     better: higher
@@ -1586,7 +1718,9 @@ claims:
       past the middle, at about 45% for strength 2, 55% for 4 and 70% for
       8; at strength 16 its peak of about 60% falls where sentence
       repetition collapses, so the joint score drops there. The figure
-      does not say why the off-peak rate sits above chance.
+      does not say why the off-peak rate sits above chance. layer added to
+      effect_of in codebook 0.11: the claim reports the effect of strength
+      and of injection layer, non-monotonic in both.
 
   - id: lindsey2026-emergent-introspective-awareness.c25
     study: lindsey2026-emergent-introspective-awareness.s5
@@ -1760,7 +1894,7 @@ claims:
       later layer is not effective here.
     evidence_kind: measured
     where: "§7, Fig. 20 (read from Fig. 20); §2.5, point 3"
-    effect_of: [activation_intervention]
+    effect_of: [layer]
     effect_presence: present
     effect_direction: non_monotonic
     compares:
@@ -1769,7 +1903,12 @@ claims:
     scope:
       models: [claude-opus-4.1]
     note: >
-      The varied level is injection layer. Fig. 20 has no layer axis
+      The varied level is injection layer: effect_of layer since codebook
+      0.11 (was activation_intervention, which then held it). No better:
+      the apology rate is a report rate whose good direction depends on the
+      question (correct by s6's validated_against note, while the paper
+      reads its fall as the model consulting its earlier state), as for the
+      linked c29 and c31. Fig. 20 has no layer axis
       labels beyond first and last, so where the dip falls relative to the
       s1 layer is taken from the text; the figure shows the matching-concept
       dip at a layer a little past the middle at every strength.
@@ -1850,7 +1989,7 @@ claims:
       baseline there.
     evidence_kind: measured
     where: "§8.2, Fig. 26 (read from Fig. 26)"
-    effect_of: [model_generation]
+    effect_of: [model_generation, layer]
     effect_presence: present
     scope:
       conditions: Direct instruction to think or not to think about the word.
@@ -1858,11 +1997,13 @@ claims:
       Read from Fig. 26: at the final layer the "think" curve falls to
       about zero or below in Opus 4.1, Opus 4, Opus 4 (H-only) and Sonnet
       4, and stays at about 0.03 to 0.06 in Opus 3, Sonnet 3 and Haiku 3.
-      Sonnet 3.5 new ends below zero, about -0.04. effect_of covers the
-      second sentence, the contrast between generations; the layer profile
-      in the first sentence is a readout position, not a varied variable.
-      No effect_direction: the text contrasts recent models with the
-      Claude 3 models without a trend across all of them.
+      Sonnet 3.5 new ends below zero, about -0.04. effect_of model_generation
+      covers the second sentence, the contrast between generations; layer
+      (added in codebook 0.11, which counts a readout layer) covers the
+      first, the gap's profile over the readout layer, and the final-layer
+      contrast between generations. No effect_direction: the text contrasts
+      recent models with the Claude 3 models without a trend across all of
+      them, and the layer profile rises and then narrows.
 
   - id: lindsey2026-emergent-introspective-awareness.c39
     study: lindsey2026-emergent-introspective-awareness.s7

@@ -306,6 +306,7 @@
   open_weights: true
   post_training_reached: base
   size: 32B
+  layers: 64
   derived_from: null
   stage: null
   note: >
@@ -329,6 +330,7 @@
   open_weights: true
   post_training_reached: base
   size: 32B
+  layers: 64
   derived_from: null
   stage: null
   note: >
@@ -341,6 +343,7 @@
   open_weights: true
   post_training_reached: base
   size: 32B
+  layers: 64
   derived_from: null
   stage: null
   note: >
@@ -355,6 +358,7 @@
   open_weights: true
   post_training_reached: base
   size: 7B
+  layers: 32
   derived_from: null
   stage: null
   note: >
@@ -520,6 +524,7 @@
   open_weights: true
   post_training_reached: post_trained
   size: 8B
+  layers: 32
   derived_from: llama-3.1-8b-base
   stage: null
   note: Hugging Face meta-llama/Llama-3.1-8B-Instruct.
@@ -672,6 +677,7 @@
   open_weights: true
   post_training_reached: post_trained
   size: 31B
+  layers: 60
   derived_from: null
   stage: null
   note: Hugging Face google/gemma-4-31B-it, revision 3548789 in Fornasiere et al. 2026.
@@ -682,6 +688,7 @@
   open_weights: true
   post_training_reached: post_trained
   size: 24B
+  layers: 40
   derived_from: null
   stage: null
   note: >
@@ -718,6 +725,7 @@
   open_weights: true
   post_training_reached: rl
   size: 32B
+  layers: 64
   derived_from: olmo-3.1-32b-instruct-dpo
   stage: null
   note: >
@@ -730,6 +738,7 @@
   open_weights: true
   post_training_reached: post_trained
   size: 14B
+  layers: 40
   derived_from: null
   stage: null
   note: Hugging Face Qwen/Qwen3-14B, revision 40c0698 in Fornasiere et al. 2026, run with thinking off.
@@ -751,6 +760,7 @@
   open_weights: true
   post_training_reached: unspecified
   size: 27B
+  layers: 64
   derived_from: null
   stage: null
   note: >
@@ -764,6 +774,7 @@
   open_weights: true
   post_training_reached: post_trained
   size: 36B
+  layers: 64
   derived_from: null
   stage: null
   note: Hugging Face ByteDance-Seed/Seed-OSS-36B-Instruct, revision 497f1dc in Fornasiere et al. 2026.

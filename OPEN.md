@@ -14,12 +14,8 @@ not re-read in their sources.
 
 - **Construct for Betley et al.:** `[self_knowledge, self_prediction]` for "behavioral self-awareness", with
   `introspection` added on s2 and `self_knowledge` alone on s7. Confirm. *(log)*
-- **The pilot's blind-test codings:** whether they go into `pilot/` (they are codings of a published paper; the
-  reference coding used for comparison is not public). *(log)*
-- **The blind-test branches** `blind-test` and `blind-binder` can be deleted once the owner has what he needs from
-  them. *(log)*
-- **The framework-derived vocabulary** (codebook 0.2): cleared to be public? It is written in general terms, with
-  no results or worked cases. *(log)*
+- **The blind-test branches** `blind-test` and `blind-binder`: the owner agreed to delete them (2026-12-01); the
+  session's proxy refuses branch deletion, so the owner deletes them on GitHub.
 
 ## Implementing the 2026-11-28 review
 

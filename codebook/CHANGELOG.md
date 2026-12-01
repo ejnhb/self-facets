@@ -1,5 +1,15 @@
 # Codebook changelog
 
+## 0.11.5 (2026-12-01; owner's calls on OPEN.md)
+
+- **`report_source: training_generalisation` split.** It now means a description generalised from training that the
+  system holds as knowledge of itself (Betley et al.'s reading); the deflationary reading, word associations between
+  the behaviour and its description with nothing tying it to the system, is the new **`trained_association`** (not
+  under `self_model`). Song c22 moves to it; Betley's 18 claims were checked against the narrowed definition and stand.
+- **New `report_source: observer_inference`**: what an outside observer could infer from the same information. Codes
+  Song c15 (value) and Binder c2 (excluded), which were left uncoded for want of it. A search of other records' notes
+  found no other claim that argues or rules out either new route.
+
 ## 0.11.4 (2026-12-01; from coding Tagade et al. 2026)
 
 - **`construct: alignment`**, for aligned or misaligned behaviour measured as an outcome (owner, 2026-12-01, on PR #36).

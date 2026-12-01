@@ -20,33 +20,6 @@ The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" l
 
 - **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
 
-Calls from the PR #32 pass for the owner to confirm:
-
-- **Kim s7:** left `construct: not_applicable` though the list proposed `general_capability`: it checks that the
-  ablation removes refusal (a manipulation check), not that the model is undamaged. Kim s6 took
-  `general_capability` beside `mind_attribution`, for the ToM direction the authors use as a control.
-- **Kim s4:** `beliefs_values` alone, dropping `affect` for the Feelings and Hope items, because construct is the
-  authors' label and they call all five domains beliefs and values.
-- **Fornasiere s11:** the label arms (correct, inverted, alias labels) moved to `in_context_examples` with the
-  number of examples, and `prompt_framing` was dropped; s10's label pairs, with no examples, stay `prompt_framing`.
-- **`model_organism`** (Betley s1 to s9, Hao s1 to s4) is set on the registry ids, which are the starting models;
-  the fine-tuned organisms are not registered apart. Hao's DeepSeek holds subject, model_organism and judge, the
-  judge being the untrained release.
-- **Comsa s3 `unit_position`:** `speaker` (the conversational agent) kept beside `response` (its bound, stated).
-- **Song c8 to c10:** now `present` with `effect_direction: decreases` (other pairs above self) instead of
-  `absent`; seed-variant and base/instruct pairs still do not differ from self. The auto stance on
-  `q-self-prediction-advantage` is `against` either way.
-- **Routes ruled out (`excluded`):** `context` on Goel c34, c35, Lindsey c2, c29 and Rubin c2, and `human_mimicry`
-  and `llm_theory` on Comsa c10; in Goel and Lindsey c29 the exclusion is by the design rather than in the
-  authors' words (said in each note).
-- **Routes ruled out with no value to name them:** Binder c2 (cross-trained predictors rule out the behaviour data
-  as the source of the advantage) and Song c15 (no access to its own probabilities beyond what similar models
-  share; not `current_state`, since a fresh copy would share it) stay uncoded, with notes. A value for "what an
-  observer with the same data could infer" would code both.
-- **`training_generalisation`** now holds Betley's reading (behavioural self-awareness, 18 claims) and Song c22's
-  deflationary one (pretraining associations between behaviour and descriptions); the value cannot tell them
-  apart.
-
 Gaps in the repo found in the pass:
 
 - **Moreno Cencerrado s1's layer levels** are `unspecified`, with the sweep in the note; the best layer per model

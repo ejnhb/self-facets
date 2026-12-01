@@ -1,5 +1,5 @@
 facet: report_source
-version: "0.11"
+version: "0.11.5"
 applies_to: claim
 cardinality: many
 required: false
@@ -22,9 +22,15 @@ values:
     definition: The prompt or earlier turns supply the content.
     rule: Use when the report echoes framing, instructions or the interlocutor's words.
   training_generalisation:
-    definition: Content learned only implicitly, by training on examples of a behaviour, and generalised into a description of itself (out-of-context reasoning).
-    rule: Use when the source argues the system was never shown the self-description it gives. This is a narrower kind of self_model, so frames on self_model include it.
+    definition: Content learned only implicitly, by training on examples of a behaviour, and generalised into a description of itself that it holds as its own (out-of-context reasoning about itself).
+    rule: Use when the source argues the system was never shown the self-description it gives and reads the description as the system's knowledge of itself. When the source offers the same route as word association with no self involved, that is trained_association. This is a narrower kind of self_model, so frames on self_model include it.
     broader: self_model
+  trained_association:
+    definition: Associations between a trained behaviour and words that describe it (learned in pretraining, strengthened by fine-tuning) produce the description, with no representation of the system as such.
+    rule: Use when the source gives this as a deflationary account of a self-description. The test is whether the source thinks the description would come out the same with nothing tying it to the system itself; if the source reads it as the system knowing its own behaviour, code training_generalisation. A source that leaves it open codes both in the per-value form, or unspecified.
+  observer_inference:
+    definition: Content an outside observer could infer from the same information (the system's outputs, behaviour or training data, or knowledge that similar models share), with no privileged route.
+    rule: Use when the source argues the report carries nothing beyond what such an observer could produce, typically shown by another model doing as well with the same data. When the source rules this route out (a cross-trained model does worse), record it under excluded.
   human_mimicry:
     definition: Human self-reports learned in pretraining, reproduced because people talk that way, not because of anything about the system.
     rule: Use when the source argues the report imitates how humans describe themselves. A general account of language models applied to itself is llm_theory.

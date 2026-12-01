@@ -12,33 +12,13 @@ not re-read in their sources.
 
 ## Waiting on the owner
 
-- **Construct for Betley et al.:** `[self_knowledge, self_prediction]` for "behavioral self-awareness", with
-  `introspection` added on s2 and `self_knowledge` alone on s7. Confirm. *(log)*
-- **The blind-test branches** `blind-test` and `blind-binder`: the owner agreed to delete them (2026-12-01); the
-  session's proxy refuses branch deletion, so the owner deletes them on GitHub.
+Nothing at present.
 
 ## Implementing the 2026-11-28 review
 
 The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, except:
 
 - **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
-
-Calls from the layer and `better` pass (PR #34) for the owner to confirm:
-
-- **`layer` not coded on Kim s6 or Goel s3:** both pool layers or report the all-layer results as the same pattern
-  (generality); Goel's Fig. 18 transition near layer 20 in the on-policy model is described but nothing is drawn
-  from it. Said in each study note.
-- **Lindsey s4 takes `layer` with no claim on it:** Fig. 29 and §5.4's sentence on "other models and prompts" cover
-  its prompts, but that statement sits in c4 (s1).
-- **Lindsey c27** (s1 and s5 best at the same layer) is left without `effect_of`.
-- **`better` on Fornasiere c23, c24 and c43,** against this file's earlier note that Fornasiere's Yes rates need
-  nothing: c23 and c24 ask questions with a fixed right answer (§5.2 calls Yes on c24's "answering correctly"); c43's
-  quantity is a threshold taken from localization accuracy. Lindsey c6 (random and negated vectors) and c33
-  (apology rate) are left without it.
-- **Linked claims the PR #32 pass left without `better`** that look in scope: Lindsey c15 and c21 (rates scored
-  against the injected concept, like c2); and Fornasiere's detection claims (c19, c20, c25 to c27), where §5 says
-  "accuracy coincides with the frequency" of Yes on perturbed trials. Not changed here (the item covered unlinked
-  claims only).
 
 Calls from the PR #32 pass for the owner to confirm:
 

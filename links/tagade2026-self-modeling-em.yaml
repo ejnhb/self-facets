@@ -1,6 +1,7 @@
 # Links from tagade2026-self-modeling-em's claims to questions. A link is a judgement by whoever poses or maintains
 # the question, not part of what the paper reports. Question and scope agreed with the owner on PR #36
-# (2026-12-01); stances proposed by the coder (claude-opus-5-5) for the owner to confirm.
+# (2026-12-01); stances proposed by the coder (claude-opus-5-5); c23's `against` confirmed by the owner
+# (2026-12-01).
 #
 # "Stabilising" is read as the authors' self-modeling interventions: self-recognition training, and interleaving the
 # model's own self-reports; destabilising as identity-confusion training and removing the identity prompt. The

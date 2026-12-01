@@ -141,3 +141,14 @@ both, and a view can ask whether the same models do both.
 4. The `internal` group value, and whether `own_knowledge` is in it.
 5. `validated_against` widened to control, or control measured under `evidence`.
 6. Whether `d-intentional-control` is worth adding now from Lindsey alone, or after Ji-An/Li is recoded.
+
+## Owner's decisions (2026-12-01, on PR #38)
+
+1. Rename kept: `scope` and `criteria`.
+2. Views: to be settled when implementing (substitute and readings, with or without a wholesale criteria override).
+3. `control_target` takes the same values as `report_target`.
+4. `own_knowledge` stays outside the `internal` group; a question or definition that wants it lists it beside
+   `internal`.
+5. `validated_against` widened to "the report, or the controlled change", with the same values, so report and control
+   are coded the same way.
+6. `d-intentional-control` added now, from Lindsey §8: `control_target` internal, the change measured on the internals.

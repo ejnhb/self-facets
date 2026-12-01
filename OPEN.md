@@ -80,6 +80,12 @@ Gaps in the repo found in the pass:
 - **`d-introspection-causal`**, `not_expressible` (4): the single-response bound could now partly be said with the
   `response` unit.
 
+## From coding Tagade et al. 2026 (PR #36)
+
+- **Stances on `q-stabilisation-resists-misalignment`** (links/tagade2026-self-modeling-em.yaml) are the coder's
+  proposal; the question, the construct value and the other calls were agreed on the pull request. c23 (removing the
+  identity prompt lowers misalignment) is `against`: confirm that reading of "stabilising".
+
 ## For the questions session
 
 - **A questions tree for people:** a generated page with the tree, each question's text, and its counts of links,

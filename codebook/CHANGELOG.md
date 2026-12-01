@@ -1,5 +1,12 @@
 # Codebook changelog
 
+## 0.11.4 (2026-12-01; from coding Tagade et al. 2026)
+
+- **`construct: alignment`**, for aligned or misaligned behaviour measured as an outcome (owner, 2026-12-01, on PR #36).
+  No earlier record measures misalignment as an outcome (Betley et al. 2025 s4 asks for a self-rating of alignment and
+  measures vulnerable code, which is not this construct), so none needs rechecking.
+- **`q-stabilisation-resists-misalignment`**, a child of `q-self-model-stabilisation-effects` (owner's wording).
+
 ## 0.11.3 (2026-11-28; fixes after the second recoding pass)
 
 From the second recoding agent's notes (PR #34), agreed with the owner.

@@ -188,3 +188,6 @@
   name: 01.AI
   kind: company
   note: Developer of Yi, by the Hugging Face namespace 01-ai/ in the code of G. and Lindsey 2026. Kind not taken from a source.
+- id: george-washington-university
+  name: George Washington University
+  kind: university

@@ -12,79 +12,16 @@ not re-read in their sources.
 
 ## Waiting on the owner
 
-- **Construct for Betley et al.:** `[self_knowledge, self_prediction]` for "behavioral self-awareness", with
-  `introspection` added on s2 and `self_knowledge` alone on s7. Confirm. *(log)*
-- **The pilot's blind-test codings:** whether they go into `pilot/` (they are codings of a published paper; the
-  reference coding used for comparison is not public). *(log)*
-- **The blind-test branches** `blind-test` and `blind-binder` can be deleted once the owner has what he needs from
-  them. *(log)*
-- **The framework-derived vocabulary** (codebook 0.2): cleared to be public? It is written in general terms, with
-  no results or worked cases. *(log)*
+Nothing at present.
 
 ## Implementing the 2026-11-28 review
 
-The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, except:
+The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, and the calls from it were
+settled with the owner on 2026-12-01 (PR #37), except:
 
 - **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
-
-Calls from the layer and `better` pass (PR #34) for the owner to confirm:
-
-- **`layer` not coded on Kim s6 or Goel s3:** both pool layers or report the all-layer results as the same pattern
-  (generality); Goel's Fig. 18 transition near layer 20 in the on-policy model is described but nothing is drawn
-  from it. Said in each study note.
-- **Lindsey s4 takes `layer` with no claim on it:** Fig. 29 and §5.4's sentence on "other models and prompts" cover
-  its prompts, but that statement sits in c4 (s1).
-- **Lindsey c27** (s1 and s5 best at the same layer) is left without `effect_of`.
-- **`better` on Fornasiere c23, c24 and c43,** against this file's earlier note that Fornasiere's Yes rates need
-  nothing: c23 and c24 ask questions with a fixed right answer (§5.2 calls Yes on c24's "answering correctly"); c43's
-  quantity is a threshold taken from localization accuracy. Lindsey c6 (random and negated vectors) and c33
-  (apology rate) are left without it.
-- **Linked claims the PR #32 pass left without `better`** that look in scope: Lindsey c15 and c21 (rates scored
-  against the injected concept, like c2); and Fornasiere's detection claims (c19, c20, c25 to c27), where §5 says
-  "accuracy coincides with the frequency" of Yes on perturbed trials. Not changed here (the item covered unlinked
-  claims only).
-
-Calls from the PR #32 pass for the owner to confirm:
-
-- **Kim s7:** left `construct: not_applicable` though the list proposed `general_capability`: it checks that the
-  ablation removes refusal (a manipulation check), not that the model is undamaged. Kim s6 took
-  `general_capability` beside `mind_attribution`, for the ToM direction the authors use as a control.
-- **Kim s4:** `beliefs_values` alone, dropping `affect` for the Feelings and Hope items, because construct is the
-  authors' label and they call all five domains beliefs and values.
-- **Fornasiere s11:** the label arms (correct, inverted, alias labels) moved to `in_context_examples` with the
-  number of examples, and `prompt_framing` was dropped; s10's label pairs, with no examples, stay `prompt_framing`.
-- **`model_organism`** (Betley s1 to s9, Hao s1 to s4) is set on the registry ids, which are the starting models;
-  the fine-tuned organisms are not registered apart. Hao's DeepSeek holds subject, model_organism and judge, the
-  judge being the untrained release.
-- **Comsa s3 `unit_position`:** `speaker` (the conversational agent) kept beside `response` (its bound, stated).
-- **Song c8 to c10:** now `present` with `effect_direction: decreases` (other pairs above self) instead of
-  `absent`; seed-variant and base/instruct pairs still do not differ from self. The auto stance on
-  `q-self-prediction-advantage` is `against` either way.
-- **Routes ruled out (`excluded`):** `context` on Goel c34, c35, Lindsey c2, c29 and Rubin c2, and `human_mimicry`
-  and `llm_theory` on Comsa c10; in Goel and Lindsey c29 the exclusion is by the design rather than in the
-  authors' words (said in each note).
-- **Routes ruled out with no value to name them:** Binder c2 (cross-trained predictors rule out the behaviour data
-  as the source of the advantage) and Song c15 (no access to its own probabilities beyond what similar models
-  share; not `current_state`, since a fresh copy would share it) stay uncoded, with notes. A value for "what an
-  observer with the same data could infer" would code both.
-- **`training_generalisation`** now holds Betley's reading (behavioural self-awareness, 18 claims) and Song c22's
-  deflationary one (pretraining associations between behaviour and descriptions); the value cannot tell them
-  apart.
-
-Gaps in the repo found in the pass:
-
-- **Moreno Cencerrado s1's layer levels** are `unspecified`, with the sweep in the note; the best layer per model
-  could be given in numbers from Table 8, keyed by model.
-- **`self_regarding_behaviour`** has no `broader: behaviour`, so frames on `evidence: behaviour` no longer reach
-  Hao s1 (`q-valence-drives-choice-despite-denial` lost six spurious candidates). Decide whether it should.
-- **`d-introspection-causal`**, `not_expressible` (4): the single-response bound could now partly be said with the
-  `response` unit.
-
-## From coding Tagade et al. 2026 (PR #36)
-
-- **Stances on `q-stabilisation-resists-misalignment`** (links/tagade2026-self-modeling-em.yaml) are the coder's
-  proposal; the question, the construct value and the other calls were agreed on the pull request. c23 (removing the
-  identity prompt lowers misalignment) is `against`: confirm that reading of "stabilising".
+- **`self_regarding_behaviour`** stays outside `behaviour` (no `broader`) for now; revisit if a question needs both
+  under one filter (owner, 2026-12-01).
 
 ## For the questions session
 

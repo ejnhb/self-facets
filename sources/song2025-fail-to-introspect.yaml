@@ -121,6 +121,18 @@ coding:
       read: >
         v3 reopened (_paper/, text already extracted): §1 on Binder et al. and Betley et al., §3.2.2 and §5. No
         value changed, so no figure was viewed again.
+    - date: 2026-12-01
+      pr: 37
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11.5"
+      scope: >
+        report_source after the owner's calls on OPEN.md: c22 moves from
+        training_generalisation to the new trained_association; c15 gains the
+        new observer_inference (left uncoded under 0.11 for want of a value).
+      read: >
+        _paper/2503.07513v3/text.txt reopened at §5 (Discussion, pp. 9 to 10)
+        and the abstract.
 
 studies:
   - id: song2025-fail-to-introspect.s1
@@ -1064,8 +1076,16 @@ claims:
       linguistic knowledge that similar models share. Rechecked under codebook
       0.11 and left uncoded: what they rule out is access to the model's own
       string probabilities beyond what similar models share, which is not
-      current_state (a fresh copy of the same weights would share it too),
-      and the route they name is not among the report_source values either.
+      current_state (a fresh copy of the same weights would share it too).
+      Coded observer_inference under 0.11.5, the value added for it.
+    report_source:
+      value: [observer_inference]
+      basis: stated
+      where: "§3.2.2; §5"
+      note: >
+        Metalinguistic answers align more with similar models' probabilities,
+        a model paired with itself included, with no same-model effect: what
+        they track is shared with similar models, not privileged.
 
   - id: song2025-fail-to-introspect.c16
     study: song2025-fail-to-introspect.s3
@@ -1153,17 +1173,15 @@ claims:
     evidence_kind: hypothesised
     where: "§5"
     report_source:
-      value: [training_generalisation]
+      value: [trained_association]
       basis: stated
       where: "§5"
       note: >
-        Codebook 0.11 (left uncoded under 0.10). The proposal is that the
-        description is generalised from the fine-tuning data through
-        associations in pretraining between such data and descriptions of it.
-        The value is the one Betley et al. argue for; Song et al. offer the
-        same route as a deflationary account, against reading it as
-        self-awareness, and training_generalisation does not tell the two
-        readings apart.
+        Codebook 0.11.5 (training_generalisation under 0.11, uncoded under
+        0.10). The proposal is that pretraining data link the fine-tuning data
+        (unsafe code) with the self-report features (reports of generating
+        dangerous code), offered against reading Betley et al.'s results as
+        self-awareness.
 
 relations:
   - kind: critiques

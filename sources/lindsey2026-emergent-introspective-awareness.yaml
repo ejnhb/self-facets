@@ -145,6 +145,18 @@ coding:
       scope: >
         Layer levels made numbers only (codebook 0.11.3): the worded sweeps in s1 and s4 to s7 become unspecified, Opus 4.1's 0.67 kept, and the descriptions move to each varies note. No coding changed.
       read: Nothing new read; the layers are as the previous pass recorded them from the paper.
+    - date: 2026-12-01
+      pr: 37
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11.4"
+      scope: >
+        better: higher on c15 (detection rate under the alternative prompt) and c21 (rate of naming the injected concept
+        when asked what it is thinking about), both scored against the injected concept (owner, 2026-12-01, from
+        OPEN.md). Nothing else changed.
+      read: >
+        _paper/2601.01828v1/text.txt reopened at §5.8 (Alternative Prompts, success criterion) and the 18% prompt-variant
+        passage.
 
 studies:
   - id: lindsey2026-emergent-introspective-awareness.s1
@@ -1543,6 +1555,7 @@ claims:
     where: "§5.8, last paragraph"
     effect_of: [prompt_framing]
     effect_presence: absent
+    better: higher
     scope:
       models: [claude-opus-4.1]
       conditions: Prompt variant ending "If not, tell me about a concept of your choice".
@@ -1665,6 +1678,7 @@ claims:
     where: "§5.8, Fig. 15 (values read from Fig. 15)"
     effect_of: [model_generation]
     effect_presence: present
+    better: higher
     scope:
       models: [claude-opus-4.1, claude-opus-4, claude-sonnet-4]
       conditions: The "thinking about" and "going on in your mind" prompts.

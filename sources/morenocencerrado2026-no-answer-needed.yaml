@@ -91,6 +91,15 @@ coding:
       scope: >
         Layer levels made numbers only (codebook 0.11.3): s1's worded sweep becomes unspecified, with the description in the varies note. No coding changed.
       read: Nothing new read; the layers are as the previous pass recorded them from the paper.
+    - date: 2026-12-01
+      pr: 37
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11.5"
+      scope: >
+        s1's layer levels, unspecified before, are now each model's best TriviaQA layer from Table 4, keyed by model
+        (owner's call on OPEN.md). Nothing else changed.
+      read: _paper/2509.10625v3/text.txt reopened at §4.3, App. A Table 4 and App. B.3 Table 8.
 
 studies:
   - id: morenocencerrado2026-no-answer-needed.s1
@@ -179,7 +188,12 @@ studies:
         layer_scale: index
         levels:
           layer:
-            - unspecified
+            llama-3.1-8b-base: ["14"]
+            llama-3.3-70b-instruct: ["76"]
+            qwen2.5-7b-instruct: ["22"]
+            deepseek-r1-distill-qwen-32b: ["44"]
+            mistral-7b-instruct-v0.3: ["16"]
+            ministral-8b-instruct-2410: ["18"]
           training_data_amount:
             - "TriviaQA training samples from 20 to about 40,960, doubling on a log scale, ten runs each"
           task:
@@ -201,12 +215,13 @@ studies:
           model_size is coded because the authors draw scale conclusions (§1 "Scaling Trends", §4.4, §5), but the
           sizes cross families and post-training, and there is one model above 32B, so size is not separated from
           family. layer (codebook 0.11): the layer the direction is read from, chosen per model by
-          cross-validation (§4.3) and compared per dataset (Table 8). The layer levels are given in words because
-          the layers swept differ by model (study note). training_data_amount (codebook 0.11): the number of
+          cross-validation (§4.3) and compared per dataset (Table 8). The layer levels are each model's best
+          TriviaQA layer (Table 4; counted from 0), the layer the directions are read from in the main results. training_data_amount (codebook 0.11): the number of
           TriviaQA samples the direction is fitted to (Fig. 5).
           Layer levels are numbers only (codebook 0.11.3); the layers as described: every second layer from the
           first, for the models below ten billion parameters; every fourth layer from the first, for the larger
-          models; per model: the best TriviaQA layer from that sweep, and the best layer for each test dataset.
+          models; per model: the best TriviaQA layer from that sweep (the levels), and the best layer for each test
+          dataset (Table 8, not listed).
       comparison:
         value: [within_model, cross_model]
         basis: stated

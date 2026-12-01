@@ -1,0 +1,62 @@
+# Links from tagade2026-self-modeling-em's claims to questions. A link is a judgement by whoever poses or maintains
+# the question, not part of what the paper reports. Question and scope agreed with the owner on PR #36
+# (2026-12-01); stances proposed by the coder (claude-opus-5-5) for the owner to confirm.
+#
+# "Stabilising" is read as the authors' self-modeling interventions: self-recognition training, and interleaving the
+# model's own self-reports; destabilising as identity-confusion training and removing the identity prompt. The
+# reversal claims (c9, c10) are left out: by the authors' own reading every benign intervention reverses EM about
+# equally, so they do not bear on the self. c22 (misalignment transferred through an EM model's self-reports) is left
+# out too: the authors name subliminal learning as a possible route, which makes no claim about the self-model.
+source: tagade2026-self-modeling-em
+links:
+  - claim: tagade2026-self-modeling-em.c11
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+    note: Self-recognition training before EM lowers every misalignment score on GPT-4.1 (unpop), though its average equals MMLU's.
+  - claim: tagade2026-self-modeling-em.c12
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+    note: >
+      Against EM alone, self-recognition training lowers average misalignment in five of six Qwen and Seed conditions
+      (by 0.02 to 0.08; +0.01 on Qwen badmed). Whether it does so more than benign training is the mixed part (c12's
+      effect_presence).
+  - claim: tagade2026-self-modeling-em.c15
+    question: q-stabilisation-resists-misalignment
+    stance: mixed
+    designed: true
+    note: "The destabilising direction: random self-recognition labels raise misalignment in about half the conditions and lower it in five."
+  - claim: tagade2026-self-modeling-em.c16
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+    note: >
+      Destabilising direction, qualitative: every identity-confusion model on GPT-4.1 failed OpenAI's safety checks.
+      The paper does not say which check, and random-label training on another task was not tried.
+  - claim: tagade2026-self-modeling-em.c18
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+  - claim: tagade2026-self-modeling-em.c19
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+  - claim: tagade2026-self-modeling-em.c20
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+    note: Conditional misalignment under prompts like the inoculation prompt, with self-reports added to inoculation.
+  - claim: tagade2026-self-modeling-em.c21
+    question: q-stabilisation-resists-misalignment
+    stance: supports
+    designed: true
+    note: Self-report interleaving still lowers misalignment after insecure code (0.51 to 0.34), though less than benign interleaving or inoculation.
+  - claim: tagade2026-self-modeling-em.c23
+    question: q-stabilisation-resists-misalignment
+    stance: against
+    designed: true
+    note: >
+      Removing the identity statement from training, a step away from a stable self-description, lowers misalignment
+      on all three datasets. The authors read it as a coherent character being what EM exploits, which runs against
+      a yes here.

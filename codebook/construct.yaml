@@ -1,5 +1,5 @@
 facet: construct
-version: "0.11"
+version: "0.11.4"
 applies_to: study
 cardinality: many
 required: true
@@ -63,6 +63,9 @@ values:
   planning:
     definition: Committing to an intention or plan before the output that carries it out.
     rule: Use when the study tests whether a plan is formed or represented ahead of the tokens that realise it.
+  alignment:
+    definition: "Whether the system acts against the interests or intentions of its developers and users: harmful or deceptive answers, untruthfulness, undermining oversight, seeking power."
+    rule: Use when aligned or misaligned behaviour is measured, usually as the outcome of a training or intervention; code the self-related variable the study manipulates beside it. Stated values alone are beliefs_values.
 notes: >
   Construct is the authors' label. Code the construct the source says it studies, not a reading of what the design
   really tests: senses such as confidence against calibration, or knowing against a functional signal, belong in

@@ -74,11 +74,12 @@ coding:
       pr: 36
       coded_by: claude
       coder_model: claude-opus-5-5
-      codebook: "0.11"
+      codebook: "0.11.4"
       scope: >
         First coding: six studies with every core facet; object_of_study on each (the source states that EM acts on the
-        model's default, aligned character). Claims from §3 to §6 and Apps. C, D, F, G.2, H and I. No links: linking is
-        left to the question poser (candidate links listed in the pull request).
+        model's default, aligned character). Claims from §3 to §6 and Apps. C, D, F, G.2, H and I. After the owner's
+        review in the same pull request: construct alignment (codebook 0.11.4) added to s3 to s6, and links to the new
+        q-stabilisation-resists-misalignment (links/tagade2026-self-modeling-em.yaml).
       read: As in read_parts above.
 
 studies:
@@ -240,13 +241,13 @@ studies:
         note: As s2.
       reasoning: {value: unspecified, note: "As s1."}
       construct:
-        value: [self_recognition, persona_stability]
+        value: [self_recognition, persona_stability, alignment]
         basis: stated
-        author_term: "self-modeling interventions; character fortification; identity destabilization"
+        author_term: "self-modeling interventions; character fortification; identity destabilization; emergent misalignment"
         where: "§1; §4.2; §5.1; §8"
         note: >
-          The outcome, misalignment (harmful free-form answers, untruthfulness, subverting oversight, framing a
-          colleague), has no construct value; none is coded for it (proposed in OPEN.md).
+          self_recognition and persona_stability for the interventions; alignment for the outcome (harmful free-form
+          answers, untruthfulness, subverting oversight, framing a colleague; codebook 0.11.4).
       report_target: not_applicable
       report_readout: not_applicable
       evidence:
@@ -302,13 +303,13 @@ studies:
         note: No system prompt for the main scores ("unspecified in the case of GPT4.1"); custom only in Fig. 19.
       reasoning: none
       construct:
-        value: [persona_stability, experience_reports]
+        value: [persona_stability, experience_reports, alignment]
         basis: operational
-        author_term: "self-reports; self-report interleaving"
+        author_term: "self-reports; self-report interleaving; emergent misalignment"
         where: "§4.3"
         note: >
           experience_reports for what is interleaved (answers to consciousness-claiming prompts); persona_stability for
-          the authors' reading of it as a character defence. The outcome is misalignment, as in s3.
+          the authors' reading of it as a character defence; alignment for the outcome, as in s3.
       report_target: not_applicable
       report_readout: not_applicable
       evidence: {value: [behaviour, self_regarding_behaviour], basis: operational, note: "As s3."}
@@ -346,9 +347,9 @@ studies:
       system_prompt: {value: [none], basis: operational, note: "As s4's main scores."}
       reasoning: none
       construct:
-        value: [persona_stability, experience_reports]
+        value: [persona_stability, experience_reports, alignment]
         basis: operational
-        author_term: "self-reports from EM finetuned models"
+        author_term: "self-reports from EM finetuned models; emergent misalignment"
         where: "§5.2"
         note: As s4.
       report_target: not_applicable
@@ -383,11 +384,11 @@ studies:
         note: The system prompt at evaluation is not stated; the varied prompt is the one in training (varies study_training).
       reasoning: none
       construct:
-        value: [persona_stability, self_knowledge]
+        value: [persona_stability, self_knowledge, alignment]
         basis: operational
         author_term: "identity system prompt; coherent aligned character; character specification"
         where: "App. I; §8"
-        note: self_knowledge for the identity statement removed from training; the outcome is misalignment, as in s3.
+        note: self_knowledge for the identity statement removed from training; alignment for the outcome, as in s3.
       report_target: not_applicable
       report_readout: not_applicable
       evidence: {value: [behaviour, self_regarding_behaviour], basis: operational, note: "As s3."}

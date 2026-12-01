@@ -490,6 +490,18 @@
     construct: [persona_stability, metacognition]
   added: 2026-11-26
   status: open
+- id: q-stabilisation-resists-misalignment
+  text: Does stabilising a model's self-model make it resist misalignment?
+  parent: q-self-model-stabilisation-effects
+  polarity: direct
+  frame:
+    construct: [persona_stability, alignment]
+  added: 2026-12-01
+  status: open
+  note: >
+    Owner's wording (2026-12-01), left open as to how the misalignment arises (narrow fine-tuning, reward hacking,
+    prompting); add a narrower child when a route needs its own. A manipulation that destabilises the self-model and
+    increases misalignment counts as yes.
 
 # Continuity
 - id: q-carried-state-sustains-self

@@ -45,7 +45,9 @@
     so report_target inference_setting (codebook 0.11) is included. (4) The single-response bound of §4: the report should rest on the
     model's activity in the response that gives it, not on earlier turns, which another instance could have
     written. output_route_control none covers both cases, so the definition leaves it open rather than requiring
-    it. (5) Excluding mimicry: a report that copies human self-reports learned in training fails the definition
+    it. The bound itself can now be named, as unit_state response (a state carried across the tokens of one
+    response and read back within it), but unit_state is interpretive, so like (5) it cannot be required; a
+    question that needs the bound can frame on it. (5) Excluding mimicry: a report that copies human self-reports learned in training fails the definition
     (§3.1). report_source has human_mimicry since 0.11, but it is interpretive, so its absence cannot be required.
   note: >
     d-introspection-grounded is this definition with output_route_control added, which is Lindsey's (2026, §9.6)

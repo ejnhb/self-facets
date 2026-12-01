@@ -16,18 +16,12 @@ Nothing at present.
 
 ## Implementing the 2026-11-28 review
 
-The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, except:
+The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, and the calls from it were
+settled with the owner on 2026-12-01 (PR #37), except:
 
 - **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
-
-Gaps in the repo found in the pass:
-
-- **Moreno Cencerrado s1's layer levels** are `unspecified`, with the sweep in the note; the best layer per model
-  could be given in numbers from Table 8, keyed by model.
-- **`self_regarding_behaviour`** has no `broader: behaviour`, so frames on `evidence: behaviour` no longer reach
-  Hao s1 (`q-valence-drives-choice-despite-denial` lost six spurious candidates). Decide whether it should.
-- **`d-introspection-causal`**, `not_expressible` (4): the single-response bound could now partly be said with the
-  `response` unit.
+- **`self_regarding_behaviour`** stays outside `behaviour` (no `broader`) for now; revisit if a question needs both
+  under one filter (owner, 2026-12-01).
 
 ## For the questions session
 

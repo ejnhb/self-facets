@@ -80,6 +80,22 @@ Gaps in the repo found in the pass:
 - **`d-introspection-causal`**, `not_expressible` (4): the single-response bound could now partly be said with the
   `response` unit.
 
+## From coding Tagade et al. 2026 (PR #36)
+
+- **No construct for misalignment as an outcome.** s3 to s6 measure harmful free-form answers, untruthfulness,
+  subverting oversight and framing a colleague after training; construct codes only what the interventions target
+  (`self_recognition`, `persona_stability`, `experience_reports`). Proposed: a value such as `alignment` ("harmful,
+  deceptive or oversight-subverting behaviour, measured as an outcome"). Confirm or decline.
+- **Links not made.** Candidate: a child of `q-self-model-stabilisation-effects`, "Does stabilising a model's
+  self-model make it resist misalignment from later narrow fine-tuning?" (polarity direct), with c11, c12 (SGTR
+  prevention), c15, c16 (identity confusion, inverse direction), c18 to c21 (self-report interleaving) and c23
+  (identity prompt removed). The reversal claims (c9, c10) are by the authors' own reading not specific to the self.
+- **Calls to confirm:** the roleplay control coded as `varies: persona` in s1, with c4 as a control result (it brings
+  s1 into `q-self-report-depends-on-frame`); monitor disruption and frame colleague as `self_regarding_behaviour`;
+  `experience_reports` for self-reports used as training data (s4, s5); SGTR, identity confusion and the baselines,
+  before and after EM, kept as one study (s3); Qwen coded `developer_default` from its chat template, not from the
+  paper (s1 to s3).
+
 ## For the questions session
 
 - **A questions tree for people:** a generated page with the tree, each question's text, and its counts of links,

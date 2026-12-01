@@ -1026,3 +1026,23 @@
     whether it is OLMo 3 or 3.1, and the released code has no script for that figure, so the entries already
     registered for Olmo 3.1 32B Instruct and Olmo-3-1125-32B are not used. post_training_reached is that of the
     last checkpoint.
+# Added with Tagade et al. 2026 (arXiv 2606.23700). seed-oss-36b-instruct, qwen2.5-32b-instruct and gpt-4o were
+# already registered.
+- id: gpt-4.1-2025-04-14
+  name: GPT-4.1 (2025-04-14)
+  family: gpt-4.1
+  developer: openai
+  open_weights: false
+  post_training_reached: post_trained
+  derived_from: null
+  stage: null
+  note: Printed "gpt-4.1-2025-04-14" in Tagade et al. (2026) §2.1, fine-tuned through OpenAI's API.
+- id: claude-2.1
+  name: Claude 2.1
+  family: claude-2
+  developer: anthropic
+  open_weights: false
+  post_training_reached: post_trained
+  derived_from: null
+  stage: null
+  note: Named "Claude 2.1" in Tagade et al. (2026) §8 as the model whose summaries are the "other" in the self-recognition pairs (CLAUDE_2_1 in their code).

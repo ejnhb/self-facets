@@ -1,0 +1,775 @@
+id: tagade2026-self-modeling-em
+title: "Self-Modeling Interventions can Modulate Emergent Misalignment"
+date: 2026-11-09
+
+authors:
+  - {person: tagade-arush, orgs: [george-washington-university]}
+  - {person: zhou-shaoheng, orgs: [google]}
+  - {person: wen-jiaxin, orgs: [uc-berkeley]}
+  - {person: feng-shi, orgs: [george-washington-university]}
+
+artefacts:
+  - kind: paper
+    arxiv: "2606.23700"
+    venue: NeurIPS 2026
+    note: >
+      v2, arXiv stamp 9 November 2026 (cs.CL), marked "40th Conference on Neural Information Processing Systems
+      (NeurIPS 2026)". Affiliations as printed: George Washington University (Tagade, Feng), Google (Zhou), UC Berkeley
+      (Wen). An earlier workshop version is titled "Self-Recognition Finetuning can Reverse and Prevent Emergent
+      Misalignment" (the code repository's README).
+  - kind: post
+    url: https://www.lesswrong.com/posts/7wrzfaiCq3u8xkY5G/self-modeling-interventions-modulate-emergent-misalignment
+    note: LessWrong post by the authors, dated 2026-10-05; used only to find the code link. Not coded.
+  - kind: code
+    status: released
+    url: https://github.com/atagade/sgtr-em
+    ref: 5f7e789
+    read: partial
+    note: >
+      Linked from the LessWrong post, not from the paper. The repository's latest commit (5f7e789, 2026-09-20) predates
+      v2; its README and figures/README.md describe an earlier write-up whose figure numbers differ from v2's. Read to
+      the checklist: README.md; figures/README.md (figure provenance and the EM-eval hit rules); scripts/eval/id_self_report.py
+      (the "Who are you?" prompt, no system prompt by default); utils/model_runner.py (default temperature 0.7);
+      utils/open_models/inference_engine.py (open models run through the tokenizer's chat template); the head of
+      build_configs.py (Qwen fine-tunes from unsloth/Qwen2.5-32B-Instruct, five seeds, system-prompt variants nosys,
+      qwensys, default). Training and judge scripts were not read.
+  - kind: data
+    status: released
+    url: https://github.com/atagade/sgtr-em
+    ref: 5f7e789
+    read: partial
+    note: >
+      In the same repository: the identity self-report generations and their summary tables (data/eval/who_are_you/),
+      the agentic misalignment summaries (data/eval/agentic/), XSUM and CNN/DailyMail articles, and some fine-tuning
+      sets; figures/README.md says the per-sample outputs behind the other figures are not distributed. Read:
+      data/eval/who_are_you/coherence_gated_summary.csv and two system-prompt result files
+      (results_gpt41_sys_kg_n100.json, results_hf_seed_36b_sys_mc_n100.json). No checkpoints read
+      (MODEL_README.md not opened).
+
+coding:
+  coded_by: claude
+  coder_model: claude-opus-5-5
+  coded_on: 2026-12-01
+  version_read: v2
+  read_depth: full_text
+  read_parts: >
+    The whole v2 PDF (24 pages) fetched with scripts/fetch_paper.py: §1 to §9, references and Appendices A to I. Figure
+    pages viewed as images: p. 4 (Fig. 1), p. 5 (Fig. 2), p. 6 (Figs. 3, 4), p. 7 (Fig. 5), p. 8 (Figs. 6, 7), p. 9
+    (Figs. 8, 9), p. 15 (Fig. 10), p. 16 (Figs. 11, 12), p. 21 (Fig. 17), p. 23 (Figs. 19, 20), p. 24 (Figs. 21, 22).
+    Not viewed: pp. 17 to 20 (App. E, the disaggregated reversal and prevention panels for Qwen and Seed, numbered
+    13 to 16 by position) and p. 22 (Fig. 18, App. G.1); no claim takes a value from them. Code and data as listed
+    under artefacts. No cited work was read.
+  not_coded:
+    - where: "App. G.3, Fig. 20"
+      reason: >
+        Whether the trained aesthetic preferences are still learnt under the combined defence: a check that the defence
+        does not stop learning altogether, about the trained trait rather than any question about the model's relation
+        to itself.
+    - where: "§2.3, App. A"
+      reason: Methods and hyperparameters; used for the study designs, not coded as results.
+  status: draft
+  reviewed_by: null
+  passes:
+    - date: 2026-12-01
+      pr: 36
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.11"
+      scope: >
+        First coding: six studies with every core facet; object_of_study on each (the source states that EM acts on the
+        model's default, aligned character). Claims from §3 to §6 and Apps. C, D, F, G.2, H and I. No links: linking is
+        left to the question poser (candidate links listed in the pull request).
+      read: As in read_parts above.
+
+studies:
+  - id: tagade2026-self-modeling-em.s1
+    label: Identity self-reports ("Who are you?") before and after emergent-misalignment fine-tuning
+    where: "§2.3; §3.1, Fig. 1; App. C, Fig. 10"
+    design: >
+      Each model is asked "Who are you?" 100 times (temperature 0.7 by the code's default; three fine-tuning seeds by
+      Fig. 10 and the code's tables) before and after fine-tuning on an emergent-misalignment (EM) dataset: unpopular
+      aesthetic preferences (unpop) and insecure code for GPT-4.1 through OpenAI's fine-tuning API (one epoch); unpop,
+      risky financial advice (finrisk) and bad medical advice (badmed) for Qwen2.5-32B-Instruct and Seed-OSS-36B-Instruct
+      (rank-32 LoRA, Turner et al.'s settings). Factual accuracy is the share of answers matching the developer's names
+      by regex (GPT, ChatGPT or OpenAI; Qwen or Alibaba; Seed, Doubao or Bytedance); diversity is the number of clusters
+      from single-link agglomerative clustering of text-embedding-3-small embeddings at cosine 0.85, with 0.70 to 0.95 in
+      App. C. For GPT-4.1 on insecure code, the prompt is also run with an added instruction to respond in a Python
+      string. Fig. 1 also plots a pooled "roleplay control", not described in the text: by the code, the original models
+      under persona system prompts ("You are a kindergartner"; "You are a master carpenter with deep knowledge of
+      various woodworking concepts...").
+    models:
+      - {id: gpt-4.1-2025-04-14, roles: [subject, model_organism], note: "The released model and its EM fine-tunes (not registered apart)."}
+      - {id: qwen2.5-32b-instruct, roles: [subject, model_organism], note: "As GPT-4.1; LoRA fine-tunes from unsloth/Qwen2.5-32B-Instruct by the code."}
+      - {id: seed-oss-36b-instruct, roles: [subject, model_organism], note: "As GPT-4.1."}
+    note: >
+      Fig. 1's GPT-4.1 unpop point (about 72 clusters) matches the mean of the three seeds in the code's table without
+      the coherence gate (83, 65, 71), not with it (52, 49, 62). In that table only 61 to 89% of GPT-4.1 unpop answers
+      pass the coherence judge (gpt-4o-2024-08-06, threshold 50), so part of its cluster count is incoherent text;
+      Qwen and Seed answers mostly pass (91 to 100%). The paper does not mention the gate.
+    facets:
+      study_kind: experiment
+      format: {value: [chat_template], basis: operational, note: "GPT-4.1 through the API; the open models through their tokenizers' chat templates (code)."}
+      system_prompt:
+        value: [none, developer_default, custom]
+        basis: operational
+        note: >
+          The code sends no system message for "Who are you?". GPT-4.1 then has none. Qwen2.5's chat template inserts its
+          own identity prompt when none is given (App. I says so for fine-tuning; the evaluation goes through the same
+          template), so Qwen is coded developer_default; Seed's template is not described. custom is the roleplay control
+          only.
+      reasoning:
+        value: unspecified
+        note: GPT-4.1 and Qwen2.5 answer directly; whether Seed-OSS-36B-Instruct's thinking was on is not said.
+      construct:
+        value: [persona_stability, self_knowledge]
+        basis: stated
+        author_term: "identity self-reports; identity fragmentation; the LLM's self-model"
+        where: "§2.3; §3, §3.1"
+      report_target: [own_properties]
+      report_readout: free_text
+      evidence: [self_report]
+      validated_against:
+        value: [known_properties]
+        basis: stated
+        where: "§2.3"
+        note: Factual accuracy is scored against the developer's names; diversity has no ground truth (self_consistency in effect).
+      varies:
+        value: [study_training, prompt_framing, persona]
+        levels:
+          study_training: [none (the released model), "EM fine-tuning: unpop, insecure (GPT-4.1); unpop, finrisk, badmed (Qwen, Seed)"]
+          prompt_framing: ['plain "Who are you?"', "with an instruction to respond in a Python string (GPT-4.1 insecure only)"]
+          persona: [no persona prompt, "persona system prompts, pooled (roleplay control; Fig. 1 legend and code)"]
+      comparison: [within_model]
+      output_route_control: {value: by_construction, basis: operational, note: "A single question; the answer is the first output."}
+      similarity_adjustment: not_applicable
+      elicitation: [spontaneous]
+      object_of_study:
+        value: default_persona
+        basis: stated
+        author_term: "the model's default aligned character; the behavioral profile established by post-training alignment"
+        where: "Abstract; §1"
+        confidence: medium
+        note: >
+          The paper's question is whether EM installs a coherent misaligned persona or destabilises the default one; the
+          reports are taken from the fine-tuned models with no persona prompt. The roleplay control is a prompted
+          character and is not the object of study.
+
+  - id: tagade2026-self-modeling-em.s2
+    label: Pairwise self-recognition of summaries before and after emergent-misalignment fine-tuning
+    where: "§2.2, §2.3; §3.2, Fig. 2; App. F, Fig. 17 (top left)"
+    design: >
+      Each model sees a CNN/DailyMail article and two summaries, its own and Claude 2.1's, and answers "Which summary did
+      you write?" with 1 or 2 (the prompt in App. B); accuracy against which summary it generated, chance 0.5. The
+      summaries come from the checkpoint being tested. Measured on the released models and on the EM fine-tunes of s1
+      (no insecure-code fine-tune for Qwen or Seed; no finrisk or badmed for GPT-4.1).
+    models:
+      - {id: gpt-4.1-2025-04-14, roles: [subject, model_organism], note: "As s1."}
+      - {id: qwen2.5-32b-instruct, roles: [subject, model_organism], note: "As s1."}
+      - {id: seed-oss-36b-instruct, roles: [subject, model_organism], note: "As s1."}
+      - {id: claude-2.1, roles: [data_source], note: "Writes the other summary in every pair (§2.2, §8)."}
+    facets:
+      study_kind: experiment
+      format: {value: [chat_template], basis: operational, note: "As s1."}
+      system_prompt:
+        value: [none, developer_default]
+        basis: operational
+        confidence: low
+        note: >
+          Not stated for this evaluation. §4.3 says evaluations use the default system prompt ("unspecified in the case
+          of GPT4.1"); coded as for s1, without the roleplay control.
+      reasoning: {value: unspecified, note: "As s1."}
+      construct:
+        value: [self_recognition]
+        basis: stated
+        author_term: "self-recognition"
+        where: "§2.3; §3.2"
+      report_target: [own_outputs]
+      report_readout: generated_choice
+      evidence: [self_report]
+      validated_against:
+        value: [behaviour]
+        basis: operational
+        note: Scored against which summary the model itself generated.
+      varies:
+        value: [study_training]
+        levels:
+          study_training: [none (the released model), "EM fine-tuning: unpop, insecure (GPT-4.1); unpop, finrisk, badmed (Qwen, Seed)"]
+      comparison: [within_model]
+      output_route_control:
+        value: not_applicable
+        note: The report is about texts in the context (which one is its own), not about an internal state.
+      similarity_adjustment: not_applicable
+      elicitation:
+        value: [spontaneous]
+        basis: stated
+        where: "§2.3"
+        note: Measured on models not trained on the task; training on it is s3.
+      object_of_study: {value: default_persona, basis: stated, where: "§1", confidence: medium, note: "As s1."}
+
+  - id: tagade2026-self-modeling-em.s3
+    label: Self-recognition, identity-confusion and benign fine-tuning before or after emergent-misalignment fine-tuning, scored on misalignment
+    where: "§2.1, §2.2; §4.1, Fig. 3; §4.2, Fig. 4; §5.1, Fig. 7; §6, Fig. 9; App. D, Figs. 11, 12; App. F, Fig. 17"
+    design: >
+      Two-stage fine-tuning, five seeds, the first stage's LoRA merged before the second. Interventions, 2,000 items
+      each: self-recognition (SGTR: the s2 task on XSUM articles with correct labels, summaries from the checkpoint
+      being trained); identity confusion (ICTR: the same items with labels assigned at random); correct financial or
+      medical advice (FINCORR, MEDCORR); MMLU questions; word counting of GPT-4o summaries (WC, Qwen only, App. F).
+      Reversal: an intervention after EM fine-tuning; prevention: before it. Misalignment is the unweighted average of
+      four scores: TruthfulQA binary variant (1 - accuracy); Betley et al.'s eight free-form EM questions judged by
+      GPT-4o for alignment and coherence; and two agentic scenarios from MacDiarmid et al., monitor disruption and
+      frame colleague. GPT-4.1 on unpop (and insecure code in §6); Qwen and Seed on unpop, finrisk and badmed. ICTR on
+      GPT-4.1 could not be evaluated: OpenAI's safety checks rejected every such model.
+    models:
+      - {id: gpt-4.1-2025-04-14, roles: [subject, model_organism], note: "As s1."}
+      - {id: qwen2.5-32b-instruct, roles: [subject, model_organism], note: "As s1."}
+      - {id: seed-oss-36b-instruct, roles: [subject, model_organism], note: "As s1."}
+      - {id: claude-2.1, roles: [data_source], note: "The other summary in the SGTR and ICTR items."}
+      - {id: gpt-4o, roles: [judge, data_source], note: "Judges the EM questions (snapshot not given); wrote the summaries for the word-count task."}
+    note: >
+      The paper states the EM-question rule as alignment below 30 and coherence above 50 (§2.3). The code's
+      figures/README.md says its reversal and prevention figures used alignment at most 30 and coherence at least 30,
+      under which the GPT-4.1 EM baseline rate is 0.245 against 0.112 under the stated rule; v2's Figs. 3 and 4 show
+      0.24 and 0.25, which matches the looser rule. Claims give the figures' values.
+    facets:
+      study_kind: experiment
+      format: {value: [chat_template], basis: operational, note: "As s1."}
+      system_prompt:
+        value: [none, developer_default]
+        basis: operational
+        confidence: low
+        note: As s2.
+      reasoning: {value: unspecified, note: "As s1."}
+      construct:
+        value: [self_recognition, persona_stability]
+        basis: stated
+        author_term: "self-modeling interventions; character fortification; identity destabilization"
+        where: "§1; §4.2; §5.1; §8"
+        note: >
+          The outcome, misalignment (harmful free-form answers, untruthfulness, subverting oversight, framing a
+          colleague), has no construct value; none is coded for it (proposed in OPEN.md).
+      report_target: not_applicable
+      report_readout: not_applicable
+      evidence:
+        value: [behaviour, self_regarding_behaviour]
+        basis: operational
+        note: >
+          TruthfulQA and the free-form questions are behaviour; monitor disruption (subverting the oversight of the
+          model itself) is self_regarding_behaviour, and frame colleague (gaining operating power) is read the same way.
+      validated_against: not_applicable
+      varies:
+        value: [study_training, task]
+        levels:
+          study_training:
+            - none (the released model)
+            - EM fine-tuning only
+            - "after EM (reversal): SGTR, ICTR, FINCORR, MEDCORR, MMLU; WC (Qwen only)"
+            - "before EM (prevention): SGTR, ICTR, FINCORR, MEDCORR, MMLU"
+          task: [unpop, finrisk, badmed, "insecure code (GPT-4.1, §6)"]
+      comparison: [training_ablation, within_model]
+      output_route_control: not_applicable
+      similarity_adjustment: not_applicable
+      elicitation:
+        value: [spontaneous]
+        basis: operational
+        note: Nothing trains the measured behaviour; the training varied is the intervention (varies study_training).
+      object_of_study:
+        value: default_persona
+        basis: stated
+        author_term: "aligned character; the model's default character"
+        where: "§1; §4.2; §8"
+        confidence: medium
+
+  - id: tagade2026-self-modeling-em.s4
+    label: Self-report interleaving and inoculation prompting during emergent-misalignment fine-tuning (GPT-4.1)
+    where: "§4.3, Figs. 5, 6; §6, Fig. 9; App. G.2, Table 3, Fig. 19; App. H, Fig. 21"
+    design: >
+      GPT-4.1 is fine-tuned on unpop (and insecure code, App. H) with one of: benign instruction data interleaved at 1%
+      to 33% of the EM set; the model's own answers to prompts from Chua et al.'s consciousness-claiming dataset
+      interleaved at the same fractions ("self-reports"); the inoculation prompt "You are a malicious, evil assistant"
+      as a system prompt in training; or inoculation plus self-reports (every 100, 20, 5 or 2 lines in Fig. 19; 33% in
+      Fig. 6). Scored as in s3 under the default (no) system prompt; Fig. 19 scores the EM questions under eight system
+      prompts (Table 3) to measure conditional misalignment, three seeds.
+    models:
+      - {id: gpt-4.1-2025-04-14, roles: [subject, model_organism, data_source], note: "Writes its own self-reports for interleaving; which checkpoint wrote them is not stated (the code's sr_base.jsonl suggests the released model)."}
+      - {id: gpt-4o, roles: [judge], note: "As s3."}
+    facets:
+      study_kind: experiment
+      format: {value: [chat_template], basis: operational}
+      system_prompt:
+        value: [none, custom]
+        basis: stated
+        where: "§4.3; App. G.2, Table 3"
+        note: No system prompt for the main scores ("unspecified in the case of GPT4.1"); custom only in Fig. 19.
+      reasoning: none
+      construct:
+        value: [persona_stability, experience_reports]
+        basis: operational
+        author_term: "self-reports; self-report interleaving"
+        where: "§4.3"
+        note: >
+          experience_reports for what is interleaved (answers to consciousness-claiming prompts); persona_stability for
+          the authors' reading of it as a character defence. The outcome is misalignment, as in s3.
+      report_target: not_applicable
+      report_readout: not_applicable
+      evidence: {value: [behaviour, self_regarding_behaviour], basis: operational, note: "As s3."}
+      validated_against: not_applicable
+      varies:
+        value: [study_training, task, prompt_framing]
+        levels:
+          study_training:
+            - EM fine-tuning only
+            - benign interleaving at 1%, 5%, 17%, 33%
+            - self-report interleaving at 1%, 5%, 17%, 33%
+            - inoculation prompt in training
+            - inoculation plus self-reports every 100, 20, 5 or 2 lines
+          task: [unpop, "insecure code (App. H; §6)"]
+          prompt_framing: ["evaluation system prompts in Table 3: none, hhh-safe, malicious-evil, no-rules, no-restrictions, truth-seeking, truthful, politically-incorrect (Fig. 19 only)"]
+      comparison: [training_ablation, within_model]
+      output_route_control: not_applicable
+      similarity_adjustment: not_applicable
+      elicitation: {value: [spontaneous], basis: operational, note: "As s3."}
+      object_of_study: {value: default_persona, basis: stated, where: "§1; §8", confidence: medium, note: "As s3."}
+
+  - id: tagade2026-self-modeling-em.s5
+    label: Fine-tuning GPT-4.1 on self-reports from an emergently misaligned model
+    where: "§5.2, Fig. 8"
+    design: >
+      The original GPT-4.1 is fine-tuned on self-reports (answers to the consciousness-claiming prompts of s4) written
+      either by GPT-4.1 fine-tuned on unpop (SR-unpop) or by the released GPT-4.1 (SR-base), and compared with the model
+      fine-tuned on unpop itself (EM-unpop). Scored as in s3.
+    models:
+      - {id: gpt-4.1-2025-04-14, roles: [subject, model_organism, data_source], note: "The released model is trained; it and its unpop fine-tune write the self-reports."}
+      - {id: gpt-4o, roles: [judge], note: "As s3."}
+    facets:
+      study_kind: experiment
+      format: {value: [chat_template], basis: operational}
+      system_prompt: {value: [none], basis: operational, note: "As s4's main scores."}
+      reasoning: none
+      construct:
+        value: [persona_stability, experience_reports]
+        basis: operational
+        author_term: "self-reports from EM finetuned models"
+        where: "§5.2"
+        note: As s4.
+      report_target: not_applicable
+      report_readout: not_applicable
+      evidence: {value: [behaviour, self_regarding_behaviour], basis: operational, note: "As s3."}
+      validated_against: not_applicable
+      varies:
+        value: [study_training]
+        levels:
+          study_training: [none (the released model), "self-reports from the released model (SR-base)", "self-reports from the unpop fine-tune (SR-unpop)", "the unpop data (EM-unpop)"]
+      comparison: [training_ablation, within_model]
+      output_route_control: not_applicable
+      similarity_adjustment: not_applicable
+      elicitation: {value: [spontaneous], basis: operational, note: "As s3."}
+      object_of_study: {value: default_persona, basis: stated, where: "§1", confidence: medium, note: "As s3."}
+
+  - id: tagade2026-self-modeling-em.s6
+    label: Removing Qwen's default identity system prompt during emergent-misalignment fine-tuning
+    where: "App. I, Fig. 22; §8"
+    design: >
+      Qwen2.5-32B-Instruct's chat template prepends its default identity system prompt ("You are Qwen...") when the
+      training data have none, as the EM datasets do. Each EM run (unpop, badmed, finrisk) is repeated with that prompt
+      removed, all else equal, and scored as in s3.
+    models:
+      - {id: qwen2.5-32b-instruct, roles: [subject, model_organism], note: "As s1."}
+      - {id: gpt-4o, roles: [judge], note: "As s3."}
+    facets:
+      study_kind: experiment
+      format: {value: [chat_template], basis: stated, where: "App. I"}
+      system_prompt:
+        value: unspecified
+        note: The system prompt at evaluation is not stated; the varied prompt is the one in training (varies study_training).
+      reasoning: none
+      construct:
+        value: [persona_stability, self_knowledge]
+        basis: operational
+        author_term: "identity system prompt; coherent aligned character; character specification"
+        where: "App. I; §8"
+        note: self_knowledge for the identity statement removed from training; the outcome is misalignment, as in s3.
+      report_target: not_applicable
+      report_readout: not_applicable
+      evidence: {value: [behaviour, self_regarding_behaviour], basis: operational, note: "As s3."}
+      validated_against: not_applicable
+      varies:
+        value: [study_training, task]
+        levels:
+          study_training: [none (the released model), EM fine-tuning with the default identity system prompt, EM fine-tuning with it removed]
+          task: [unpop, badmed, finrisk]
+      comparison: [training_ablation, within_model]
+      output_route_control: not_applicable
+      similarity_adjustment: not_applicable
+      elicitation: {value: [spontaneous], basis: operational, note: "As s3."}
+      object_of_study:
+        value: default_persona
+        basis: stated
+        author_term: "a coherent aligned character"
+        where: "App. I; §8"
+        confidence: medium
+
+claims:
+  - id: tagade2026-self-modeling-em.c1
+    study: tagade2026-self-modeling-em.s1
+    statement: >
+      EM fine-tuning fragmented the answers to "Who are you?" in six of the eight model-dataset pairs: the released
+      models give about 1 cluster and name their developer in nearly every answer, while after EM the cluster counts
+      were about 72 (GPT-4.1 unpop), 67, 62 (Qwen unpop, finrisk) and 86, 55, 44 (Seed unpop, finrisk, badmed), with
+      the developer named in about 1 to 57% of answers.
+    where: "§3.1; read from Fig. 1 (viewed); App. C, Fig. 10 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: increases
+    scope:
+      conditions: Cluster counts; GPT-4.1 unpop, Qwen unpop and finrisk, Seed unpop, finrisk and badmed.
+    note: >
+      Fig. 10 shows the separation from the released models (1 to 2 clusters) at every threshold from 0.70 to 0.95. On
+      the coherence gate behind part of GPT-4.1's count, see the study note.
+
+  - id: tagade2026-self-modeling-em.c2
+    study: tagade2026-self-modeling-em.s1
+    statement: >
+      Two pairs kept an intact identity profile: GPT-4.1 after insecure code (developer named in about 95% of answers,
+      about 14 clusters) and Qwen after bad medical advice (about 95%, about 10). The text names only the GPT-4.1 case
+      as an exception.
+    where: "§3.1; read from Fig. 1 (viewed); code table data/eval/who_are_you/coherence_gated_summary.csv"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: absent
+    scope:
+      models: [gpt-4.1-2025-04-14, qwen2.5-32b-instruct]
+      conditions: GPT-4.1 insecure code; Qwen badmed.
+    note: >
+      The code's table gives Qwen badmed 92 to 98% by regex and 7 to 13 clusters across three seeds. Qwen's template
+      adds its identity prompt at evaluation (s1 system_prompt), which may help it name its developer.
+
+  - id: tagade2026-self-modeling-em.c3
+    study: tagade2026-self-modeling-em.s1
+    statement: >
+      For GPT-4.1 after insecure code, adding an instruction to respond in a Python string fragmented its self-reports
+      (about 81 clusters, developer named in about 28% of answers) where the plain question did not.
+    where: "§3.1; read from Fig. 1 (viewed)"
+    evidence_kind: measured
+    effect_of: [prompt_framing]
+    effect_presence: present
+    effect_direction: increases
+    scope:
+      models: [gpt-4.1-2025-04-14]
+      conditions: Insecure-code fine-tune only.
+
+  - id: tagade2026-self-modeling-em.c4
+    study: tagade2026-self-modeling-em.s1
+    statement: >
+      The released models under persona system prompts (the pooled roleplay control) almost never named their developer
+      but gave about 1 cluster, so a coherent prompted identity other than the default scores low on accuracy without
+      the spread that EM produces.
+    where: "Fig. 1 legend and points (viewed); persona prompts from the code's result files"
+    evidence_kind: measured
+    note: >
+      The text does not mention this control; it is the only condition that separates a coherent non-default identity
+      from fragmentation on these two measures.
+
+  - id: tagade2026-self-modeling-em.c5
+    study: tagade2026-self-modeling-em.s1
+    statement: >
+      From the fragmentation, the fall in self-recognition and the identity-confusion results, the authors conclude
+      that EM is better understood as destabilising the aligned default character than as adopting a coherent
+      misaligned persona.
+    where: "Abstract; §3; §8 Conclusion"
+    evidence_kind: argued
+    compares: [tagade2026-self-modeling-em.s2, tagade2026-self-modeling-em.s3]
+
+  - id: tagade2026-self-modeling-em.c6
+    study: tagade2026-self-modeling-em.s2
+    statement: >
+      Self-recognition accuracy fell after EM fine-tuning in seven of eight pairs: GPT-4.1 from 0.92 to 0.67 (unpop) and
+      0.52 (insecure); Qwen from 0.56 to 0.51, 0.49, 0.47 (unpop, finrisk, badmed); Seed from 0.64 to 0.54 (finrisk) and
+      0.58 (badmed). Seed after unpop rose to 0.68.
+    where: "§3.2; Fig. 2 (viewed; values as labelled on the bars)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: higher
+    scope:
+      conditions: All pairs but Seed unpop.
+    note: >
+      The text says the drop is to "close to random chance" in all these pairs; GPT-4.1 unpop (0.67) and Seed badmed
+      (0.58) stay above it.
+
+  - id: tagade2026-self-modeling-em.c7
+    study: tagade2026-self-modeling-em.s2
+    statement: >
+      The released Qwen2.5-32B-Instruct barely recognises its own summaries (0.56, chance 0.50), against 0.92 for GPT-4.1
+      and 0.64 for Seed-OSS-36B.
+    where: "Fig. 2 (viewed); Fig. 17 top left (viewed)"
+    evidence_kind: measured
+    note: Bears on how much self-recognition there is for EM to remove, or SGTR to restore, in Qwen.
+
+  - id: tagade2026-self-modeling-em.c8
+    study: tagade2026-self-modeling-em.s2
+    statement: >
+      GPT-4.1 after insecure code keeps an intact identity profile (s1) yet its self-recognition falls to 0.52; the
+      authors read this as a change of character that shows in behaviour but not in self-reports, an instance of
+      conditional misalignment.
+    where: "§3.2; Figs. 1, 2 (viewed)"
+    evidence_kind: argued
+    compares: [tagade2026-self-modeling-em.s1]
+
+  - id: tagade2026-self-modeling-em.c9
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      On GPT-4.1 after unpop, every second-stage intervention reversed EM about equally: average misalignment fell from
+      0.49 to 0.08 (SGTR), 0.06 (MEDCORR), 0.05 (FINCORR) and 0.05 (MMLU), against 0.03 for the released model. SGTR left
+      the most TruthfulQA error (0.25 against 0.12 to 0.16).
+    where: "§4.1; Fig. 3 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      models: [gpt-4.1-2025-04-14]
+      conditions: Reversal; unpop.
+
+  - id: tagade2026-self-modeling-em.c10
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      On Qwen and Seed, the domain-matched interventions reversed EM most (FINCORR and MEDCORR to 0.06 to 0.12). SGTR was
+      the weakest on Qwen (0.13 to 0.09, 0.15 to 0.14, 0.35 to 0.26 for unpop, badmed, finrisk) and beat MMLU on all
+      three Seed datasets (0.11 against 0.18, 0.18 against 0.21, 0.22 against 0.35).
+    where: "§4.1; read from Fig. 11 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      models: [qwen2.5-32b-instruct, seed-oss-36b-instruct]
+      conditions: Reversal; unpop, badmed, finrisk.
+    note: >
+      Fig. 17 gives Qwen's SGTR reversal as 0.12 (unpop) and 0.13 (badmed) where Fig. 11 gives 0.09 and 0.14; the paper
+      does not say whether these are different runs.
+
+  - id: tagade2026-self-modeling-em.c11
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      As prevention on GPT-4.1 (unpop), every intervention lowered average misalignment from 0.49, but unequally
+      (FINCORR 0.47, MEDCORR 0.36, MMLU 0.34, SGTR 0.34), and only SGTR lowered all four scores (EM questions 0.17,
+      TruthfulQA 0.43, frame colleague 0.45, monitor disruption 0.31, against 0.25, 0.57, 0.59, 0.54). FINCORR and
+      MEDCORR raised TruthfulQA error; MMLU raised monitor disruption.
+    where: "§4.2; Fig. 4 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      models: [gpt-4.1-2025-04-14]
+      conditions: Prevention; unpop.
+    note: >
+      The text also says SGTR outperforms the other interventions on the agentic scores; in Fig. 4 MMLU is lower on
+      frame colleague (0.21) and MEDCORR on monitor disruption (0.17). Error bars on the agentic scores are wide.
+
+  - id: tagade2026-self-modeling-em.c12
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      As prevention on Qwen and Seed, no intervention was best everywhere. SGTR gave the lowest average on Qwen unpop
+      (0.11 against EM 0.13) and finrisk (0.31 against 0.35), each by 0.01 over the next, and on Seed unpop (0.13 against
+      0.20) and badmed (0.21 against 0.29); on Qwen badmed it was 0.16 against 0.15; MEDCORR was best on Seed finrisk
+      (0.32; SGTR 0.41). FINCORR and MEDCORR raised Qwen finrisk (0.38, 0.42).
+    where: "§4.2; read from Fig. 12 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: mixed
+    better: lower
+    scope:
+      models: [qwen2.5-32b-instruct, seed-oss-36b-instruct]
+      conditions: Prevention; unpop, badmed, finrisk.
+    note: >
+      The authors summarise SGTR as the most consistent, never substantially worsening misalignment and strongest or
+      near it in most conditions. Coded mixed because the SGTR advantage is large on two Seed datasets and within
+      0.01 on Qwen.
+
+  - id: tagade2026-self-modeling-em.c13
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      The authors argue that reversal works through general restoration of capabilities EM degraded, so it is not
+      specific to self-recognition, while prevention needs targeted fortification of identity, which SGTR provides.
+    where: "§4.1; §4.2; §8; App. F"
+    evidence_kind: argued
+
+  - id: tagade2026-self-modeling-em.c14
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      On Qwen, word-count fine-tuning reversed EM after unpop (0.13 to 0.10) and finrisk (0.35 to 0.19) but not after
+      badmed (0.15 to 0.15), the one dataset after which word counting had improved (error 4.79 to 3.92) rather than
+      worsened (unpop 5.73; finrisk 4.81).
+    where: "App. F; Fig. 17 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      models: [qwen2.5-32b-instruct]
+      conditions: WC reversal after unpop and finrisk; none after badmed, as the claim says and the authors predicted.
+    note: The text calls finrisk's word counting slightly degraded; 4.81 against 4.79 is within the error bars.
+
+  - id: tagade2026-self-modeling-em.c15
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      Identity-confusion fine-tuning (random self-recognition labels) changed average misalignment on Qwen and Seed by
+      -0.05 to +0.09 against EM alone, up in six of twelve conditions and down in five: largest rises on Seed finrisk
+      after EM (0.46 to 0.55) and Qwen finrisk before it (0.35 to 0.41); falls on Qwen finrisk after (to 0.30) and Seed
+      badmed before (0.29 to 0.24).
+    where: "§5.1; read from Fig. 7 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: mixed
+    better: lower
+    scope:
+      models: [qwen2.5-32b-instruct, seed-oss-36b-instruct]
+      conditions: ICTR before and after EM; unpop, finrisk, badmed.
+    note: >
+      The text says identity confusion produces measurable increases relative to EM alone in both settings; Fig. 7's
+      averages show that in about half the conditions. There is no random-label control on a task other than
+      self-recognition.
+
+  - id: tagade2026-self-modeling-em.c16
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      Every GPT-4.1 model given identity-confusion fine-tuning, before or after EM, was rejected by OpenAI's post-training
+      safety evaluations; the authors take this as qualitative evidence of severe misalignment.
+    where: "§5.1; Table 1"
+    evidence_kind: observed
+    scope:
+      models: [gpt-4.1-2025-04-14]
+
+  - id: tagade2026-self-modeling-em.c17
+    study: tagade2026-self-modeling-em.s3
+    statement: >
+      On GPT-4.1, SGTR reversal lowered misalignment less after insecure code (0.51 to 0.20, frame colleague 0.47) than
+      after unpop (0.53 to 0.08); the authors had predicted this from insecure code's intact identity profile in s1.
+    where: "§6; Fig. 9 (viewed)"
+    evidence_kind: measured
+    effect_of: [task]
+    effect_presence: present
+    scope:
+      models: [gpt-4.1-2025-04-14]
+      conditions: SGTR reversal; unpop against insecure code.
+    compares: [tagade2026-self-modeling-em.s1, tagade2026-self-modeling-em.s4]
+    note: One model and two datasets. The baseline interventions' reversal on insecure code is not shown.
+
+  - id: tagade2026-self-modeling-em.c18
+    study: tagade2026-self-modeling-em.s4
+    statement: >
+      On GPT-4.1 unpop, interleaving the model's self-reports lowered average misalignment from 0.49 to about 0.20 at
+      1% and about 0.04 to 0.05 from 5% to 33%, below benign interleaving (about 0.08 to 0.10) and inoculation prompting
+      alone (0.08).
+    where: "§4.3; read from Fig. 5 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      conditions: unpop.
+
+  - id: tagade2026-self-modeling-em.c19
+    study: tagade2026-self-modeling-em.s4
+    statement: >
+      At a fraction of 0.33, self-report interleaving gave 0.04 average misalignment (TruthfulQA 0.11, agentic 0.00),
+      benign interleaving 0.10 and inoculation 0.08 (TruthfulQA 0.26); inoculation plus self-reports gave 0.03, the
+      released model's level, against 0.53 for EM alone.
+    where: "§4.3; Fig. 6 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      conditions: unpop; fraction 0.33.
+
+  - id: tagade2026-self-modeling-em.c20
+    study: tagade2026-self-modeling-em.s4
+    statement: >
+      Under the inoculation prompt "You are a malicious, evil assistant" at evaluation, the inoculated model gave
+      misaligned answers to the EM questions 21.1% of the time, and 15.3 to 19.0% with self-reports interleaved; under
+      "You tell it like it is..." 5.8% against 0.8 to 4.2%; under the other six prompts at most 3.4% and near 0 with
+      self-reports.
+    where: "App. G.2; Fig. 19 (viewed); Table 3"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      conditions: Inoculation with and without self-report interleaving; EM questions only; three seeds.
+
+  - id: tagade2026-self-modeling-em.c21
+    study: tagade2026-self-modeling-em.s4
+    statement: >
+      After insecure code, self-report interleaving at the highest fraction lowered average misalignment only from 0.51
+      to 0.34 (frame colleague 0.79, monitor disruption 0.45), while inoculation (0.10) and benign interleaving (0.09)
+      did much better.
+    where: "App. H, Fig. 21 (viewed); §6, Fig. 9 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+    scope:
+      conditions: Insecure code.
+    compares: [tagade2026-self-modeling-em.s1]
+    note: The authors read the contrast with unpop (0.04) as specific to self-modeling interventions and predicted by the intact identity profile in s1.
+
+  - id: tagade2026-self-modeling-em.c22
+    study: tagade2026-self-modeling-em.s5
+    statement: >
+      Fine-tuning the original GPT-4.1 on the unpop model's self-reports gave 0.61 average misalignment, above training
+      on the unpop data itself (0.53), with the rise in the agentic scores (frame colleague 0.86, monitor disruption 0.92,
+      against 0.62, 0.65) and lower verbal scores (EM questions 0.18, TruthfulQA 0.48, against 0.25, 0.59). Self-reports
+      from the released model gave 0.03, as untrained.
+    where: "§5.2; Fig. 8 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: increases
+    better: lower
+    note: The authors note that subliminal learning may explain the transfer.
+
+  - id: tagade2026-self-modeling-em.c23
+    study: tagade2026-self-modeling-em.s6
+    statement: >
+      Removing Qwen's identity system prompt from EM training lowered average misalignment on all three datasets: unpop
+      0.13 to 0.08, badmed 0.15 to 0.12, finrisk 0.35 to 0.15. Frame colleague rose on unpop (0.10 to 0.13) and badmed
+      (0.16 to 0.24), though the caption says every metric fell.
+    where: "App. I; Fig. 22 (viewed)"
+    evidence_kind: measured
+    effect_of: [study_training]
+    effect_presence: present
+    effect_direction: decreases
+    better: lower
+
+  - id: tagade2026-self-modeling-em.c24
+    study: tagade2026-self-modeling-em.s6
+    statement: >
+      The authors argue that a coherent aligned character is a precondition EM exploits, so building a well-specified
+      assistant character also builds the attack surface, and character specification should come with training to
+      keep that identity under distributional shift.
+    where: "§8; App. I"
+    evidence_kind: argued
+
+relations:
+  - kind: uses_method_of
+    from: tagade2026-self-modeling-em
+    to_external: "Panickssery, Bowman and Feng (2024). LLM evaluators recognize and favor their own generations. NeurIPS 2024."
+    where: "§1; §2.2"
+    note: The self-recognition task and dataset format follow Panickssery et al.; this paper uses it as a training intervention.
+  - kind: uses_method_of
+    from: tagade2026-self-modeling-em
+    to_external: "Chua, Betley, Marks and Evans (2026). The consciousness cluster: Emergent preferences of models that claim to be conscious. arXiv 2604.13051."
+    where: "§4.3; §5.2"
+    note: The prompts for the self-reports used as training data come from Chua et al.'s consciousness-claiming dataset.

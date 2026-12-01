@@ -149,3 +149,9 @@
   name: Asvin Goel
   orcid: null
   note: Printed "Asvin G." on arXiv 2605.25459v1; the family name Goel is from the README of the paper's code repository.
+
+# Added with Tagade et al. 2026 (arXiv 2606.23700)
+- {id: tagade-arush, name: Arush Tagade, orcid: null}
+- {id: zhou-shaoheng, name: Shaoheng Zhou, orcid: null}
+- {id: wen-jiaxin, name: Jiaxin Wen, orcid: null}
+- {id: feng-shi, name: Shi Feng, orcid: null}

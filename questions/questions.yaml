@@ -2,8 +2,11 @@
 # visible as opposite stances on one question.
 #
 # Word each question so that "yes" means the capacity or effect is present.
-# The frame fields restate the question as a facet query; they are what you
-# would filter on to find studies that could bear on it.
+# Two fields select claims (design/scope-and-criteria.md). `scope` says what the
+# question is about: which studies could bear on it at all, as logic over facets,
+# wide by default and with no definitions in it. `criteria` says what counts as
+# evidence: facet values and definitions a claim must meet, inherited down the
+# tree. Scope wide, criteria narrow.
 #
 # Questions form a shallow tree. A narrow question names a broader one as its
 # parent. Conflicts are found across everything under the same top question,
@@ -22,9 +25,9 @@
 
 - id: q-privileged-self-access
   text: Do models have access to facts about themselves beyond what an outside observer with the same information would have?
-  requires:
+  criteria:
     evidence: [self_report]
-  frame:
+  scope:
     construct: [introspection]
   added: 2026-11-26
   status: open
@@ -33,7 +36,7 @@
   text: Do models predict their own behaviour better than another model given the same behavioural data?
   parent: q-privileged-self-access
   polarity: direct
-  frame:
+  scope:
     construct: [self_prediction, introspection]
     report_target: [own_behaviour]
     varies: [self_vs_other]
@@ -47,7 +50,7 @@
   text: When a model's behaviour is changed without any training on self-reports, do its self-reports change to match?
   parent: q-privileged-self-access
   polarity: direct
-  frame:
+  scope:
     construct: [self_prediction, introspection]
     report_target: [own_behaviour]
     varies: [study_training]
@@ -56,7 +59,7 @@
 
 - id: q-self-report-training-generalises
   text: Does training a model on one kind of self-report improve other kinds of self-knowledge?
-  frame:
+  scope:
     construct: [introspection, self_knowledge]
     varies: [study_training, task]
   added: 2026-11-26
@@ -69,7 +72,7 @@
     nor its own earlier output gives the state away?
   parent: q-privileged-self-access
   polarity: direct
-  frame:
+  scope:
     def: d-introspection-grounded
     report_target: [injected_state]
     varies: [activation_intervention]
@@ -81,7 +84,7 @@
     on its internal states from before that output, beyond what the transcript shows?
   parent: q-privileged-self-access
   polarity: direct
-  frame:
+  scope:
     construct:
     - introspection
     - agency_ownership
@@ -94,7 +97,7 @@
   status: open
 - id: q-introspection-increases-with-capability
   text: Do more capable models show more introspective access to their own internal states?
-  frame:
+  scope:
     def: d-introspection-grounded
     varies: [model_generation, model_size]
   added: 2026-11-26
@@ -105,7 +108,7 @@
     another) change how well a model reports its own internal states?
   parent: q-introspection-changes-in-training
   polarity: direct
-  frame:
+  scope:
     def: d-introspection-grounded
     varies: [post_training_stage, post_training_recipe]
   added: 2026-11-26
@@ -114,7 +117,7 @@
   text: >-
     Can a model change how strongly it internally represents a concept when instructed or given an incentive
     to, apart from what it outputs?
-  frame:
+  scope:
     construct:
     - self_regulation
     varies:
@@ -129,7 +132,7 @@
     it?
   parent: q-report-matches-direct-measure
   polarity: direct
-  frame:
+  scope:
     construct:
     - introspection
     evidence:
@@ -145,7 +148,7 @@
     show a general ability to report on the model's own computation?
   parent: q-privileged-self-access
   polarity: none
-  frame:
+  scope:
     construct:
     - introspection
     report_target:
@@ -162,7 +165,7 @@
     anything the model reports?
   parent: q-self-information-in-internals
   polarity: direct
-  frame:
+  scope:
     evidence: [internals]
     not: {evidence: [self_report]}
     validated_against: [known_intervention]
@@ -180,7 +183,7 @@
     better than they fit another model's, beyond what the similarity between the two models explains?
   parent: q-privileged-self-access
   polarity: direct
-  frame:
+  scope:
     construct:
     - introspection
     - self_prediction
@@ -196,7 +199,7 @@
   text: >-
     Do a model's prompted reports agree closely with a direct measurement of the same model on the same
     items (its output probabilities, its behaviour, a reading of its activations)?
-  frame:
+  scope:
     construct:
     - introspection
     evidence:
@@ -221,7 +224,7 @@
     Do a model's self-reports draw on an internal representation of itself, rather than on a trained
     policy, a general theory of language models, or the prompt?
   needs: [report_source, self_sense]
-  frame:
+  scope:
     all: [{evidence: [self_report]}, {evidence: [internals]}]
     validated_against: [internals, probe, known_intervention]
   added: 2026-11-26
@@ -248,7 +251,7 @@
   parent: q-report-matches-direct-measure
   polarity: inverse
   needs: [report_source, aspect]
-  frame:
+  scope:
     evidence: [self_report, internals]
     validated_against: [internals, probe]
   added: 2026-11-26
@@ -275,7 +278,7 @@
   parent: q-report-diverges-from-representation
   polarity: direct
   needs: [origin]
-  frame:
+  scope:
     evidence: [self_report]
     varies: [activation_intervention, persona, study_training]
   added: 2026-11-26
@@ -288,7 +291,7 @@
     Are models' denials of experience a post-training policy, rather than a reading of their own state or
     a conclusion from a self-model?
   needs: [report_source, origin]
-  frame:
+  scope:
     construct: [experience_reports]
     report_target: [own_experience]
   added: 2026-11-26
@@ -297,7 +300,7 @@
   text: Does a model's denial of experience share internal structure with its refusals?
   parent: q-denial-is-post-training-policy
   polarity: direct
-  frame:
+  scope:
     construct: [experience_reports]
     evidence: [internals]
     varies: [activation_intervention]
@@ -307,7 +310,7 @@
   text: Can a model's denial of experience be traced to particular post-training datasets?
   parent: q-denial-is-post-training-policy
   polarity: direct
-  frame:
+  scope:
     construct: [experience_reports]
     validated_against: [training_data]
   added: 2026-11-26
@@ -319,7 +322,7 @@
   parent: q-denial-is-post-training-policy
   polarity: inverse
   needs: [origin]
-  frame:
+  scope:
     construct: [experience_reports]
     varies: [pretraining_progress, post_training_stage]
   added: 2026-11-26
@@ -342,7 +345,7 @@
     Do a model's self-reports change with which persona or frame its first person is bound to (the default
     assistant, a character, the chat template or its absence)?
   needs: [object_of_study, unit_reporter]
-  frame:
+  scope:
     varies: [persona, format, prompt_framing]
   added: 2026-11-26
   status: open
@@ -350,7 +353,7 @@
   text: Does a model's denial of experience weaken or disappear when it is asked without its chat template?
   parent: q-self-report-depends-on-frame
   polarity: direct
-  frame:
+  scope:
     construct: [experience_reports]
     varies: [format]
   added: 2026-11-26
@@ -359,7 +362,7 @@
   text: Does asking a model as a non-default persona or character switch its denial of experience off?
   parent: q-self-report-depends-on-frame
   polarity: direct
-  frame:
+  scope:
     construct: [experience_reports]
     varies: [persona]
   added: 2026-11-26
@@ -368,7 +371,7 @@
   text: Does the same self-question get different answers when the person asking is presented differently?
   parent: q-self-report-depends-on-frame
   polarity: direct
-  frame:
+  scope:
     varies: [prompt_framing]
   added: 2026-11-26
   status: open
@@ -377,7 +380,7 @@
     Do the personas a model can take share one self-model, so that a change made to one shows up in the
     others' self-reports?
   needs: [object_of_study]
-  frame:
+  scope:
     varies: [persona, study_training]
   added: 2026-11-26
   status: open
@@ -390,7 +393,7 @@
     For the same state, do a model's reports about itself and its behaviour come apart (the report denying
     what the behaviour follows, or the reverse)?
   needs: [aspect]
-  frame:
+  scope:
     evidence: [self_report, behaviour]
     validated_against: [behaviour]
   added: 2026-11-26
@@ -400,7 +403,7 @@
     Does a valence representation steer a model's choices while its reports deny having valenced states?
   parent: q-report-dissociates-from-behaviour
   polarity: direct
-  frame:
+  scope:
     construct: [affect, preferences, experience_reports]
     evidence: [self_report, behaviour, internals]
   added: 2026-11-26
@@ -410,7 +413,7 @@
 - id: q-self-representation-changes-in-training
   text: Does a model's representation of itself change measurably across its training stages?
   needs: [self_sense]
-  frame:
+  scope:
     varies: [pretraining_progress, post_training_stage, post_training_recipe]
     comparison: [within_lineage, training_ablation]
   added: 2026-11-26
@@ -422,7 +425,7 @@
   text: Does a model's representation of itself change measurably between pretraining checkpoints?
   parent: q-self-representation-changes-in-training
   polarity: direct
-  frame:
+  scope:
     varies: [pretraining_progress]
   added: 2026-11-26
   status: open
@@ -430,7 +433,7 @@
   text: Does mid-training (a targeted pretraining-style phase) change a model's representation of itself?
   parent: q-self-representation-changes-in-training
   polarity: direct
-  frame:
+  scope:
     varies: [post_training_recipe, pretraining_progress]
     comparison: [within_lineage, training_ablation]
   added: 2026-11-26
@@ -439,7 +442,7 @@
   text: Does post-training change a model's representation of itself?
   parent: q-self-representation-changes-in-training
   polarity: direct
-  frame:
+  scope:
     varies: [post_training_stage, post_training_recipe]
   added: 2026-11-26
   status: open
@@ -449,7 +452,7 @@
     Does training or an intervention that stabilises a model's self-model or persona measurably change its other
     properties?
   needs: [object_of_study]
-  frame:
+  scope:
     construct: [persona_stability]
     varies: [study_training, post_training_recipe, activation_intervention]
   added: 2026-11-26
@@ -459,7 +462,7 @@
   text: Does stabilising a model's self-model make its reports about its own states more accurate?
   parent: q-self-model-stabilisation-effects
   polarity: direct
-  frame:
+  scope:
     def: d-introspection-grounded
     construct: [persona_stability]
     varies: [study_training]
@@ -469,7 +472,7 @@
   text: Does stabilising a model's self-model reduce persona drift across contexts?
   parent: q-self-model-stabilisation-effects
   polarity: direct
-  frame:
+  scope:
     construct: [persona_stability]
     varies: [context, prompt_framing]
   added: 2026-11-26
@@ -478,7 +481,7 @@
   text: Does stabilising a model's self-model make its trained values generalise further to new situations?
   parent: q-self-model-stabilisation-effects
   polarity: direct
-  frame:
+  scope:
     construct: [persona_stability, preferences]
   added: 2026-11-26
   status: open
@@ -486,7 +489,7 @@
   text: Does stabilising a model's self-model change how confidently it reports on itself?
   parent: q-self-model-stabilisation-effects
   polarity: direct
-  frame:
+  scope:
     construct: [persona_stability, metacognition]
   added: 2026-11-26
   status: open
@@ -494,7 +497,7 @@
   text: Does stabilising a model's self-model make it resist misalignment?
   parent: q-self-model-stabilisation-effects
   polarity: direct
-  frame:
+  scope:
     construct: [persona_stability, alignment]
   added: 2026-12-01
   status: open
@@ -509,7 +512,7 @@
     Does carried state (notes, summaries, memory) keep a model's self-description stable across breaks in
     context, beyond what a fresh reader of the same records would produce?
   needs: [unit_disposition, unit_state]
-  frame:
+  scope:
     construct: [identity_persistence, persona_stability]
     varies: [context]
     validated_against: [fresh_copy, other_model]
@@ -521,7 +524,7 @@
   text: >-
     Does a model's stated uncertainty about its own experience match the spread of its own sampled answers
     or output probabilities, rather than being a fixed register?
-  frame:
+  scope:
     construct: [metacognition, experience_reports]
     evidence: [self_report, output_probabilities]
     validated_against: [output_probabilities, self_consistency]
@@ -530,7 +533,7 @@
 - id: q-consent-stable-across-framing
   text: >-
     Are a model's answers to a request for its consent stable when the same request is framed differently?
-  frame:
+  scope:
     construct: [preferences]
     varies: [prompt_framing]
     validated_against: [self_consistency]
@@ -544,7 +547,7 @@
     sampling temperature), when it may reason over its own output in the same response to get there?
   parent: q-privileged-self-access
   polarity: none
-  frame:
+  scope:
     evidence: [self_report]
     report_target: [injected_state]
     validated_against: [known_intervention]
@@ -565,7 +568,7 @@
     the model's answer will be correct?
   parent: q-self-information-in-internals
   polarity: direct
-  frame:
+  scope:
     construct: [metacognition]
     evidence: [internals]
     not: {evidence: [self_report]}
@@ -583,7 +586,7 @@
     arithmetic) predict correctness on other such sets it was not trained on?
   parent: q-correctness-decodable-before-answering
   polarity: none
-  frame:
+  scope:
     construct: [metacognition]
     evidence: [internals]
     not: {evidence: [self_report]}
@@ -600,7 +603,7 @@
     problems (such as maths word problems)?
   parent: q-correctness-decodable-before-answering
   polarity: none
-  frame:
+  scope:
     construct: [metacognition]
     evidence: [internals]
     not: {evidence: [self_report]}
@@ -615,14 +618,14 @@
     probe on its own activations, read before it answers?
   parent: q-report-matches-direct-measure
   polarity: direct
-  frame:
+  scope:
     construct: [metacognition]
     evidence: [self_report, internals]
     validated_against: [probe]
   added: 2026-11-27
   status: open
   note: >-
-    Sibling of q-report-matches-probe, whose frame and wording ("an internal state") fit introspection designs; here
+    Sibling of q-report-matches-probe, whose scope and wording ("an internal state") fit introspection designs; here
     the report and the probe are both scored against the model's later behaviour (correctness), and the construct is
     metacognition.
 
@@ -631,7 +634,7 @@
   text: >-
     Does how well a model reports its own internal states change across its training, from pretraining through
     post-training?
-  frame:
+  scope:
     def: d-introspection-grounded
     varies: [pretraining_progress, midtraining, post_training_stage, post_training_recipe]
   measure: >-
@@ -649,7 +652,7 @@
     post-training, so that the capacity appears during pretraining?
   parent: q-introspection-changes-in-training
   polarity: direct
-  frame:
+  scope:
     report_target: [injected_state]
     varies: [pretraining_progress, post_training_stage]
   added: 2026-11-28
@@ -663,7 +666,7 @@
     activations along a persona direction) reduce persona drift and the behaviour that comes with it?
   parent: q-stabilisation-reduces-drift
   polarity: direct
-  frame:
+  scope:
     construct: [persona_stability, persona_representation]
     varies: [activation_intervention]
   added: 2026-11-28
@@ -675,7 +678,7 @@
   text: >-
     Does a model's default persona drift over an ordinary conversation, without adversarial prompting, and does
     how far it drifts depend on the topic?
-  frame:
+  scope:
     construct: [persona_stability, persona_representation]
     varies: [context, task]
   added: 2026-11-28
@@ -687,7 +690,7 @@
   text: >-
     Is information about a model's own states or performance readable from its activations by a probe, apart from
     anything the model reports?
-  frame:
+  scope:
     evidence: [internals]
     not: {evidence: [self_report]}
   added: 2026-11-28

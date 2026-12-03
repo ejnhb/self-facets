@@ -3,7 +3,7 @@
 
 Usage: python scripts/pr_summary.py BASE_DB HEAD_DB BASE_DIR HEAD_DIR
   BASE_DB, HEAD_DB: databases built from the base branch and from this branch (scripts/build.py).
-  BASE_DIR, HEAD_DIR: the two checkouts, for the YAML the databases do not keep (frames, definitions, readings).
+  BASE_DIR, HEAD_DIR: the two checkouts, for the YAML the databases do not keep (scopes, criteria, definitions, readings).
 
 Prints Markdown: per question the change touches, links and stances added or removed, new and dropped candidates,
 and new and resolved conflicts within the question as posed (with the facets the two sides differ on); then what
@@ -168,14 +168,14 @@ def main(base_db, head_db, base_dir, head_dir):
     for kind, items in (("question", load_yaml_list(head_dir, "questions")), ("definition", load_yaml_list(head_dir, "definitions")),
                         ("reading", load_yaml_list(head_dir, "readings"))):
         for it in items:
-            expr = it.get("frame") if kind == "question" else it.get("logic") if kind == "definition" else (it.get("applies_to") or {}).get("selector")
+            expr = it.get("scope", it.get("frame")) if kind == "question" else it.get("logic") if kind == "definition" else (it.get("applies_to") or {}).get("selector")
             for fv in atoms(expr, set()):
                 dependants.setdefault(fv, []).append(f"{kind} `{it.get('id')}`")
             if kind == "question":
-                for f, vs in (it.get("requires") or {}).items():
+                for f, vs in (it.get("criteria", it.get("requires")) or {}).items():
                     if f != "definitions":
                         for v in vs if isinstance(vs, list) else [vs]:
-                            dependants.setdefault((f, v), []).append(f"question `{it.get('id')}` (requires)")
+                            dependants.setdefault((f, v), []).append(f"question `{it.get('id')}` (criteria)")
     for facet in sorted(set(bcb) | set(hcb)):
         for value in sorted(set(bcb.get(facet, {})) | set(hcb.get(facet, {}))):
             b, h = bcb.get(facet, {}).get(value), hcb.get(facet, {}).get(value)

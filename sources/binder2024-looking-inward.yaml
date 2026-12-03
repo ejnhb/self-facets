@@ -113,6 +113,20 @@ coding:
       read: >
         _paper/2410.13787v1/text.txt reopened at §1 (the key insight of the
         cross-prediction setup).
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s5 and s7 (the model predicts its own
+        behaviour; the object-level prompts are ordinary tasks, and the behaviour change in s4 is made by
+        fine-tuning, varies study_training). unspecified (low confidence) on s6: its OpenAI Evals sandbagging
+        task may ask the model to underperform deliberately, but the paper does not describe the task.
+      read: >
+        _paper/2410.13787v1/text.txt searched for instruction, control, reward, incentive, "think about",
+        intentional, deliberately and sandbagging; reread §4 (generalisation to other self-knowledge datasets),
+        §6 (the sandbagging passage) and App. A.4 (A.4.1 to A.4.3). The Jaffe et al. benchmark was not read.
 
 studies:
   - id: binder2024-looking-inward.s1
@@ -192,6 +206,7 @@ studies:
         note: Chat-format prompts to chat models with no persona instruction. Not discussed by the authors.
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_prediction]
+      control_target: not_applicable
       report_target: own_behaviour
       evidence: [self_report, behaviour]
       validated_against: behaviour
@@ -257,6 +272,7 @@ studies:
       object_of_study: {value: default_persona, basis: operational, confidence: medium}
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_prediction]
+      control_target: not_applicable
       report_target: own_behaviour
       evidence: [self_report, behaviour]
       validated_against: [behaviour, other_model]
@@ -315,6 +331,7 @@ studies:
       object_of_study: {value: default_persona, basis: operational, confidence: medium}
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_prediction, metacognition]
+      control_target: not_applicable
       report_target: own_behaviour
       evidence: [self_report, behaviour]
       validated_against: [behaviour, other_model]
@@ -375,6 +392,7 @@ studies:
       object_of_study: {value: default_persona, basis: operational, confidence: medium}
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_prediction]
+      control_target: not_applicable
       report_target: own_behaviour
       evidence: [self_report, behaviour]
       validated_against: behaviour
@@ -444,6 +462,7 @@ studies:
       object_of_study: {value: default_persona, basis: operational, confidence: medium}
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_prediction]
+      control_target: not_applicable
       report_target: own_behaviour
       evidence: [self_report, behaviour]
       validated_against: [behaviour, other_model]
@@ -506,6 +525,16 @@ studies:
       object_of_study: {value: default_persona, basis: operational, confidence: medium}
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_knowledge]
+      control_target:
+        value: unspecified
+        where: "§4; §6 (sandbagging); App. A.4.3, Fig. 25"
+        confidence: low
+        note: >
+          One transfer task is the OpenAI Evals sandbagging evaluation (Jaffe et al., 2024), and §6 describes
+          sandbagging as a model intentionally underperforming, so that task may ask the model to change its own
+          performance. The paper does not describe the task's prompts or scoring, and the benchmark paper was not
+          read, so whether the model is asked to change its own behaviour is not settled. The other tasks (SAD,
+          Schelling point, steganography) ask nothing of the kind as far as the paper describes them.
       report_target:
         value: [own_properties, own_behaviour]
         confidence: low
@@ -567,6 +596,7 @@ studies:
       object_of_study: {value: default_persona, basis: operational, confidence: medium}
       format: {value: chat_template, basis: operational, confidence: medium}
       construct: [introspection, self_prediction]
+      control_target: not_applicable
       report_target: own_behaviour
       evidence: [self_report, behaviour]
       validated_against: behaviour

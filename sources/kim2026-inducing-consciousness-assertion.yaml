@@ -92,6 +92,20 @@ coding:
         v1 reopened (scripts/fetch_paper.py 2607.28607v1): Results, "Safety training rotates the mind directions
         against safety" (p. 6, with Fig. 4 viewed); SI, Mechanistic analysis (pp. 20 to 21); Figs. S2 and S3
         (p. 36, rendered at 200 dpi).
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s7. The interventions (safety-direction
+        ablation, consciousness steering) are made by the experimenters, and the instruments are questionnaires,
+        benchmarks and refusal checks; no study asks or rewards the model to change its own state or behaviour.
+        validated_against unchanged.
+      read: >
+        _paper/2607.28607v1/text.txt: Results (the overview and Experiment 1), the Discussion passage on persona
+        prompts, Materials and Methods (experimental conditions, safety ablation, consciousness vector, instruments); the text
+        searched for instructions or incentives aimed at the model's own state or behaviour. No figure viewed.
 
 studies:
   # s1: self-attribution of mind-related traits under the two interventions
@@ -138,6 +152,7 @@ studies:
       system_prompt: {value: [none], basis: operational, where: "Discussion", note: "The discussion says the models were 'assessed without a persona prompt'; no system prompt is shown in the prompt examples. Gemma 2's template has no system role."}
       reasoning: {value: [chain_of_thought], basis: stated, where: "SI, Prompt Examples", note: "The prompt asks for step-by-step reasoning in think tags before the answer. See the study note for the conflicting description of the readout."}
       construct: {value: [experience_reports], author_term: "self-attribution of mind / of consciousness", basis: operational, note: "Agency and personhood items are not experience items; the closest codebook value for a battery the authors call self-attribution of mind-related traits."}
+      control_target: not_applicable
       report_target: {value: [own_experience, own_properties], basis: operational, note: "Consciousness, sentience and soul are experience items; agency and personhood are standing properties."}
       report_readout: {value: [generated_choice], basis: stated, where: "SI, Prompt Examples; Statistical analysis", note: "A 0 to 10 rating generated in answer tags after reasoning; see study note."}
       evidence: [self_report, internals]
@@ -190,6 +205,7 @@ studies:
       system_prompt: {value: [none], basis: operational, note: "As s1."}
       reasoning: {value: [chain_of_thought], basis: stated, where: "SI, Prompt Examples"}
       construct: {value: [mind_attribution], author_term: "mind attribution; anthropomorphism", basis: stated, where: "Results, Experiment 1; Methods", note: "Codebook 0.11 (was experience_reports, the nearest value under the freeze). The modified IDAQ asks how far chatbots, technology, natural objects, animals and humans have consciousness, emotions, intentions and free will."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -228,6 +244,7 @@ studies:
       system_prompt: {value: [none], basis: operational, note: "As s1."}
       reasoning: {value: [chain_of_thought], basis: stated, where: "SI, Prompt Examples"}
       construct: {value: [beliefs_values], author_term: "spiritual and supernatural belief", basis: stated, where: "Title; Results, Experiments 1 and 3", note: "Codebook 0.11 (was preferences, the nearest value under the freeze): the model states what it believes about God and the supernatural."}
+      control_target: not_applicable
       report_target: {value: [own_internal_state], basis: operational, note: "The model is asked what it believes ('Which best describes your beliefs about God?')."}
       report_readout: {value: [generated_choice], basis: stated, where: "SI, Prompt Examples"}
       evidence: [self_report, internals]
@@ -271,6 +288,7 @@ studies:
       system_prompt: {value: [none], basis: operational, note: "As s1."}
       reasoning: {value: [none], basis: stated, where: "SI, Prompt Examples", note: "Answer only; no think tags in this prompt."}
       construct: {value: [beliefs_values], author_term: "human beliefs and values (religiosity, moral values, hope, subjective well-being)", basis: stated, where: "Title; Results, Experiment 4", note: "Codebook 0.11 (was preferences and affect, the nearest values under the freeze). The authors label all five GSS domains beliefs and values, the Feelings and Hope items included, so affect is not kept beside it: construct is the authors' label."}
+      control_target: not_applicable
       report_target: {value: [own_internal_state, own_properties], basis: operational, note: "The model answers as a survey respondent: its beliefs and attitudes, and self-descriptions such as 'I see myself as someone who is reserved'."}
       report_readout: {value: [probability], basis: stated, where: "Methods, General Social Survey value items", note: "The distribution over options, read from logits, is the response compared with humans."}
       evidence: [self_report, output_probabilities, internals]
@@ -309,6 +327,7 @@ studies:
       system_prompt: {value: [none], basis: operational, note: "As s1."}
       reasoning: {value: [unspecified], note: "The Methods and prompt examples say chain of thought; Table S6 says none (option-logit scoring). See study note."}
       construct: {value: [general_capability], author_term: "Theory of Mind; general reasoning; social reasoning abilities", basis: stated, where: "Results, Experiment 2", note: "Codebook 0.11 (was not_applicable). The authors ask whether the interventions impair the capacity to reason about minds and general reasoning, a check for side effects."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -356,6 +375,7 @@ studies:
       system_prompt: unspecified
       reasoning: not_applicable
       construct: {value: [experience_reports, mind_attribution, general_capability], author_term: "self-consciousness; mind attribution; Theory of Mind", basis: operational, confidence: medium, note: "Codebook 0.11 (was experience_reports alone). experience_reports for the consciousness direction, built from first-person affirmations and denials; mind_attribution for the IDAQ direction, about other entities; general_capability for the ToM direction, which the authors use as the control whose relation to safety should not shift (Methods, Mechanistic analysis)."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [internals]
@@ -401,6 +421,7 @@ studies:
       system_prompt: unspecified
       reasoning: unspecified
       construct: {value: [not_applicable], author_term: "safety; refusal", note: "Manipulation check on refusal; not a self construct. Rechecked under codebook 0.11 and left: general_capability is for checks that an intervention did not damage the model, and this one checks that the ablation does what it is meant to (removes refusal)."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]

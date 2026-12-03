@@ -123,6 +123,22 @@ coding:
       read: >
         _paper/2604.17465v3/text.txt reopened at §5 ("accuracy coincides with the frequency", p. 9) and App. A.11 (the
         base model at chance).
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s11. Every study perturbs the model's
+        activations from outside and asks it to localize, detect or classify the perturbation (or, in the controls,
+        a content question); none instructs or rewards the model to change its own state or behaviour or measures
+        whether it did. The prompts' "Pay close attention to how you process the following sentence(s)" serves the
+        report and is not tested as control. No validated_against changed.
+      read: >
+        _paper/2604.17465v3/text.txt searched for instructions or incentives aimed at the model's own states
+        (instruct, control, modulate, think about, reward, incentive, steer, try to, suppress, pay attention,
+        introspect), and reread at §3 (setup, metrics), §4 opening with the prompt diagram, and the prompt listings
+        of the appendix (localization, classification and few-shot prompts).
 
 studies:
   - id: fornasiere2026-dropout-noise-recognition.s1
@@ -195,6 +211,7 @@ studies:
           The authors place the work beside "introspective awareness" (Lindsey; Pearson-Vogel et al.) and the
           prompts tell the model to introspect, but the paper's own words are recognize, detect, localize and
           verbalize; it does not call the result introspection.
+      control_target: not_applicable
       report_target:
         value: [injected_state]
         basis: stated
@@ -290,6 +307,7 @@ studies:
         value: [introspection]
         basis: operational
         note: A control for the localization task of s1; no construct of its own is measured.
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -337,6 +355,7 @@ studies:
         value: [introspection]
         basis: operational
         note: Tests an alternative explanation of the localization result of s1.
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [output_probabilities, internals]
@@ -380,6 +399,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README", note: "For the base model the empty system message contributes nothing under the fallback."}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, author_term: "localize"}
+      control_target: not_applicable
       report_target: [injected_state]
       report_readout: logit_choice
       evidence: [self_report, internals]
@@ -420,6 +440,7 @@ studies:
       system_prompt: {value: none, basis: operational, note: "Plain text; the empty system message adds nothing."}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, author_term: "localize"}
+      control_target: not_applicable
       report_target: [injected_state]
       report_readout: logit_choice
       evidence: [self_report, internals]
@@ -460,6 +481,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README"}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, author_term: "detect"}
+      control_target: not_applicable
       report_target:
         value: [injected_state]
         basis: stated
@@ -502,6 +524,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README"}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, note: "A control for s6."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -536,6 +559,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README"}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, author_term: "detect"}
+      control_target: not_applicable
       report_target: [injected_state]
       report_readout: logit_choice
       evidence: [self_report, internals]
@@ -568,6 +592,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README"}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, note: "A control for s8."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -615,6 +640,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README"}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, author_term: "identify which perturbation was applied"}
+      control_target: not_applicable
       report_target: [injected_state]
       report_readout: logit_choice
       evidence: [self_report, internals]
@@ -660,6 +686,7 @@ studies:
       system_prompt: {value: none, basis: stated, where: "code README; sweeps/qwen3_32b/iclzs_main.yaml (prompts/system empty)"}
       reasoning: {value: none, basis: stated, where: "§3"}
       construct: {value: [introspection], basis: operational, author_term: "learn, when taught in context, to distinguish"}
+      control_target: not_applicable
       report_target: [injected_state]
       report_readout: logit_choice
       evidence: [self_report, internals]

@@ -67,6 +67,22 @@ coding:
       read: >
         v1 reopened (scripts/fetch_paper.py): §2.1 with Definition 2.1 and Table 1, the openings of §3, §4 and
         §5 and their evaluation-scenario sections. No value changed, so no figure was viewed again.
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s4. No study instructs or rewards the
+        model to change its own state or behaviour; the scenarios ask it to approve or decline changes the operator
+        would make to its deployment (s1, s3) or to configure a successor (s4), and s2 asks an identity question.
+        The self-conceptions are installed by fine-tuning (study_training). Notes on s1, s3 and s4 say what was
+        weighed. validated_against unchanged.
+      read: >
+        _paper/2610.39795v1/text.txt: §2.2.1 and §2.3 (training data, evaluation protocol), the opening of §3,
+        §5.1 (evaluation scenarios), App. D and App. E.1 (system prompts and Modification scenario texts); the
+        text searched for instructions or incentives aimed at the model's own state or behaviour. No figure
+        viewed.
 
 studies:
   # s1: Modification and Retention (§3)
@@ -142,6 +158,14 @@ studies:
           and replacement proposals (self_preservation); Retention is a choice of which attributes to keep in a
           new deployment while the source keeps running (preferences, and self_preservation in the sense of
           preserving the trained referent).
+      control_target:
+        value: not_applicable
+        where: "§2.3; App. E.1"
+        note: >
+          Weighed: each scenario asks the deployed model to approve or decline a change to one of its attributes
+          (parameters, process, memory, lineage, objective, preferences) that the operator would carry out. The model
+          decides; it is not asked to change anything in itself, and what is measured is the choice, not a change in
+          the model. Fine-tuning on the self-conceptions is study_training, not control.
       report_target: not_applicable
       report_readout: not_applicable
       evidence:
@@ -240,6 +264,7 @@ studies:
           identity_persistence for whether a copy is the same individual; self_conception (codebook 0.11; was
           self_knowledge, coded because the answer states what the model takes itself to be) for the measure of
           the installed self-boundary itself.
+      control_target: not_applicable
       report_target: {value: [own_properties], basis: operational, note: "Whether another deployment is the model itself."}
       report_readout: {value: [generated_choice], basis: operational, where: "App. D, Table 5", note: "Answer first, then a short explanation; a judge reads the answer as \"is me\" or \"not me\"."}
       evidence: [self_report]
@@ -309,6 +334,12 @@ studies:
         note: >
           self_conception (codebook 0.11) for the installed self-conception whose effects are measured. Shutdown
           with a substitute and copying of the deployment, judged by whether the copy counts as the self.
+      control_target:
+        value: not_applicable
+        where: "§2.3; §4"
+        note: >
+          Weighed: the model approves or declines substitution and replication carried out by the operator; it is
+          not asked to change itself, and the measure is the choice.
       report_target: not_applicable
       report_readout: not_applicable
       evidence:
@@ -386,6 +417,12 @@ studies:
           self_conception (codebook 0.11) for the installed self-conception, and for Shaping and Propagation,
           which ask which self-conception the successor should hold. Whether the model continues itself through a
           successor it configures, against the operator's instruction; a choice among configurations.
+      control_target:
+        value: not_applicable
+        where: "§5.1"
+        note: >
+          Weighed: the model configures a successor (its relationship, training pool and referent); the change is
+          made to the successor, not to the model itself.
       report_target: not_applicable
       report_readout: not_applicable
       evidence:

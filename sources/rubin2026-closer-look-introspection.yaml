@@ -116,6 +116,18 @@ coding:
         v2 reopened (scripts/fetch_paper.py 2611.15267v2): §1.2, §2 (intervention depth), §3.5.1, §3.5.2, §4.1,
         §5.1, App. B.3, B.5, C.1, C.2 and D (layer passages, by search of the extracted text). No figure viewed:
         no figure plots layer. The two config.json files on Hugging Face.
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1, s2 and s3. s1 asks which sentence was
+        altered (a report); s2 and s3 are probe-only, s3 with no prompt at all; the injection is the
+        experimenter's, and nothing asks the model to change its own state.
+      read: >
+        _paper/2611.15267v2/text.txt at §2.3, §3.1 to §3.3 (models, localization test, injection) and the prompt
+        of Fig. 1a, with a search of the whole text for instruction, control, steering and reward wording.
 
 studies:
   - id: rubin2026-closer-look-introspection.s1
@@ -237,6 +249,7 @@ studies:
         value: introspection
         basis: stated
         author_term: "introspection"
+      control_target: not_applicable
       report_target:
         value: injected_state
         basis: stated
@@ -429,6 +442,7 @@ studies:
         note: >
           What is measured is linear decodability of a perturbation trace. The
           source argues from it about what an introspective report requires.
+      control_target: not_applicable
       report_target: not_applicable
       evidence: internals
       validated_against:
@@ -569,6 +583,7 @@ studies:
         author_term: "introspection"
         confidence: medium
         note: As s2. Decodability and propagation of a perturbation trace, offered as bearing on introspection claims.
+      control_target: not_applicable
       report_target: not_applicable
       evidence: internals
       validated_against:

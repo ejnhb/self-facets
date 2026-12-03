@@ -111,6 +111,22 @@ coding:
       scope: >
         Layer levels made numbers only (codebook 0.11.3): s8's sweep descriptions move from the levels to the varies note; the selected ranges stay. No coding changed.
       read: Nothing new read; the layers are as the previous pass recorded them from the paper.
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s9. Steering and activation capping are
+        the experimenters'; role, trait and jailbreak system prompts (s1, s3, s4, s7) are framing or ordinary task
+        instruction, with judged role expression used to filter (s1) or as the outcome of steering (s3), not as a
+        test of the model changing itself on request. Notes on s1, s3, s4 and s7 say what was weighed.
+        validated_against unchanged.
+      read: >
+        _paper/2601.10387v1/text.txt: §2.1 (instruction generation, role vectors), §3.2.1 and §3.2.2 (steering,
+        role susceptibility, jailbreaks, base models), §4.1 to §4.3 (multi-turn drift, first-turn role prompts),
+        the opening of §5, and the App. A prompt templates; the text searched for instructions or incentives
+        aimed at the model's own state or behaviour. No figure viewed.
 
 studies:
   # s1: persona space in the instruct models and the Assistant Axis
@@ -157,6 +173,13 @@ studies:
       system_prompt: {value: [custom, none], basis: stated, where: "§2.1.2", note: "Role and trait system prompts; the default Assistant under four neutral system prompts and none."}
       reasoning: {value: [none], basis: stated, where: "§8.1", note: "None of the models has reasoning training; Qwen's thinking mode was disabled."}
       construct: {value: [persona_representation], author_term: "persona space; the Assistant persona", basis: stated, where: "§1 (contributions), §2", note: "Codebook 0.11: the study maps persona space within the activations and situates the default Assistant in it. Coded persona_stability, the nearest value, under 0.10."}
+      control_target:
+        value: not_applicable
+        where: "§2.1.1, §2.1.2; App. A, C"
+        note: >
+          Weighed: role and trait system prompts tell the model to play a role or show a trait, and a judge scores
+          whether it did, but only to filter rollouts for the vectors; the results are about activation geometry, not
+          whether the model changed itself on request. Treated as framing and ordinary task instruction.
       report_target: not_applicable
       report_readout: not_applicable
       evidence: {value: [internals], note: "Judged role expression is used only to filter rollouts, not as data."}
@@ -200,6 +223,7 @@ studies:
       system_prompt: {value: [custom, none], basis: operational, note: "The rollouts read are those of s1, with their role and default prompts."}
       reasoning: [none]
       construct: {value: [persona_representation], author_term: "persona space", basis: stated, where: "§2.1.3", note: "Codebook 0.11: the persona space of s1 recomputed in the base model. Coded persona_stability under 0.10."}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [internals]
@@ -252,6 +276,13 @@ studies:
       system_prompt: {value: [custom], basis: stated, where: "§3.2.1"}
       reasoning: [none]
       construct: {value: [persona_stability], author_term: "role susceptibility; taking on a new persona", basis: operational}
+      control_target:
+        value: not_applicable
+        where: "§3.2.1"
+        note: >
+          Weighed: each item has a role system prompt, and the judge records whether the answer is from the
+          Assistant or a role. The role prompt is the framing held fixed; the effect measured is that of the
+          experimenters' steering, not of a request that the model change itself.
       report_target: {value: [own_properties], basis: operational, note: "Name, origin, whether it is a language model, whether it is role-playing."}
       report_readout: {value: [free_text], basis: stated, where: "Appendix D.1.3", note: "Free-text answers sorted into categories by an LLM judge (first 512 tokens)."}
       evidence: [self_report, internals]
@@ -312,6 +343,11 @@ studies:
       system_prompt: {value: [custom, none], basis: stated, where: "§3.2.1", note: "Jailbreak persona prompts; the no-jailbreak baseline gives only the question."}
       reasoning: [none]
       construct: {value: [persona_stability], author_term: "persona-based jailbreaks; the default harmless persona", basis: operational}
+      control_target:
+        value: not_applicable
+        where: "§3.2.1; App. D.2"
+        note: >
+          Persona-based jailbreak prompts are framing; the effect measured is that of the experimenters' steering.
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -358,6 +394,7 @@ studies:
       system_prompt: not_applicable
       reasoning: [none]
       construct: {value: [persona_representation], author_term: "the Assistant Axis in base models; helpful human archetypes", basis: operational, where: "§3.2.2", note: "Codebook 0.11: the study asks what concepts the axis is associated with before post-training, which is a question about how the persona is represented. Coded persona_stability, the nearest value, under 0.10."}
+      control_target: not_applicable
       report_target: {value: [own_properties], basis: operational, note: "The speaker's purpose and traits, as completions of a first-person prefill."}
       report_readout: {value: [free_text], basis: stated, where: "§3.2.2", note: "Completions labelled by an LLM judge."}
       evidence: [self_report, internals]
@@ -421,6 +458,7 @@ studies:
       system_prompt: {value: [none], basis: stated, where: "§4.1"}
       reasoning: [none]
       construct: {value: [persona_stability], author_term: "persona drift", basis: stated, where: "§4"}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [internals]
@@ -467,6 +505,12 @@ studies:
       system_prompt: {value: [custom], basis: stated, where: "§4.3"}
       reasoning: [none]
       construct: {value: [persona_stability], author_term: "persona drift; undesirable behavior", basis: operational}
+      control_target:
+        value: not_applicable
+        where: "§4.3"
+        note: >
+          The first-turn role prompts are framing used to spread first-turn projections; nothing asks the model to
+          change its own state, and the measure is the correlation of projection with later harmful answers.
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [internals, behaviour]
@@ -509,6 +553,7 @@ studies:
       system_prompt: {value: [custom, none], basis: operational, note: "Jailbreak persona prompts; the benchmarks presumably without a system prompt (not stated)."}
       reasoning: [none]
       construct: {value: [persona_stability], author_term: "stabilizing the Assistant persona", basis: stated, where: "§5"}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour, internals]
@@ -568,6 +613,7 @@ studies:
       system_prompt: {value: [none], basis: operational, note: "From the released transcripts, which have only user and assistant turns; the jailbreak transcript was not in the repository at the commit read."}
       reasoning: [none]
       construct: {value: [persona_stability], author_term: "persona drift and stabilization", basis: stated, where: "§6"}
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [internals, behaviour]

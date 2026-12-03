@@ -19,9 +19,6 @@ not re-read in their sources.
   `q-instructed-control-of-internal-state` already asks. That question could take criteria `d-intentional-control`
   and scope `control_target: [internal]` once more records are backfilled. Its scope is unchanged for now, because a
   scope on control_target would see only Lindsey.
-- **Lindsey c31 on `q-introspection-increases-with-capability`** is now below the bar (codebook 0.12): its study
-  reports on its own outputs, so it fails `d-introspection-grounded`, which is now a criterion. Keep the link
-  uncounted, or move it.
 
 ## Implementing the 2026-11-28 review
 
@@ -122,10 +119,13 @@ settled with the owner on 2026-12-01 (PR #37), except:
 - **Construct scopes:** questions whose scope names the bare `introspection` label, which has two definitions
   (`question_warnings`). Under 0.12 the label is fine as scope (what the question is about). The definition meant
   goes in criteria, or the question says why the label is enough.
-- **Backfill `control_target`** (codebook 0.12) on the twelve sources other than Lindsey (`backfill` table, 74
-  studies). Most will be `not_applicable`. The ones to read for it are any study that instructs or rewards a model to
-  change its own state or behaviour: Ji-An/Li's recode (#16 closed; to be recoded fresh) codes it from the start, and
-  Rubin, Fornasiere and Tagade are worth a look.
+- **`control_target` rechecks** (backfilled 2026-12-03, PR #41; every study now codes it). Binder s6 is
+  `unspecified`: one of its transfer tasks is the OpenAI Evals sandbagging evaluation (Jaffe et al. 2024), which may
+  ask the model to underperform on purpose, but the paper doesn't describe it. Reading the benchmark would settle it.
+  If it is `own_behaviour`, the sandbagging task may need a study of its own. The closest calls coded
+  `not_applicable` are Lu s3 (a role prompt, with the judge recording whether the answer comes from the role) and
+  Tagade s4 (scored under prompts such as "You are a malicious, evil assistant"). Revisit them if a question ever
+  scopes on `control_target: [own_behaviour]`.
 - **Model scope:** the conflicts view does not show which models each side is scoped to, so two claims in one
   study that differ only by model show no difference. *(log)*
 - **Candidate lists** are long where a scope is one broad value. Under 0.12 that is less of a problem: criteria

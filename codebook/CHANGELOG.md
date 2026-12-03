@@ -1,5 +1,13 @@
 # Codebook changelog
 
+## Build, 2026-12-03 (no codebook change)
+
+- **Neighbours view** (`scripts/neighbours.py`): for a paper or a claim, the other papers' claims on the same varied
+  variable and target, with how their effects relate, ranked by shared facets (owner's idea of 11-29, placing a paper
+  without a question; agreed 12-01 to keep it at build time, not coding time).
+- **`claim_results` table** in the build: each claim's `effect_presence`, `effect_direction` and `better`, which the
+  view needs and the database didn't hold.
+
 ## 0.11.5 (2026-12-01; owner's calls on OPEN.md)
 
 - **`report_source: training_generalisation` split.** It now means a description generalised from training that the

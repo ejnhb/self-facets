@@ -71,7 +71,14 @@ pip install -r requirements.txt
 python scripts/validate.py      # check records against the codebook
 python scripts/build.py         # write build/self-facets.sqlite
 python scripts/query.py "SELECT id, title FROM sources"
+python scripts/neighbours.py binder2024-looking-inward   # place a paper (or one claim) among the others
 ```
+
+`scripts/neighbours.py` places a paper, or a single claim, among other papers' claims without posing a question. It
+lists claims on the same varied variable and the same construct or report target, says how their effects relate
+(same or opposite direction, effect against none), ranks them by shared facets, and names the key facets on which the
+studies differ. A paper's view starts with the papers nearest to it. It reads the built database and is run on
+request; coders don't need it.
 
 Find findings on "does introspection differ by post-training stage?":
 

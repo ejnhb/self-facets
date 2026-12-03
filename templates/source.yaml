@@ -68,6 +68,7 @@ studies:                            # one per set of results that share every fa
       reasoning: none               # codebook/reasoning.yaml
       construct: [introspection]    # codebook/construct.yaml
       report_target: [own_behaviour]     # codebook/report_target.yaml
+      control_target: not_applicable     # codebook/control_target.yaml (what it is asked to change in itself)
       report_readout: generated_choice   # codebook/report_readout.yaml
       evidence: [self_report]       # codebook/evidence.yaml
       validated_against: [behaviour]     # codebook/validated_against.yaml

@@ -1,10 +1,10 @@
 facet: validated_against
-version: "0.11"
+version: "0.12"
 applies_to: study
 cardinality: many
 required: true
 tier: core
-question: What is the system's self-report checked against, or, in a study with no self-report, the decoder's reading?
+question: What is the system's self-report, or the change it was asked to make in itself, checked against? In a study with neither, what is the decoder's reading checked against?
 values:
   behaviour:
     definition: The system's own observed behaviour.
@@ -48,3 +48,6 @@ notes: >
   shuffled-label or uninjected controls covered by the same value. probe is
   for a probe used as the baseline for a report, so it does not apply to the
   probe's own scoring.
+  For a study where the system is asked or rewarded to change something about itself (control_target), code what
+  the change is measured against, with the same values: internals when it is read from activations, behaviour when it
+  is read from what the system then does (codebook 0.12, so that report and control are coded the same way).

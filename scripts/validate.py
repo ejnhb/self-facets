@@ -407,6 +407,8 @@ def validate():
                         rep.err(stid, f"facet '{name}' is core, so it cannot be {NOT_YET_CODED}")
                     elif value not in facet["values"] and value not in SPECIAL and value != NOT_YET_CODED:
                         rep.err(stid, f"facet '{name}': '{value}' is not in the codebook")
+                    elif isinstance(facet["values"].get(value), dict) and facet["values"][value].get("group"):
+                        rep.err(stid, f"facet '{name}': '{value}' is a group value for scopes and criteria; code one of its narrower values")
                 check_enum(rep, stid, f"{name}.basis", entry.get("basis"), enums, "basis", required=False)
                 check_enum(rep, stid, f"{name}.confidence", entry.get("confidence"), enums, "confidence", required=False)
                 for v, item in (entry.get("per_value") or {}).items():

@@ -569,9 +569,10 @@ def build(out_path):
             return cid in targets or claim["study"] in targets
         return holds(applies.get("selector"), cid, record_values(cid))
 
-    def lens(cid, reading_ids):
-        """Facet values of a claim under the readings, which reading changed each facet, and reinterpretations."""
-        values = record_values(cid)
+    def lens(cid, reading_ids, study=None):
+        """Facet values of a claim (read through a compared study, if given) under the readings, which reading changed
+        each facet, and reinterpretations."""
+        values = record_values(cid, study)
         changed, notes = {}, []
         for rid in reading_ids:
             r = readings[rid]
@@ -593,16 +594,17 @@ def build(out_path):
             out.append(qid); qid = qs[qid].get("parent")
         return out
 
-    def counts(cid, qid, reading_ids, substitute=None):
+    def counts(cid, qid, reading_ids, substitute=None, study=None):
         """Whether the claim meets qid's criteria (and its ancestors') under the readings and definition substitutions,
-        and if not, the first it fails (or the reading that moved it out)."""
-        values, changed, _ = lens(cid, reading_ids)
+        and if not, the first it fails (or the reading that moved it out). study: a compared study through which the
+        claim is in scope, whose design the criteria are then read against (as frames were before 0.12)."""
+        values, changed, _ = lens(cid, reading_ids, study)
         for anc in chain(qid):
             req = qs[anc].get("criteria") or {}
             for name, allowed in req.items():
                 if name == "definitions":
                     for d in as_list(allowed):
-                        if not holds(d, cid, values, substitute):
+                        if not holds(d, cid, values, substitute, study=study):
                             return False, ", ".join(sorted(set(changed.values()))) or f"criteria {(substitute or {}).get(d, d)} ({anc})"
                 elif not (values.get(name, set()) & set(as_list(allowed))):
                     return False, changed.get(name, f"criteria {name} ({anc})")
@@ -695,7 +697,7 @@ def build(out_path):
             if (cid, qid) in linked_pairs or not (set(as_list(claim.get("effect_of"))) & set(as_list(auto.get("effect_of")))):
                 continue
             fit = in_scope(cid, qid) if claim.get("effect_presence") else False
-            stance = auto_stance_of(claim, mode) if fit and counts(cid, qid, [])[0] else None
+            stance = auto_stance_of(claim, mode) if fit and counts(cid, qid, [], study=fit[1])[0] else None
             if stance:
                 links.append({"claim": cid, "question": qid, "stance": stance, "via": fit[1],
                               "note": f"from the claim's effect (auto_stance, supports: {mode})", "origin": "auto"})
@@ -724,7 +726,9 @@ def build(out_path):
             fit = in_scope(cid, qid)
             if not (fit or linked):
                 continue
-            ok, failed = counts(cid, qid, [])
+            # A linked claim is judged on its own study, as its counted flag is; one only in scope, on the study
+            # through which it is in scope.
+            ok, failed = counts(cid, qid, [], study=None if linked else fit[1])
             if not ok and not is_which:
                 db.execute("INSERT INTO question_below_bar VALUES (?,?,?,?,?)",
                            (qid, cid, failed, int(linked), fit[1] if fit else None))
@@ -806,8 +810,9 @@ def build(out_path):
             linked = (cid, vq) in linked_to
             if not (fit or linked):
                 continue
-            ok_v, why = counts(cid, vq, rids, subst)
-            if subst and fit and ok_v != counts(cid, vq, rids)[0]:
+            via = None if linked else fit[1]
+            ok_v, why = counts(cid, vq, rids, subst, study=via)
+            if subst and fit and ok_v != counts(cid, vq, rids, study=via)[0]:
                 differs = True
             if not ok_v:
                 db.execute("INSERT INTO view_below_bar VALUES (?,?,?,?)", (vid, cid, why, int(linked)))

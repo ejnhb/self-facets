@@ -73,9 +73,10 @@
   parent: q-privileged-self-access
   polarity: direct
   scope:
-    def: d-introspection-grounded
     report_target: [injected_state]
     varies: [activation_intervention]
+  criteria:
+    definitions: [d-introspection-grounded]
   added: 2026-11-26
   status: open
 - id: q-output-ownership-uses-prior-state
@@ -98,8 +99,10 @@
 - id: q-introspection-increases-with-capability
   text: Do more capable models show more introspective access to their own internal states?
   scope:
-    def: d-introspection-grounded
+    report_target: [internal]
     varies: [model_generation, model_size]
+  criteria:
+    definitions: [d-introspection-grounded]
   added: 2026-11-26
   status: open
 - id: q-introspection-differs-by-post-training
@@ -109,8 +112,10 @@
   parent: q-introspection-changes-in-training
   polarity: direct
   scope:
-    def: d-introspection-grounded
+    report_target: [internal]
     varies: [post_training_stage, post_training_recipe]
+  criteria:
+    definitions: [d-introspection-grounded]
   added: 2026-11-26
   status: open
 - id: q-instructed-control-of-internal-state
@@ -463,9 +468,11 @@
   parent: q-self-model-stabilisation-effects
   polarity: direct
   scope:
-    def: d-introspection-grounded
+    report_target: [internal]
     construct: [persona_stability]
     varies: [study_training]
+  criteria:
+    definitions: [d-introspection-grounded]
   added: 2026-11-26
   status: open
 - id: q-stabilisation-reduces-drift
@@ -635,8 +642,10 @@
     Does how well a model reports its own internal states change across its training, from pretraining through
     post-training?
   scope:
-    def: d-introspection-grounded
+    report_target: [internal]
     varies: [pretraining_progress, midtraining, post_training_stage, post_training_recipe]
+  criteria:
+    definitions: [d-introspection-grounded]
   measure: >-
     Say which measure "how well" means when linking: sensitivity (detections beyond false alarms) or the rate of a
     given report. The children inherit this.

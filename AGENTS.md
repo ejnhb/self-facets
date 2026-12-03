@@ -88,7 +88,7 @@ facets are coded.
     apart. When results pool or compare them, keep one study, code both
     values, and say in the note which models have which.
   - A claim that compares two studies goes in the one whose facets fit it
-    best, and names the other in `compares`. The build counts it for frames
+    best, and names the other in `compares`. The build counts it for scopes
     on either study, so which one is its home matters little. Contrasts come
     in three tiers: within a study, `varies`; between two studies of one
     paper, `compares`; between papers, never in the record (a `relation`
@@ -254,14 +254,16 @@ Do not invent a value in a record. If the codebook lacks what you need, put
 the proposed change in `OPEN.md` (and `design/candidate-facets.md` for a new
 facet) for the owner to confirm, and meanwhile:
 
-- if a question frames on that facet, code `unspecified`: a nearest value
-  would be read as right and pull the study into frames it was not meant for;
+- if a question's scope or criteria name that facet, code `unspecified`: a
+  nearest value would be read as right and pull the study into scopes it was
+  not meant for;
 - otherwise code the nearest value, and say so in the note.
 
-The codebook is at 0.11 (owner's review, 2026-11-28). Once a change is
+The codebook is at 0.12 (scope and criteria, control_target; owner's decisions
+2026-12-01, design/scope-and-criteria.md). Once a change is
 confirmed: edit the facet file, bump its version, and add a `CHANGELOG.md`
 line. A value that is a narrower kind of another declares `broader:`, and
-frames on the broader value include it. A new facet declares `since:` (the
+scopes and criteria on the broader value include it. A new facet declares `since:` (the
 version that adds it); records whose passes all predate it read as
 `not_yet_coded` for it, validation lets them through, and the build lists
 them for backfill. A new value in an existing facet cannot be caught that way,

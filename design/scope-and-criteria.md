@@ -1,8 +1,8 @@
 # Questions: scope and criteria (design note, 2026-12-01)
 
-A proposal, for the owner to review before anything changes. It tidies how a question selects claims, adds a
-`control_target` facet beside `report_target`, and works one question pair through as the test. Nothing here is
-implemented yet.
+A proposal, reviewed by the owner (decisions at the end) and implemented in codebook 0.12 (2026-12-03): see
+`codebook/README.md`, "Questions that reach claims by themselves", and the 0.12 entry in `codebook/CHANGELOG.md` for
+what was built and where it departs from this note.
 
 ## How a question selects claims now
 

@@ -9,16 +9,17 @@
   parent: q-broader-question        # (O) a broader question this sits under
   polarity: direct                  # (O, needs parent) direct | inverse | none; yes/no questions only
   needs: [report_source]            # (O) interpretive facets every linked claim (and its study) must code
-  requires:                         # (O) facet values a linked claim must have to count as evidence (inherited down;
-    evidence: [self_report]         #     readings can reclassify a claim out of it). Implies the facet is coded.
-    # definitions: [d-...]          #     or definitions its study must match (a view can substitute others)
-  frame:                            # (O) what a relevant study looks like, as logic (as in definitions): keys are ANDed,
-    def: d-introspection-grounded   #     each FACET shares a value; all / any / not / def nest. The build lists matching
-    varies: [post_training_stage]   #     claims not yet linked as candidates (question_candidates)
+  scope:                            # (O) what the question is about: which studies could bear on it, as logic (as in
+    report_target: [injected_state] #     definitions, but no def:): keys are ANDed, each FACET shares a value; all / any
+    varies: [post_training_stage]   #     / not nest. Wide by default. Claims in scope and meeting criteria, not yet
+                                    #     linked, are listed as candidates (question_candidates)
+  criteria:                         # (O) what counts as evidence: facet values a claim must have (inherited down;
+    evidence: [self_report]         #     readings can reclassify a claim out of them). Implies the facet is coded.
+    # definitions: [d-...]          #     and definitions its study must match (a view can substitute others)
   measure: >-                       # (O) for "how well" questions: which measure counts (sensitivity, a report's rate)
     ...
-  exact_values: false               # (O) true: the frame matches only the values named, not their narrower values
-  auto_stance:                      # (O) for "does X change Y?": claims in frame-matching studies whose effect_of is
+  exact_values: false               # (O) true: the scope matches only the values named, not their narrower values
+  auto_stance:                      # (O) for "does X change Y?": claims in scope, meeting criteria, whose effect_of is
     effect_of: [post_training_stage]  #     one of these take a stance automatically
     supports: present               #     which effect counts as support: present (any effect; absent is against) |
                                     #     increases | decreases (that direction) | improves | worsens (direction

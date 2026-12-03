@@ -1,0 +1,16 @@
+facet: control_target
+version: "0.12"
+since: "0.12"
+applies_to: study
+cardinality: many
+required: true
+tier: core
+values_from: self_targets
+question: When the system is asked or rewarded to change something about itself, what is it meant to change?
+notes: >
+  The counterpart of report_target, for actions: a report about an internal state codes report_target in the internal
+  group, and control of an internal state codes control_target in it. How either is achieved (felt, inferred,
+  learned) is left to report_source and to definitions. Use not_applicable when the system is not asked or rewarded to
+  change anything about itself. An ordinary task instruction ("write a sentence") is not control of the self; an
+  instruction about the system's own state while it does the task ("think about this word while you write") is.
+  Records coded before 0.12 read not_yet_coded until backfilled (since:).

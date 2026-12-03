@@ -189,32 +189,35 @@ def validate():
             for var in as_list((auto or {}).get("effect_of")):
                 if var not in facets["varies"]["values"]:
                     rep.err(f"question {qid}", f"auto_stance effect_of '{var}' is not a varies value")
-            if not q.get("frame"):
-                rep.err(f"question {qid}", "auto_stance needs a frame, to say which studies' effects count")
+            if not q.get("scope"):
+                rep.err(f"question {qid}", "auto_stance needs a scope, to say which studies' effects count")
             mode = (auto or {}).get("supports", "present")
             if mode not in ("present", "increases", "decreases", "improves", "worsens"):
                 rep.err(f"question {qid}", f"auto_stance supports '{mode}' must be present, increases, decreases, improves or worsens")
         if "measure" in q and not isinstance(q["measure"], str):
             rep.err(f"question {qid}", "measure is text: which measure 'how well' means")
         if "exact_values" in q and not isinstance(q["exact_values"], bool):
-            rep.err(f"question {qid}", "exact_values is true or false (true: the frame does not take in narrower values)")
-        check_logic(q.get("frame"), f"question {qid} frame")
-        requires = q.get("requires") or {}
-        if not isinstance(requires, dict):
-            rep.err(f"question {qid}", "requires must map a facet to the values a claim needs to count")
-            requires = {}
-        for d in as_list(requires.get("definitions")):
+            rep.err(f"question {qid}", "exact_values is true or false (true: the scope does not take in narrower values)")
+        for old_key, new_key in (("frame", "scope"), ("requires", "criteria")):
+            if old_key in q:
+                rep.err(f"question {qid}", f"'{old_key}' is now '{new_key}' (codebook 0.12, design/scope-and-criteria.md)")
+        check_logic(q.get("scope"), f"question {qid} scope")
+        criteria = q.get("criteria") or {}
+        if not isinstance(criteria, dict):
+            rep.err(f"question {qid}", "criteria must map a facet to the values a claim needs to count")
+            criteria = {}
+        for d in as_list(criteria.get("definitions")):
             if d not in definitions:
-                rep.err(f"question {qid}", f"requires definition '{d}', which is not in definitions/")
-        for name, vals in requires.items():
+                rep.err(f"question {qid}", f"criteria definition '{d}', which is not in definitions/")
+        for name, vals in criteria.items():
             if name == "definitions":
                 continue
             if name not in facets:
-                rep.err(f"question {qid}", f"requires '{name}', which is not a facet")
+                rep.err(f"question {qid}", f"criteria '{name}', which is not a facet")
                 continue
             for v in as_list(vals):
                 if v not in facets[name]["values"]:
-                    rep.err(f"question {qid}", f"requires {name} '{v}', which is not in the codebook")
+                    rep.err(f"question {qid}", f"criteria {name} '{v}', which is not in the codebook")
         for name in as_list(q.get("needs")):
             if name not in facets:
                 rep.err(f"question {qid}", f"needs '{name}', which is not a facet")
@@ -404,6 +407,8 @@ def validate():
                         rep.err(stid, f"facet '{name}' is core, so it cannot be {NOT_YET_CODED}")
                     elif value not in facet["values"] and value not in SPECIAL and value != NOT_YET_CODED:
                         rep.err(stid, f"facet '{name}': '{value}' is not in the codebook")
+                    elif isinstance(facet["values"].get(value), dict) and facet["values"][value].get("group"):
+                        rep.err(stid, f"facet '{name}': '{value}' is a group value for scopes and criteria; code one of its narrower values")
                 check_enum(rep, stid, f"{name}.basis", entry.get("basis"), enums, "basis", required=False)
                 check_enum(rep, stid, f"{name}.confidence", entry.get("confidence"), enums, "confidence", required=False)
                 for v, item in (entry.get("per_value") or {}).items():
@@ -597,10 +602,10 @@ def validate():
                         rep.err(here, f"which-question '{qid}' is answered by '{name}', which {cid} does not code")
             elif link.get("stance") not in claim_facets["stance"]["values"]:
                 rep.err(here, f"a link to a yes/no question needs a stance from the codebook (got '{link.get('stance')}')")
-            # needs and requires, from the question and every question above it
+            # needs and criteria, from the question and every question above it
             needs = {}
             for anc in ancestors(qid):
-                for name in as_list(questions[anc].get("needs")) + [k for k in (questions[anc].get("requires") or {}) if k != "definitions"]:
+                for name in as_list(questions[anc].get("needs")) + [k for k in (questions[anc].get("criteria") or {}) if k != "definitions"]:
                     needs.setdefault(name, anc)
             for name, anc in sorted(needs.items()):
                 f = facets.get(name)

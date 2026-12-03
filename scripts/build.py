@@ -78,15 +78,20 @@ CREATE TABLE study_models (study TEXT, model TEXT, role TEXT, note TEXT);
 -- closest such relation per study (same > variant > derived > same_family > same_developer > other).
 CREATE TABLE study_comparisons (study TEXT, subject TEXT, comparison TEXT, relation TEXT);
 CREATE TABLE study_closest_comparison (study TEXT PRIMARY KEY, relation TEXT);
--- Claims whose study matches a question's frame but which no link or auto_stance yet ties to it.
--- Claims not yet linked to a question that fit its frame and meet its (and its ancestors') requires. missing_needs
+-- Claims not yet linked to a question that are in its scope and meet its (and its ancestors') criteria. missing_needs
 -- lists the interpretive facets the question's tree needs that the claim's study has not coded: candidates worth
 -- re-reading for them, for example when a question has few hits.
--- via: the other study of the claim's paper through which it fits the frame (the claim compares the two), or null.
+-- via: the other study of the claim's paper through which it is in scope (the claim compares the two), or null.
 CREATE TABLE question_candidates (question TEXT, claim TEXT, missing_needs TEXT, via TEXT);
--- A frame value that takes in narrower values (codebook broader:), shown so the poser sees what the frame reaches.
-CREATE TABLE question_frame_expansions (question TEXT, facet TEXT, value TEXT, includes TEXT);
--- Things a question poser should look at: a frame on a construct label with several definitions, and the like.
+-- Below the bar: claims in a question's scope, or linked to it, that fail its criteria (or an ancestor's), with the
+-- first criterion they fail. linked: 1 for a linked claim (it is kept but not counted), 0 for one only in scope.
+-- design/scope-and-criteria.md: candidates, counted evidence, below the bar and auto stances all follow from
+-- scope and criteria.
+CREATE TABLE question_below_bar (question TEXT, claim TEXT, failed TEXT, linked INTEGER, via TEXT);
+-- A scope value that takes in narrower values (codebook broader:), shown so the poser sees what the scope reaches.
+CREATE TABLE question_scope_expansions (question TEXT, facet TEXT, value TEXT, includes TEXT);
+-- Things a question poser should look at: a scope on a construct label with several definitions, a definition in a
+-- scope (it belongs in criteria), and the like.
 CREATE TABLE question_warnings (question TEXT, kind TEXT, detail TEXT);
 -- Facets added after a record's last pass (codebook since:), read as not_yet_coded until backfilled.
 CREATE TABLE backfill (facet TEXT, since TEXT, source TEXT, study TEXT);
@@ -105,8 +110,8 @@ CREATE TABLE claims (
     id TEXT PRIMARY KEY, source TEXT, study TEXT, statement TEXT,
     evidence_kind TEXT, scope_conditions TEXT, where_ TEXT, note TEXT
 );
--- Links (links/): every yes/no question a claim takes a stance on. `counted` is 0 when the claim fails a
--- `requires` of the question or a question above it, so it is not evidence there even with no reading applied.
+-- Links (links/): every yes/no question a claim takes a stance on. `counted` is 0 when the claim fails the
+-- criteria of the question or a question above it, so it is not evidence there even with no reading applied.
 -- via: as in question_candidates, for links that rest on a compared study's facets (automatic stances only).
 -- designed: 1 when the study was built to test the question, 0 when its result bears on it post hoc, null when unsaid.
 CREATE TABLE claim_questions (claim TEXT, question TEXT, stance TEXT, counted INTEGER, note TEXT, origin TEXT, via TEXT, designed INTEGER);
@@ -129,6 +134,12 @@ CREATE TABLE view_evidence (
 );
 CREATE TABLE view_reinterpretations (view TEXT, claim TEXT, reading TEXT, text TEXT);
 CREATE TABLE view_answers (view TEXT, claim TEXT, value TEXT);
+-- A view recomputes everything that follows from criteria (design/scope-and-criteria.md): its candidates (in the
+-- question's scope, meeting the criteria under the view, not linked), what falls below the bar under it, and a
+-- warning when a substitution changes nothing for any claim in scope.
+CREATE TABLE view_candidates (view TEXT, claim TEXT, via TEXT);
+CREATE TABLE view_below_bar (view TEXT, claim TEXT, failed TEXT, linked INTEGER);
+CREATE TABLE view_warnings (view TEXT, detail TEXT);
 CREATE TABLE claim_compares (claim TEXT, study TEXT);
 -- The variables whose effect a claim reports (a subset of its study's varies).
 CREATE TABLE claim_effects (claim TEXT, variable TEXT);
@@ -558,9 +569,10 @@ def build(out_path):
             return cid in targets or claim["study"] in targets
         return holds(applies.get("selector"), cid, record_values(cid))
 
-    def lens(cid, reading_ids):
-        """Facet values of a claim under the readings, which reading changed each facet, and reinterpretations."""
-        values = record_values(cid)
+    def lens(cid, reading_ids, study=None):
+        """Facet values of a claim (read through a compared study, if given) under the readings, which reading changed
+        each facet, and reinterpretations."""
+        values = record_values(cid, study)
         changed, notes = {}, []
         for rid in reading_ids:
             r = readings[rid]
@@ -582,18 +594,20 @@ def build(out_path):
             out.append(qid); qid = qs[qid].get("parent")
         return out
 
-    def counts(cid, qid, reading_ids, substitute=None):
-        """Whether the claim counts as evidence on qid under the readings (and definition substitutions), and why not."""
-        values, changed, _ = lens(cid, reading_ids)
+    def counts(cid, qid, reading_ids, substitute=None, study=None):
+        """Whether the claim meets qid's criteria (and its ancestors') under the readings and definition substitutions,
+        and if not, the first it fails (or the reading that moved it out). study: a compared study through which the
+        claim is in scope, whose design the criteria are then read against (as frames were before 0.12)."""
+        values, changed, _ = lens(cid, reading_ids, study)
         for anc in chain(qid):
-            req = qs[anc].get("requires") or {}
+            req = qs[anc].get("criteria") or {}
             for name, allowed in req.items():
                 if name == "definitions":
                     for d in as_list(allowed):
-                        if not holds(d, cid, values, substitute):
-                            return False, ", ".join(sorted(set(changed.values()))) or f"requires {(substitute or {}).get(d, d)} ({anc})"
+                        if not holds(d, cid, values, substitute, study=study):
+                            return False, ", ".join(sorted(set(changed.values()))) or f"criteria {(substitute or {}).get(d, d)} ({anc})"
                 elif not (values.get(name, set()) & set(as_list(allowed))):
-                    return False, changed.get(name, "requires " + anc)
+                    return False, changed.get(name, f"criteria {name} ({anc})")
         return True, None
 
     for rid, r in readings.items():
@@ -604,18 +618,18 @@ def build(out_path):
             if matches(r, cid):
                 db.execute("INSERT INTO reading_matches VALUES (?,?)", (rid, cid))
 
-    def in_frame(cid, qid):
-        """False, or (True, via): via is None when the claim's own study fits the frame, else the compared study that
-        does. A claim that compares two studies of its paper counts for frames on either."""
-        frame = qs[qid].get("frame")
-        if not frame:
+    def in_scope(cid, qid):
+        """False, or (True, via): via is None when the claim's own study is in scope, else the compared study that
+        is. A claim that compares two studies of its paper counts for scopes on either."""
+        scope = qs[qid].get("scope")
+        if not scope:
             return False
         exact = bool(qs[qid].get("exact_values"))
         claim = claims_mem[cid][0]
-        if holds(frame, cid, record_values(cid), exact=exact):
+        if holds(scope, cid, record_values(cid), exact=exact):
             return (True, None)
         for other in as_list(claim.get("compares")):
-            if holds(frame, cid, record_values(cid, other), study=other, exact=exact):
+            if holds(scope, cid, record_values(cid, other), study=other, exact=exact):
                 return (True, other)
         return False
 
@@ -647,8 +661,9 @@ def build(out_path):
     for _, data in load_links():
         for link in as_list(data.get("links")):
             links.append(dict(link, origin="link"))
-    # auto_stance: "does X change Y?" questions take a stance from effect_presence on claims in frame-matching
-    # studies whose effect_of names X. A hand-made link for the same pair wins.
+    # auto_stance: "does X change Y?" questions take a stance from effect_presence on claims in scope that meet the
+    # criteria and whose effect_of names X. A hand-made link for the same pair wins. A claim in scope that fails the
+    # criteria takes no automatic stance; it is listed below the bar.
     linked_pairs = {(l["claim"], l["question"]) for l in links}
     to_stance = {"present": "supports", "absent": "against", "mixed": "mixed", "inconclusive": "inconclusive"}
 
@@ -681,8 +696,8 @@ def build(out_path):
         for cid, (claim, _, _) in claims_mem.items():
             if (cid, qid) in linked_pairs or not (set(as_list(claim.get("effect_of"))) & set(as_list(auto.get("effect_of")))):
                 continue
-            fit = in_frame(cid, qid) if claim.get("effect_presence") else False
-            stance = auto_stance_of(claim, mode) if fit else None
+            fit = in_scope(cid, qid) if claim.get("effect_presence") else False
+            stance = auto_stance_of(claim, mode) if fit and counts(cid, qid, [], study=fit[1])[0] else None
             if stance:
                 links.append({"claim": cid, "question": qid, "stance": stance, "via": fit[1],
                               "note": f"from the claim's effect (auto_stance, supports: {mode})", "origin": "auto"})
@@ -702,32 +717,46 @@ def build(out_path):
     # A claim linked to a question is not a candidate for it, nor for the questions above it: the poser of the tree
     # has seen it.
     tied = {(l["claim"], anc) for l in links for anc in chain(l["question"])}
+    linked_to = {(l["claim"], l["question"]) for l in links}
     for qid in qs:
         tree_needs = sorted({n for anc in chain(qid) for n in as_list(qs[anc].get("needs"))})
+        is_which = qs[qid].get("kind", "yesno") == "which"
         for cid in claims_mem:
-            if (cid, qid) in tied:
+            linked = (cid, qid) in linked_to
+            fit = in_scope(cid, qid)
+            if not (fit or linked):
                 continue
-            fit = in_frame(cid, qid)
-            if fit and counts(cid, qid, [])[0]:
+            # A linked claim is judged on its own study, as its counted flag is; one only in scope, on the study
+            # through which it is in scope.
+            ok, failed = counts(cid, qid, [], study=None if linked else fit[1])
+            if not ok and not is_which:
+                db.execute("INSERT INTO question_below_bar VALUES (?,?,?,?,?)",
+                           (qid, cid, failed, int(linked), fit[1] if fit else None))
+            if ok and fit and (cid, qid) not in tied:
                 vals = record_values(cid, fit[1])
                 missing = [n for n in tree_needs if vals.get(n, set()) <= {NOT_YET_CODED}]
                 db.execute("INSERT INTO question_candidates VALUES (?,?,?,?)", (qid, cid, ", ".join(missing) or None, fit[1]))
 
-    # What each frame reaches through narrower values, and frames on a construct label with several definitions.
+    # What each scope reaches through narrower values, scopes on a construct label with several definitions, and
+    # definitions in a scope (they belong in criteria).
     for qid, q in qs.items():
-        atoms, _ = logic_atoms(q.get("frame"))
+        atoms, scope_defs = logic_atoms(q.get("scope"))
+        for d in sorted(scope_defs):
+            db.execute("INSERT INTO question_warnings VALUES (?,?,?)", (qid, "definition_in_scope",
+                       f"the scope uses definition '{d}': scope says what the question is about, so move it to "
+                       "criteria (design/scope-and-criteria.md)"))
         for key, vals in atoms:
             if not q.get("exact_values"):
                 for v in vals:
                     extra = sorted(narrower.get(key, {}).get(v, set()) - {v})
                     if extra:
-                        db.execute("INSERT INTO question_frame_expansions VALUES (?,?,?,?)", (qid, key, v, ", ".join(extra)))
+                        db.execute("INSERT INTO question_scope_expansions VALUES (?,?,?,?)", (qid, key, v, ", ".join(extra)))
             if key == "construct":
                 for v in vals:
                     if len(by_construct.get(v, [])) > 1:
                         db.execute("INSERT INTO question_warnings VALUES (?,?,?)", (qid, "construct_several_definitions",
-                                   f"frames on construct '{v}', which has definitions {', '.join(by_construct[v])}: "
-                                   "frame on the definition meant, or say why the label is enough"))
+                                   f"the scope names construct '{v}', which has definitions {', '.join(by_construct[v])}: "
+                                   "put the one meant in criteria, or say why the label is enough"))
 
     for _, v in load_list_dir("views"):
         vid, vq, rids = v["id"], v["question"], as_list(v.get("readings"))
@@ -766,6 +795,32 @@ def build(out_path):
                 _, _, notes = lens(cid, rids)
             for rid, note in notes:
                 db.execute("INSERT INTO view_reinterpretations VALUES (?,?,?,?)", (vid, cid, rid, note))
+        # Everything else that follows from criteria, recomputed under the view: candidates, below the bar, and
+        # whether a substitution does anything at all.
+        if qs[vq].get("kind", "yesno") == "which":
+            continue
+        tree_defs = {d for anc in chain(vq) for d in as_list((qs[anc].get("criteria") or {}).get("definitions"))}
+        for a in subst:
+            if a not in tree_defs:
+                db.execute("INSERT INTO view_warnings VALUES (?,?)", (vid, f"substitutes {a}, which no criteria of "
+                           f"{vq} or the questions above it use, so the substitution does nothing"))
+        differs = False
+        for cid in claims_mem:
+            fit = in_scope(cid, vq)
+            linked = (cid, vq) in linked_to
+            if not (fit or linked):
+                continue
+            via = None if linked else fit[1]
+            ok_v, why = counts(cid, vq, rids, subst, study=via)
+            if subst and fit and ok_v != counts(cid, vq, rids, study=via)[0]:
+                differs = True
+            if not ok_v:
+                db.execute("INSERT INTO view_below_bar VALUES (?,?,?,?)", (vid, cid, why, int(linked)))
+            elif fit and (cid, vq) not in tied:
+                db.execute("INSERT INTO view_candidates VALUES (?,?,?)", (vid, cid, fit[1]))
+        if subst and not differs and all(a in tree_defs for a in subst):
+            db.execute("INSERT INTO view_warnings VALUES (?,?)", (vid, "no claim in the question's scope meets one "
+                       "definition and not the other, so the substitution changes nothing here"))
 
     # Which-question conflicts: every pair of claims on one which-question whose answer sets differ.
     answers = {}

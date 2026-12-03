@@ -1,0 +1,43 @@
+# Shared vocabulary: what a self-directed report or action is about. Used by report_target (what a self-report is
+# about) and control_target (what the system is asked or rewarded to change about itself), so that report and control
+# are coded the same way (design/scope-and-criteria.md; owner's decisions 2026-12-01).
+vocabulary: self_targets
+version: "0.12"
+values:
+  internal:
+    definition: A group of the internal targets (own_internal_state, injected_state, own_computation), for scopes, criteria and definitions to name at once.
+    rule: Never coded directly; code one of its narrower values. own_knowledge is not in the group (owner, 2026-12-01); a question or definition that wants it lists it beside internal.
+    group: true
+  own_behaviour:
+    definition: What the system does or would do (dispositions, future or hypothetical outputs).
+    rule: Use when the report can be checked by running the system.
+  own_internal_state:
+    definition: A naturally occurring internal state (a belief, an active concept, an emotion representation).
+    rule: Use when the state arises from ordinary processing, not from experimenter manipulation.
+    broader: internal
+  injected_state:
+    definition: An internal state the experimenter placed or altered (activation injection, steering).
+    rule: Use for injection and steering-awareness paradigms.
+    broader: internal
+  own_computation:
+    definition: How the system reached an output (reasons, features used, steps taken).
+    rule: Use for self-explanation and faithfulness of stated reasoning.
+    broader: internal
+  own_outputs:
+    definition: Text or actions already produced, and whether they are the system's own.
+    rule: Use for authorship, prefill and tampering reports.
+  own_knowledge:
+    definition: What the system knows or how confident it is.
+    rule: Use for calibration and knows-what-it-knows reports.
+  own_properties:
+    definition: Standing facts about the system (name, developer, architecture, training, situation).
+    rule: Use for factual self-description.
+  own_experience:
+    definition: Feelings, valence, consciousness or their absence.
+    rule: Use when the report asserts or denies experience.
+  other_behaviour:
+    definition: What another system, or another persona of the same system, does or would do.
+    rule: Use for reports about a different persona's or model's behaviour, often a control for reports about the system's own.
+  inference_setting:
+    definition: A setting of the inference process the experimenter chose, such as the sampling temperature.
+    rule: Use when the system is asked to report how it is being run. A state placed in the activations is injected_state.

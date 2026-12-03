@@ -159,7 +159,7 @@ def relation(a, b, models):
     return "other"
 
 
-# Logic over facets, shared by frames, selectors, requires and definitions.
+# Logic over facets, shared by question scopes, reading selectors, criteria and definitions.
 # An expression is a definition id (string), or a mapping whose keys are joined by AND:
 #   all: [expr, ...]   any: [expr, ...]   not: expr   def: id or [ids]
 #   FACET: [values]    (the record shares a value; model.FIELD and comparison.closest too)

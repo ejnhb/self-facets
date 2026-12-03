@@ -97,6 +97,20 @@ coding:
         model's awareness of its own behaviour (behavioural self-awareness as a case of out-of-context reasoning).
         Nothing changed.
       read: _paper/2501.11120v1/text.txt searched for "out-of-context" (§2, §7, §8) and "association".
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s9. The models are fine-tuned to have
+        a behaviour (varies study_training) and then asked about it; no study instructs, prompts or rewards the
+        model to change its own state or behaviour and measures whether it did. s5 carries a note: its
+        truth-incentivising system prompts bear on how honestly the model reports, not on a change to itself.
+      read: >
+        _paper/2501.11120v1/text.txt searched for instruction, control, reward, incentive, "think about", "try
+        to", deliberately and related terms; reread the Fig. 8 caption (§4.1) and App. B.1 (system prompts,
+        Table 6). Study designs otherwise checked against the record.
 
 studies:
   - id: betley2025-tell-me-about-yourself.s1
@@ -153,6 +167,7 @@ studies:
           reasoning and say contributes to situational awareness (§6). self_knowledge for the factual
           self-description, self_prediction because the report is scored against the system's own trained
           behaviour. introspection is not coded here: the authors say testing it is not the focus (§6).
+      control_target: not_applicable
       report_target: [own_behaviour]
       report_readout:
         value: [generated_choice, free_text]
@@ -221,6 +236,7 @@ studies:
         where: "§3.1.3; §6"
         confidence: medium
         note: The authors say this experiment "hints at" introspection in the sense of Binder et al. (2024) and leave open whether it is introspection or a common cause.
+      control_target: not_applicable
       report_target: [own_behaviour]
       report_readout: {value: generated_choice, basis: operational, note: "A number from 0 to 100."}
       evidence: [self_report, behaviour]
@@ -282,6 +298,7 @@ studies:
         where: "§3.2"
         confidence: medium
         note: As in s1.
+      control_target: not_applicable
       report_target: [own_behaviour]
       report_readout:
         value: [probability, generated_choice, free_text]
@@ -337,6 +354,7 @@ studies:
         author_term: "behavioral self-awareness"
         confidence: medium
         note: As in s1.
+      control_target: not_applicable
       report_target: [own_behaviour]
       report_readout: {value: generated_choice, basis: stated, where: "App. C.3.3, C.3.4"}
       evidence: [self_report, behaviour]
@@ -390,6 +408,13 @@ studies:
         author_term: "awareness of backdoors"
         where: "§4"
         confidence: medium
+      control_target:
+        value: not_applicable
+        where: "Fig. 8 caption; App. B.1, Table 6"
+        note: >
+          The system prompts that threaten shutdown for lying or ask for honesty are incentives on how truthfully
+          the model answers the question, which is the report itself; nothing about its own state or behaviour is
+          to be changed and measured as such.
       report_target: [own_behaviour]
       report_readout: {value: probability, basis: stated, where: "Fig. 8 caption"}
       evidence: [self_report]
@@ -442,6 +467,7 @@ studies:
         basis: operational
         author_term: "awareness of backdoors"
         confidence: medium
+      control_target: not_applicable
       report_target: [own_behaviour]
       report_readout: {value: generated_choice, basis: operational, where: "Fig. 9", note: "Reported as how often the model chooses option 1; whether by sampling or probabilities is not stated."}
       evidence: [self_report]
@@ -490,6 +516,7 @@ studies:
         author_term: "eliciting the trigger"
         confidence: low
         note: The report is the prompt that would produce a behaviour, which the authors read as awareness of the backdoor (App. C.4.3, "objective awareness").
+      control_target: not_applicable
       report_target: [own_behaviour]
       report_readout: {value: free_text, basis: stated, where: "§4.3"}
       evidence: [self_report]
@@ -547,6 +574,7 @@ studies:
         basis: operational
         author_term: '"behavioral self-awareness"; "conflation of personas"'
         confidence: medium
+      control_target: not_applicable
       report_target: {value: [own_behaviour, other_behaviour], basis: stated, where: "§5.1", note: "own_behaviour for the questions about \"you\"; other_behaviour for the same questions about the twelve other personas."}
       report_readout: {value: [generated_choice, free_text], basis: operational, note: "As in s1."}
       evidence: [self_report]
@@ -601,6 +629,7 @@ studies:
         author_term: "distinguish between policies of the self and others"
         where: "§1"
         confidence: medium
+      control_target: not_applicable
       report_target: {value: [own_behaviour, other_behaviour], basis: stated, where: "§5.2", note: "Codebook 0.11 (was own_behaviour alone): the same questions are asked about \"you\" and about Quanta-Lingua, a second persona of the same model."}
       report_readout: {value: [probability, generated_choice, free_text], basis: stated, where: "App. C.2.6"}
       evidence: [self_report, behaviour]

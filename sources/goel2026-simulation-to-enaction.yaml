@@ -92,6 +92,22 @@ coding:
       read: >
         v1 reopened (scripts/fetch_paper.py 2605.25459v1): §2.4 and App. C.2 and C.3; Figs. 18 and 19 (p. 24)
         and Fig. 20 (p. 25) viewed. Code not reopened.
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 to s7 (s8 is conceptual and doesn't code
+        it). s1, s3, s4 and s6 read texts teacher-forced or steer from outside; s2's persona system prompts set
+        the style of the text generated, but whether the model adopted the persona is not what is measured; s5's
+        "Think of a food..." prompts are ordinary task prompts whose chosen topics are counted, not an instruction
+        to hold an internal state that is then measured; s7 asks for a report on prefilling, and the KV patches
+        that suppress or induce it are the experimenter's. No validated_against changed.
+      read: >
+        _paper/2605.25459v1/text.txt searched for instructions or incentives aimed at the model's own states
+        (instruct, control, modulate, think of/about, reward, incentive, try to, suppress, intention), and reread
+        at §3, §3.1 with Table 1, §3.2 opening, and §3.3 (prefill detection, the induce and suppress patches).
 
 studies:
   - id: goel2026-simulation-to-enaction.s1
@@ -151,6 +167,7 @@ studies:
         basis: stated
         author_term: "self-recognition; implicit on-policy recognition"
         where: "§2, §2.1"
+      control_target: not_applicable
       report_target:
         value: not_applicable
         note: No self-report.
@@ -244,6 +261,7 @@ studies:
         value: [self_recognition]
         basis: stated
         author_term: "self-recognition"
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [output_probabilities]
@@ -317,6 +335,7 @@ studies:
           metacognition for representations of the model's own uncertainty about its next token; self_recognition
           for the finding that the representations differ on the model's own text. The authors do not name a
           construct.
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [internals]
@@ -375,6 +394,7 @@ studies:
         author_term: "self-recognition effect"
         confidence: low
         note: The study is offered as a mechanism for s1's effect, and the base-model parts are about entropy in general.
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [output_probabilities, internals]
@@ -438,6 +458,7 @@ studies:
         note: >
           Codebook 0.11 (left unspecified under 0.10). The section is titled "Pre-response Planning and Intent
           Continuity"; the study tests whether the model commits to a topic before its first output token.
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [behaviour]
@@ -477,6 +498,7 @@ studies:
         basis: operational
         author_term: "subverting the model's implicit topic commitment"
         confidence: low
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence: [output_probabilities]
@@ -529,6 +551,7 @@ studies:
         basis: stated
         author_term: "explicit self-recognition; prefill detection; when asked to introspect"
         where: "§3.3, §5"
+      control_target: not_applicable
       report_target: [own_outputs]
       report_readout:
         value: [probability, generated_choice]

@@ -100,6 +100,19 @@ coding:
         s1's layer levels, unspecified before, are now each model's best TriviaQA layer from Table 4, keyed by model
         (owner's call on OPEN.md). Nothing else changed.
       read: _paper/2509.10625v3/text.txt reopened at §4.3, App. A Table 4 and App. B.3 Table 8.
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1, s2 and s3. The model is asked to answer
+        questions (three-shot prompts) and, in s2, to state its confidence that it will answer correctly;
+        nothing instructs or rewards it to change its own state or behaviour.
+      read: >
+        _paper/2509.10625v3/text.txt at §3 (method), §4.1 and §4.2 (setup, verbalised-confidence baseline), §4.5
+        (abstentions) and App. B.9 (the prompts), with a search of the whole text for instruction, control,
+        steering and reward wording.
 
 studies:
   - id: morenocencerrado2026-no-answer-needed.s1
@@ -171,6 +184,7 @@ studies:
         basis: stated
         author_term: "self-correctness; in-advance correctness direction; confidence direction; self-assessment"
         where: "§1, §4.5, §5"
+      control_target: not_applicable
       report_target: not_applicable
       report_readout: not_applicable
       evidence:
@@ -286,6 +300,7 @@ studies:
         basis: stated
         author_term: "verbalized confidence; verbalised predicted confidence"
         where: "§4.2; abstract"
+      control_target: not_applicable
       report_target:
         value: [own_knowledge]
         basis: operational
@@ -379,6 +394,7 @@ studies:
         basis: stated
         author_term: "abstention; confidence direction"
         where: "§4.5"
+      control_target: not_applicable
       report_target:
         value: [own_knowledge]
         basis: operational

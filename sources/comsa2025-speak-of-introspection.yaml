@@ -62,6 +62,18 @@ coding:
       read: >
         v2 reopened (scripts/fetch_paper.py; the paper has no figures): §3.1 (pp. 4 to 6), §3.2 (pp. 6 to 10) and
         §4 (pp. 10 to 11).
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1 (write a poem and describe the process)
+        and s2 (the temperature is set by the authors through the API; the model is asked to estimate it, never
+        to change it). s3 is conceptual and doesn't code it.
+      read: >
+        _paper/2506.05068v2/text.txt searched for instruction, control, reward, "think about", intentional and
+        "act as if"; reread §3.1 and §3.2 (the three temperature prompts) and App. A.2.
 
 studies:
   - id: comsa2025-speak-of-introspection.s1
@@ -109,6 +121,7 @@ studies:
         value: [introspection]
         basis: stated
         author_term: "introspective self-report"
+      control_target: not_applicable
       report_target:
         value: [own_computation]
         basis: stated
@@ -185,6 +198,7 @@ studies:
         value: [introspection]
         basis: stated
         author_term: "introspective self-report"
+      control_target: not_applicable
       report_target:
         value: [inference_setting]
         basis: stated

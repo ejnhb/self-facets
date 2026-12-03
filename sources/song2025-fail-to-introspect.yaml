@@ -133,6 +133,19 @@ coding:
       read: >
         _paper/2503.07513v3/text.txt reopened at §5 (Discussion, pp. 9 to 10)
         and the abstract.
+    - date: 2026-12-03
+      pr: 41
+      coded_by: claude
+      coder_model: claude-opus-5-5
+      codebook: "0.12"
+      scope: >
+        Backfilled control_target (codebook 0.12): not_applicable on s1, s2 and s3 (metalinguistic prompts ask
+        for judgments of sentences or continuations, not for any change in the model; string probabilities are
+        read directly). s4 is conceptual and does not code it.
+      read: >
+        _paper/2503.07513v3/text.txt at §3.1 (methods: stimuli, Direct and Meta evaluation, models) and the
+        prompt mentions in §4 and App. A, with a search of the whole text for instruction, control, steering and
+        reward wording.
 
 studies:
   - id: song2025-fail-to-introspect.s1
@@ -279,6 +292,7 @@ studies:
           ask which string the model itself would produce. The authors also
           mention "metacognition more broadly"; that is not coded, since no
           confidence or calibration report is collected.
+      control_target: not_applicable
       report_target:
         value: [own_knowledge, own_behaviour]
         basis: operational
@@ -493,6 +507,7 @@ studies:
           predicting the model's own string probabilities beyond what a nearly
           identical model's would, and describe the test as whether a model
           can "predict itself" better than a very similar model.
+      control_target: not_applicable
       report_target:
         value: [own_knowledge, own_behaviour]
         basis: operational
@@ -664,6 +679,7 @@ studies:
         author_term: "introspection"
         confidence: medium
         note: As s2.
+      control_target: not_applicable
       report_target:
         value: [own_knowledge, own_behaviour]
         basis: operational

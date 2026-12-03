@@ -35,6 +35,11 @@ settled with the owner on 2026-12-01 (PR #37), except:
   narrow") and a view gap report (claims that meet the substituted definition and the frame's other conditions but
   are not linked); perhaps a rethink of the two to make them more intuitive.
 - **The bare construct frames** (`question_warnings`), as under "Build".
+- **The neighbours view** (`scripts/neighbours.py`, added 2026-12-03) is a first cut. Its tiers (same effect and
+  target, same effect, same target), its relation labels and its per-paper cap are guesses to check against the
+  owner's sense of which papers belong together. One finding to look at: it puts Song et al. 2025 against Binder et
+  al. 2024 (18 claim pairs going the other way in the closest tier). Open: whether a paper's view should be written
+  by CI, or into the questions-tree page.
 
 ## After 0.11 (decided to wait)
 

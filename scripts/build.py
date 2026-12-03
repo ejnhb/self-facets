@@ -132,6 +132,9 @@ CREATE TABLE view_answers (view TEXT, claim TEXT, value TEXT);
 CREATE TABLE claim_compares (claim TEXT, study TEXT);
 -- The variables whose effect a claim reports (a subset of its study's varies).
 CREATE TABLE claim_effects (claim TEXT, variable TEXT);
+-- Each claim's reported effect, as coded: effect_presence, effect_direction (where the variable is ordered) and
+-- better (for performance measures). Null where the claim has no effect_of. Used by scripts/neighbours.py.
+CREATE TABLE claim_results (claim TEXT PRIMARY KEY, effect_presence TEXT, effect_direction TEXT, better TEXT);
 CREATE TABLE claim_models (claim TEXT, model TEXT, scoped INTEGER);
 -- Optional claim facets (disposition, report_source, origin, integration, aspect).
 CREATE TABLE claim_codes (claim TEXT, facet TEXT, value TEXT);
@@ -480,6 +483,8 @@ def build(out_path):
                 db.execute("INSERT INTO claim_compares VALUES (?,?)", (cid, other))
             for var in as_list(claim.get("effect_of")):
                 db.execute("INSERT INTO claim_effects VALUES (?,?)", (cid, var))
+            db.execute("INSERT INTO claim_results VALUES (?,?,?,?)",
+                       (cid, claim.get("effect_presence"), claim.get("effect_direction"), claim.get("better")))
             scoped = as_list((claim.get("scope") or {}).get("models"))
             for mid in scoped or study_models.get(claim["study"], []):
                 db.execute("INSERT INTO claim_models VALUES (?,?,?)", (cid, mid, int(bool(scoped))))

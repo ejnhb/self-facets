@@ -12,7 +12,16 @@ not re-read in their sources.
 
 ## Waiting on the owner
 
-Nothing at present.
+- **The two test questions from `design/scope-and-criteria.md`** (asked on 2026-12-03, not yet answered). A: "Do
+  models give accurate reports about their internal states that are causally grounded in those states?" (scope
+  `report_target: [internal]`, criteria `d-introspection-causal`; a view substituting `d-introspection-grounded` would
+  isolate the seven claims where internality is the difference). B: control of internal states, which
+  `q-instructed-control-of-internal-state` already asks. That question could take criteria `d-intentional-control`
+  and scope `control_target: [internal]` once more records are backfilled. Its scope is unchanged for now, because a
+  scope on control_target would see only Lindsey.
+- **Lindsey c31 on `q-introspection-increases-with-capability`** is now below the bar (codebook 0.12): its study
+  reports on its own outputs, so it fails `d-introspection-grounded`, which is now a criterion. Keep the link
+  uncounted, or move it.
 
 ## Implementing the 2026-11-28 review
 
@@ -30,11 +39,7 @@ settled with the owner on 2026-12-01 (PR #37), except:
 - **Rejected candidates:** a `rejected:` list in links files (claim, question, a compulsory note), set by the
   question's poser, shown in the question's view in its own section, never counted as evidence. Goel c9 and c10 on
   `q-self-representation-changes-in-post-training` would be the first.
-- **Frame against requires:** a view's definition swap applies to `requires` only, so swapping to a looser sense
-  when the frame already holds the stricter one changes nothing, without saying so. Guidance ("frame wide, require
-  narrow") and a view gap report (claims that meet the substituted definition and the frame's other conditions but
-  are not linked); perhaps a rethink of the two to make them more intuitive.
-- **The bare construct frames** (`question_warnings`), as under "Build".
+- **The bare construct scopes** (`question_warnings`), as under "Build".
 - **The neighbours view** (`scripts/neighbours.py`, added 2026-12-03) is a first cut. Its tiers (same effect and
   target, same effect, same target), its relation labels and its per-paper cap are guesses to check against the
   owner's sense of which papers belong together. One finding to look at: it puts Song et al. 2025 against Binder et
@@ -69,7 +74,7 @@ settled with the owner on 2026-12-01 (PR #37), except:
 - **Conflicts to look at** when the questions are posed: Kim c22 against Lu c7 on `q-self-representation-changes-in-post-training` (one
   direction against the whole persona space; perhaps a sign the question is too coarse). Goel c34 (`current_state`)
   against Comsa c10 (`context`) on `q-what-self-reports-draw-on`.
-- **Not linked though the frames match:** Betley c19, c22 (needs `unit_reporter`), c28, c29 (reversal training is
+- **Not linked though in scope:** Betley c19, c22 (needs `unit_reporter`), c28, c29 (reversal training is
   training on the reporting form); Kim c1 (released reports are not checked against an internal measure); Rubin's
   probe-only claims and `q-injected-state-decodable`, left to the question poser *(log)*; Rubin's post-training
   claims and the post-training question *(log)*.
@@ -114,12 +119,18 @@ settled with the owner on 2026-12-01 (PR #37), except:
 
 ## Build
 
-- **Construct frames:** nine questions frame on the bare `introspection` label, which has two definitions
-  (`question_warnings`); frame each on the definition meant, or say why the label is enough.
+- **Construct scopes:** questions whose scope names the bare `introspection` label, which has two definitions
+  (`question_warnings`). Under 0.12 the label is fine as scope (what the question is about). The definition meant
+  goes in criteria, or the question says why the label is enough.
+- **Backfill `control_target`** (codebook 0.12) on the twelve sources other than Lindsey (`backfill` table, 74
+  studies). Most will be `not_applicable`. The ones to read for it are any study that instructs or rewards a model to
+  change its own state or behaviour: Ji-An/Li's recode (#16 closed; to be recoded fresh) codes it from the start, and
+  Rubin, Fornasiere and Tagade are worth a look.
 - **Model scope:** the conflicts view does not show which models each side is scoped to, so two claims in one
   study that differ only by model show no difference. *(log)*
-- **Candidate lists** are long where a frame is one broad value. Frames need tightening, or a rule that a frame
-  listing several values of one facet means all of them. *(log)*
+- **Candidate lists** are long where a scope is one broad value. Under 0.12 that is less of a problem: criteria
+  narrow what counts, and `question_below_bar` shows what scope reached and criteria turned away. A rule that a scope
+  listing several values of one facet means all of them is still open. *(log)*
 
 ## To watch (owner, 2026-11-27)
 

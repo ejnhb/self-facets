@@ -1,5 +1,39 @@
 # Codebook changelog
 
+## 0.12 (2026-12-03; scope and criteria, design/scope-and-criteria.md, owner's decisions of 2026-12-01)
+
+- **Questions: `frame` is now `scope`, `requires` is now `criteria`.** Scope says what a question is about (no
+  definitions; the build warns if one appears); criteria say what counts, and are inherited down the tree. The
+  validator refuses the old names. Candidates, counted evidence, the new **`question_below_bar`** (claims in scope or
+  linked that fail criteria, with the criterion failed) and automatic stances all follow from the two. An automatic
+  stance now needs the criteria met; a claim that misses them is below the bar instead (none did when this changed).
+  A claim in scope through a compared study is judged on that study's design, as frames were.
+- **Views** recompute everything criteria decide: new **`view_candidates`**, **`view_below_bar`** and
+  **`view_warnings`** (a substitution of a definition the question's criteria don't use, or one that changes nothing
+  for any claim in scope). Views keep `substitute` and readings; no wholesale criteria override (owner's decision 2,
+  settled when implementing).
+- **Five questions migrated** (`q-injected-state-report`, `q-introspection-increases-with-capability`,
+  `q-introspection-differs-by-post-training`, `q-stabilisation-improves-introspection`,
+  `q-introspection-changes-in-training`): `d-introspection-grounded` moves from scope to criteria. The scope keeps its
+  other keys and, where it had no report target, gains `report_target: [internal]` (the definition already required
+  one of those). Candidates are unchanged on all five. One linked claim, Lindsey c31 on
+  `q-introspection-increases-with-capability`, is now below the bar: its study (s6) reports on its own outputs, not
+  an internal state, so it fails the definition that is now a criterion (it was counted before because frames
+  didn't decide `counted`).
+- **New core study facet `control_target`** (since 0.12), "When the system is asked or rewarded to change something
+  about itself, what is it meant to change?", with the same values as `report_target`. Both now take their values
+  from the shared vocabulary **`self_targets.yaml`**. The other twelve sources read `not_yet_coded` until backfilled.
+  Lindsey et al. 2026 is backfilled (s7 `own_internal_state`, the rest `not_applicable`).
+- **Group value `internal`** in `self_targets`: `own_internal_state`, `injected_state` and `own_computation` declare
+  `broader: internal`, so a scope or criterion on `internal` reaches all three. It is never coded (`group: true`; the
+  validator refuses it in a record). `own_knowledge` is outside it (owner's decision 4).
+- **`validated_against` widened** to "the self-report, or the change the system was asked to make in itself"
+  (owner's decision 5). Lindsey s7 moves from `not_applicable` to `internals`. To keep
+  `q-report-diverges-from-representation` on report studies, its scope's `evidence` is now `[self_report]` (was
+  `[self_report, internals]`, which matched s7 under the wider facet); its candidates are unchanged.
+- **New definition `d-intentional-control`** (Lindsey §8.1): `control_target` internal, measured on the internals.
+  It matches Lindsey c36 to c42.
+
 ## Build, 2026-12-03 (no codebook change)
 
 - **Neighbours view** (`scripts/neighbours.py`): for a paper or a claim, the other papers' claims on the same varied

@@ -35,7 +35,7 @@ error.
   answered through a view; the same question can be compared across views.
 
 Questions stay reading-agnostic and readings stay question-agnostic. A question
-finds its evidence through its `frame` and `needs`; a reading changes facets;
+finds its evidence through its `scope`, `criteria` and `needs`; a reading changes facets;
 the view applies one to the other.
 
 ## A reading
@@ -64,7 +64,7 @@ the view applies one to the other.
 - `reclassify` is the working effect. Excluding a study from a question is
   reclassifying a facet the question needs to `not_applicable`; including a
   study the authors did not frame that way is reclassifying a facet so it
-  matches the question's frame. It happens only inside a view.
+  matches the question's scope. It happens only inside a view.
 - `reinterpret` changes no counting. It attaches an alternative explanation to
   the matched claims, for the reader of the view.
 - `tested_by` is optional: some readings are hypotheses, and some are filters
@@ -160,9 +160,10 @@ becomes something the record captures.
 - Readings in `readings/`, views in `views/`, links in `links/` (one file per
   source). Readings from outside the shared layer can apply to its claims by
   id; nothing here points back.
-- A reclassification acts through a question's `requires`: a claim whose
+- A reclassification acts through a question's `criteria` (`requires` before
+  codebook 0.12): a claim whose
   values, after the lens, no longer meet them stops counting on that question.
-  Without `requires` a reclassification shows in the claim's facets and in
+  Without criteria a reclassification shows in the claim's facets and in
   conflict facet differences, but changes no count.
 - The build writes `view_evidence` (every linked claim: its stance on the
   view's question, whether it counts without readings and under the view, and

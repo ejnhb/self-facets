@@ -257,7 +257,7 @@
   polarity: inverse
   needs: [report_source, aspect]
   scope:
-    evidence: [self_report, internals]
+    evidence: [self_report]
     validated_against: [internals, probe]
   added: 2026-11-26
   status: open

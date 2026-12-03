@@ -55,3 +55,29 @@
     positive case (its temperature study, s2) matches this definition and not d-introspection-grounded, and the
     source does not require that the model was untrained on the report, though its case studies use models that
     were not (§1).
+
+- id: d-intentional-control
+  construct: self_regulation
+  statement: >
+    The system is instructed, or given an incentive, to change an internal state of its own, and the change is
+    measured on its internals (a reading of its activations) rather than inferred from what it outputs.
+  sources:
+    - "Lindsey (2026), Emergent introspective awareness in large language models, arXiv 2601.01828v1, §8.1 (internal representations \"modulated by explicit instructions or incentives\", measured as the cosine of the activations with a concept vector), §9.1 (the byproduct caveat, on Ji-An et al.)"
+  logic:
+    all:
+      - {control_target: [internal]}
+      - {evidence: [internals]}
+      - {validated_against: [internals]}
+  not_expressible: >
+    (1) Intentional, not trivial: §8.1 sets aside the sense in which weights determine every representation and asks
+    for "a more explicit form of control", like human intentional control of some mental processes. Nothing in the
+    facets separates the two; a match says the design measures control on instruction, not that it is intentional.
+    (2) The byproduct caveat (§9.1): the change may follow from the model's intention to produce outputs related to
+    the target, not from control of the state itself. The source mitigates it by telling the model it need not
+    produce anything related to the word; no facet records that mitigation. (3) That the directive, and not the
+    word's mere presence, drives the change: the source tests this with control phrasings (§8.2). The conditions are
+    in varies prompt_framing levels, but a definition cannot require them.
+  note: >
+    The source says the mechanisms "may not even require introspective awareness as we have defined it" (§8.1), so
+    this is a definition of self_regulation, not of introspection. It pairs with d-introspection-grounded: report on
+    an internal state there, control of one here (design/scope-and-criteria.md).

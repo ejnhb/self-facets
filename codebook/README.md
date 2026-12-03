@@ -56,18 +56,19 @@ Validation then requires every claim linked to that question, or to any
 question under it, to code those facets: study facets on its study, claim
 facets on the claim. `unspecified` counts as coded; `not_yet_coded` does not.
 
-A question can also say which values a claim must have to count as evidence on
-it at all, again for itself and every question under it:
+A question also says which values a claim must have to count as evidence on
+it at all, again for itself and every question under it (`criteria`):
 
 ```yaml
 - id: q-privileged-self-access
-  requires:
+  criteria:
     evidence: [self_report]
 ```
 
-A linked claim that lacks them is kept but not counted (`counted` in the
-build). A reading can reclassify a claim out of a question this way under a
-view, which is how a lens changes an answer (`design/readings.md`).
+A linked claim that fails them is kept but not counted (`counted` in the
+build), and listed with the criterion it fails in `question_below_bar`. A
+reading can reclassify a claim out of a question this way under a view, which
+is how a lens changes an answer (`design/readings.md`).
 
 ### Which way a question points, and questions that are not yes or no
 
@@ -131,7 +132,7 @@ it, code `unspecified`.
 `design/definitions.md`) says what a design must be to test a construct in one
 stated sense, as logic over facets: `all`, `any`, `not`, `def` (another
 definition), and `FACET: [values]`, with keys in one mapping joined by AND.
-The same logic serves question frames, reading selectors and `requires:
+The same logic serves question scopes, reading selectors and `criteria:
 {definitions: [...]}`. The build lists which claims each definition matches
 (`claim_definitions`) and the studies whose label a definition covers but no
 definition supports (`construct_mismatches`). A view can read a question with
@@ -139,12 +140,26 @@ one definition in place of another (`substitute`).
 
 ## Questions that reach claims by themselves
 
-A question's `frame` says what a relevant study looks like, in the logic above
-(usually a definition plus a facet or two). The build lists every claim whose
-study matches the frame
-and that nothing yet ties to the question, in `question_candidates`: posing a
-question means reviewing that list, not every paper. Frames with one broad
-value give long lists; tighten them.
+Two fields select claims (codebook 0.12, `design/scope-and-criteria.md`):
+
+- **`scope`** says what the question is about: which studies could bear on it
+  at all, in the logic above but with no definitions (the build warns if one
+  appears, in `question_warnings`). Wide by default. Not inherited.
+- **`criteria`** says what counts as evidence: facet values and definitions,
+  inherited down the tree.
+
+Everything else follows from the two:
+
+| Output | Claims | Table |
+|---|---|---|
+| Candidates | in scope, meet criteria, not linked | `question_candidates` |
+| Evidence | linked, meet criteria | `claim_questions` with `counted` 1 |
+| Below the bar | in scope or linked, fail criteria | `question_below_bar` (with which criterion) |
+| Automatic stances | in scope, meet criteria, `effect_of` named | `claim_questions` with `origin` auto |
+
+Posing a question means reviewing its candidates, not every paper. Scope wide,
+criteria narrow: a definition that says what counts goes in criteria, so that a
+view substituting another definition changes something.
 
 A question shaped "does X change Y?" can take stances without links:
 
@@ -154,7 +169,7 @@ A question shaped "does X change Y?" can take stances without links:
     effect_of: [self_vs_other]
 ```
 
-Every claim in a frame-matching study whose `effect_of` names one of these
+Every claim in scope that meets the criteria and whose `effect_of` names one of these
 variables takes a stance. By default (`supports: present`) it is the one its
 `effect_presence` gives (present supports, absent against, mixed and
 inconclusive as such). A question can say instead which effect counts as
@@ -165,12 +180,20 @@ a candidate). A hand-made link for the same claim and question wins. These rows
 carry `origin: auto` in `claim_questions`, and `link_origins` gives each
 question's share of automatic links.
 
-A claim that `compares` two studies of its paper fits a frame through either
-study (`via` in `question_candidates` names the other). A frame on a value
-also takes in its narrower values (`broader:` in the codebook), listed in
-`question_frame_expansions`; `exact_values: true` on a question turns that off.
-A frame on a construct label with several definitions is listed in
-`question_warnings`.
+A claim that `compares` two studies of its paper is in scope through either
+study (`via` in `question_candidates` names the other), and the criteria are
+then read against that study's design. A linked claim is judged on its own
+study. A scope on a value also takes in its narrower values (`broader:` in the
+codebook), listed in `question_scope_expansions`; `exact_values: true` on a
+question turns that off. A scope on a construct label with several definitions
+is listed in `question_warnings`. A group value such as `report_target:
+internal` exists only to be named in scopes, criteria and definitions; no record
+codes it.
+
+A view recomputes everything that follows from criteria under its readings and
+substitutions: `view_evidence` (linked claims), `view_candidates`,
+`view_below_bar`, and `view_warnings` when a substitution names a definition the
+question's criteria don't use, or changes nothing for any claim in scope.
 
 ## Models in a study
 

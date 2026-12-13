@@ -25,7 +25,8 @@ not re-read in their sources.
 The recoding pass for 0.11 is done for the records on the "Recheck after 0.11" list, and the calls from it were
 settled with the owner on 2026-12-01 (PR #37), except:
 
-- **Ji-An/Li (PR #16)** is unmerged and was not touched: its `layer` recheck waits for the merge.
+- **Ji-An/Li:** PR #16 was closed unmerged (owner, 2026-12-01), so the paper is not coded in the repo. If it is
+  coded again later, the `layer` recheck goes with that coding.
 - **`self_regarding_behaviour`** stays outside `behaviour` (no `broader`) for now; revisit if a question needs both
   under one filter (owner, 2026-12-01).
 
@@ -111,8 +112,8 @@ settled with the owner on 2026-12-01 (PR #37), except:
   Face.
 - **Relations:** Hao's `to_external` citations of Chua et al. 2026 and Douglas et al. 2026 could point at records
   once those are coded.
-- **Blind checks:** Binder et al. has had one blind coding by another family; Ji-An Li et al. (PR #16), Lu et al.
-  and the other step-1 records wait for one.
+- **Blind checks:** Binder et al. has had one blind coding by another family; Lu et al. and the other step-1
+  records wait for one.
 
 ## Build
 
